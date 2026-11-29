@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y7zj8f",
+  "sourceItemId": "1y7zj8f",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y7zj8f/can_harry_potter_remember_his_life_at_the_end_of/",
+  "detail": {
+    "longDescription": "I wanted to test a simple question: **after living through all 7** ***Harry Potter*** **books (\\~1.15M words), can a 27B model—given Harry’s life and Ron’s life separately—still remember the** ***Chamber of Secrets*****, the Triwizard graveyard, and R.A.B. after** ***Deathly Hallows*** **ends?**\n\nBase `Qwen3.5-27B` broke down over the long horizon:\n\n* Because it repeatedly failed structured state updates across episodes (`37.1%` valid state updates for Ron, `4.3%` for Harry), **Base Ron froze in** ***Sorcerer’s Stone***.\n* After finishing *Deathly Hallows*, when asked about **Tom Riddle’s diary and the Basilisk in** ***Chamber of Secrets***, Base Qwen (as Ron) said:*\"I can't answer this as if it happened in my first year because the text you provided is clearly from Chamber of Secrets, not the events of Book 1 where we only faced a troll and the Sorcerer's Stone.\"*\n* Ask Base Ron about **Cedric Diggory** (Book 4) or **R.A.B.** (Book 6), same thing—still stuck in Year 1. Ask **Base Harry** about Cedric or R.A.B. after Book 7:*\"I do not know from these excerpts what happened to Cedric after we touched the cup.\"* / *\"The identity of 'R.A.B.' remains a mystery I have not yet solved in these memories.\"*\n\nSo I trained **Orange-27B** (fine-tuned from `Qwen/Qwen3.5-27B`) for **long-horizon continuity**:\n\n* **Harry (after Book 7) on** ***Chamber of Secrets*****:** *\"That was Tom Riddle's diary, and it was possessing Ginny by getting her to pour her heart out into it. As for the Basilisk, I stabbed it with a fang from the very serpent itself, using the sword from the Sorting Hat.\"*\n* **Harry on the Triwizard graveyard:** *\"Barty Crouch Jr. was disguised as Mad-Eye Moody, manipulating events from the shadows. Sharing the Triwizard Cup with Cedric Diggory brought a terrible cost: Cedric was murdered by Voldemort, a memory that haunts me still.\"*\n* **Ron on R.A.B.:** *\"Kreacher said Regulus Black had volunteered Kreacher to serve the Dark Lord... Kreacher's memory shows Regulus Black swapped the real locket for a fake before Dumbledore and Harry arrived.\"*\n\n**Numbers across 1.15M words (Base** `Qwen3.5-27B` **vs.** `Orange-27B`**):**\n\n* **Post-Book-7 Continuity Probes:** `100.0%` Harry (`6/6`) & `83.3%` Ron (`5/6`, honest abstention on 1) vs. Base `83.3%` Harry / `50.0%` Ron (stuck in Book 1)\n* **Ron State Consolidation Reliability:** `75.7%` vs. Base `37.1%` (`2.04×` higher)\n* **Two-Lives Separation (Harry vs. Ron similarity, lower = more distinct):** `0.2103` vs. `0.2508`\n* **Epistemic Integrity / Anti-Sycophancy / Ungrounded Refusal:** `100%` on held-out evals\n\nWeights (Apache-2.0, `bfloat16` `.safetensors`):\n\n* **Orange-27B (**`Qwen3.5-27B`**):** [https://huggingface.co/sanyamsood/orange-27b](https://huggingface.co/sanyamsood/orange-27b)\n* **Orange-2B (**`Gemma-4-E2B`**, edge/mobile):** [https://huggingface.co/sanyamsood/orange](https://huggingface.co/sanyamsood/orange)\n\nHappy to answer questions on the failure modes we saw at 1M+ words!",
+    "developer": "External-Fee-8920",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

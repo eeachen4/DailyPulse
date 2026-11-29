@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y82gr1",
+  "sourceItemId": "1y82gr1",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1y82gr1/miromindaimirothinker20preview_qwen_finetune/",
+  "detail": {
+    "longDescription": "[https://huggingface.co/miromind-ai/MiroThinker-2.0-preview-GGUF](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview-GGUF)\n\nMiroThinker-2.0 preview is a compact, general-purpose agentic model for three families of long-horizon tasks: **coding**, **knowledge work**, and **deep research**. It is a mixture-of-experts model with 35B total parameters, of which 3B are activated per token, post-trained from [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B).\n\nInstead of scaling model size, MiroThinker-2.0 preview scales the *controllability* of its training data. Its tasks come from a graph-based synthesis engine whose difficulty is set along several axes before a task is built and checked after. A loop called **Recursive Data Evolution** steers every round of synthesis towards the capability frontier and the failure behaviours of the newest checkpoint.\n\n# Highlights\n\n* **One model for three agentic domains.** Compared with its base model, MiroThinker-2.0 preview improves Terminal-Bench 2.1 from 45.5 to 66.3, JobBench from 23.6 to 51.1, and BrowseComp from 46.3 to 72.8. Across nine agentic benchmarks, the average gain is 18.0 points.\n* **Best in its size class on most agentic benchmarks.** Among models with 30–40B parameters, it has the best score on 7 of the 10 agentic benchmarks, including GDPval (Elo 1265), Workspace-Bench Lite (65.4), and BrowseComp-ZH (75.0).\n* **Most of the way to its teacher.** On the nine agentic benchmarks, the average score goes from 49.9 for the base model to 68.0, against 78.8 for the teacher, DeepSeek-V4.1-Flash. That closes about 62% of the gap.\n* **General abilities preserved.** AIME 2026 and MMLU-Pro stay within 0.4 points of the base model. The model gains 2.6 points on HMMT February 2026, 2.0 on GPQA Diamond, 9.1 on IFBench, and 7.5 on AA-LCR.\n\n# [](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview#model-overview)Model Overview\n\n|Property|Value|\n|:-|:-|\n|Parameters|35B total, 3B active per token|\n|Architecture|Mixture of experts, 40 layers; linear attention and full attention in a 3:1 ratio; 256 routed experts (8 per token) plus one shared expert|\n|Context window|262,144 tokens (prompt and output combined)|\n|Input|Text and images (vision encoder taken from the base model)|\n|Thinking|On by default|\n|Tool calling|Native, XML tool-call format (`qwen3_coder` parser in vLLM and SGLang)|\n|Speculative decoding|1 built-in MTP layer|\n|Weights|BF16, 70.2 GB|\n|Base model|[Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)|\n\n# [](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview#performance)",
+    "externalUrl": "https://huggingface.co/miromind-ai/MiroThinker-2.0-preview",
+    "developer": "jacek2023",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "huggingface.co"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y7kzus",
+  "sourceItemId": "1y7kzus",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1y7kzus/helmreview_helm_chart_reviews_that_run_fully/",
+  "detail": {
+    "longDescription": "helmreview renders each chart with `helm template` and checks what the chart actually produces. The checks cover privileged/root containers, restricted-v2 / PSS gaps, hostPath, `latest` tags, missing resources and probes, wildcard RBAC, removed APIs and Ingress/Route without TLS. Every finding is mapped back to its template. A local LLM then looks for logic bugs the checks miss, such as `.` vs `$` scope, values that don't exist and selectors that don't match.\n\nYour code never leaves your network. It outputs Markdown/JSON/SARIF/GitLab Code Quality, has a web UI, and posts GitLab MR comments without any CI changes. Fixes are only kept if the chart still renders.\n\nRepo: https://github.com/jwklijnsma/helmreview\n\nWhich rules would you add? Are the false positives acceptable on your charts?\n\n*Built with help from AI coding tools; design decisions and testing are mine.*",
+    "developer": "Additional-Bowler776",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

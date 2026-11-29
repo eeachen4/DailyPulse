@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y82vb1",
+  "sourceItemId": "1y82vb1",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1y82vb1/inkling2mini3dcoder_better_3d_scenes_with_up_to/",
+  "detail": {
+    "longDescription": "Tried out the free Tinker LoRA fine-tuning for Inkling 2 Mini using my ThreeJS-3D-Scenes datasets (7.1k examples, r=16), and it worked surprisingly well. Across 19 scenes at 64K context, epoch 5 averaged 34.7% fewer tokens with 0/70 cutoffs (the base model hit the 64K limit 12/70 times), cutting way back on reasoning bloat while keeping geometry clean. The biggest drop was on the family home cutaway at up to 86.8% fewer tokens.\n\nI honestly wasn't expecting a LoRA to hold up this well. In my earlier Qwen3.5-4B experiments, longer LoRA runs started distorting object proportions and hurting scene quality, so I had to go back to full fine-tuning. Looking at how primitive the 4B base renders were, my guess is it had to learn way too much 3D geometry from scratch for a LoRA to handle cleanly in that setup. Inkling 2 Mini already writes decent Three.js out of the box, so the LoRA just had to refine it instead of learning 3D from zero.\n\nThis preview is epoch 5 while I finish comparing through epoch 7. Uploading GGUFs (Q8\\_0, Q4\\_K\\_M, F16) now, and the merged Safetensors + LoRA adapter will be up on Nov 29.\n\nModel:[ccore/Inkling-2-Mini-3D-Coder](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder)",
+    "externalUrl": "https://v.redd.it/z9dzu48rig4i1",
+    "developer": "ConfidentDinner6648",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

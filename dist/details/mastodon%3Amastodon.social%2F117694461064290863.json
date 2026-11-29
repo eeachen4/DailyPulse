@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117694461064290863",
+  "sourceItemId": "mastodon.social/117694461064290863",
+  "fetchedAt": "2026-11-29T03:59:08.996Z",
+  "sourceUrl": "https://infosec.exchange/@l3v13v4/117694461031972991",
+  "detail": {
+    "longDescription": "После перезагрузки часть контейнеров начала рассказывать, что address already in use на порты 2283, 13378, 5000, 4533, 3005, а AdGuard Home вообще уходит в бесконечный рестарт. Оказалось из-за того, что tailscaled успевает занять эти порты под tailscale serve раньше, чем докер успевает поднять контейнеры и пробросить порты на хост.\n\nЛазить руками после каждого ребута удовольствие фэфэфэ. Повесила всё на отдельный systemd-юнит после docker и tailscaled:\n\n/etc/systemd/system/rpifive-stack.service\n```ini\n[Unit]\nDescription=Start Docker containers and Tailscale Serve on rpifive\nAfter=docker.service tailscaled.service network-online.target\nWants=docker.service tailscaled.service network-online.target\n\n[Service]\nType=oneshot\nExecStartPre=/bin/sleep 3\nExecStart=/bin/sh -c 'tailscale serve reset && docker start kavita navidrome audiobookshelf immich_server adguardhome || true'\nExecStartPost=/bin/sh -c 'for p in 13378 2283 3005 4533 5000; do tailscale serve --bg --https=\"$p\" \"[http://127.0.0.1](http://127.0.0.1):$p\"; done'\nRemainAfterExit=yes\n\n[Install]\nWantedBy=multi-user.target\n```\n\nЧто и куда тут засунуто:\n- Файл кладётся в `/etc/systemd/system/rpifive-stack.service`, дальше классика: `systemctl daemon-reload && systemctl enable --now rpifive-stack.service`.\n- `After=docker.service tailscaled.service network-online.target` — ждём, пока поднимутся демон докера, туннель и сеть.\n- `ExecStartPre=/bin/sleep 3` — небольшая пауза, чтобы службы успели доразвернуться и не передрались в гонке состояний.\n- `ExecStart`: сначала сбрасываем `tailscale serve reset`, чтобы освободить порты, потом поднимаем сами контейнеры (`kavita`, `navidrome`, `audiobookshelf`, `immich_server`, `adguardhome`), а `|| true` не даёт завалиться всему юниту, если один контейнер вдруг заупрямится.\n- `ExecStartPost`: когда бэкенды уже живы и слушают свои локальные порты, вешаем поверх `tailscale serve --bg --https=<порт> [http://127.0.0.1](http://127.0.0.1):<порт>` на нужные порты.\n\nКостыль? Несомненно 😈. Зато после перезагрузки всё поднимается само, без ручного дёрганья портов и no configuration file provided в случайной директории.\n\n#homelab #raspberrypi #docker #tailscale #linux",
+    "developer": "@l3v13v4@infosec.exchange",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "Infosec Exchange"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y7z79r",
+  "sourceItemId": "1y7z79r",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1y7z79r/i_tried_to_build_an_agent_that_finds_money_owed/",
+  "detail": {
+    "longDescription": "I've been building a small local-first CLI that reads your emails and looks for money that should come back to you: flight delay compensation (EU 261), refunds that were promised but never arrived, contracts you cancelled that keep billing you, that kind of thing.\n\nBefore writing any code I did a manual, read-only pass on my own inbox (\\~2 years) to see if the idea held up. A few things surprised me:\n\n**1. The flights were a dead end, the promises were not.** I expected delayed flights to be the jackpot. They were all too short to qualify. The real money was in emails like *\"you'll be refunded within 15 days\"* or *\"the notary will release your deposit\"*, where nothing in my inbox proves the money ever arrived. Nobody tracks those.\n\n**2. Airline emails don't contain the information you need.** They give you an *estimated new departure*. EU compensation depends on the *actual arrival* (when the doors open). I tried looking flights up on the web: public trackers contradicted each other. So the tool uses a flight-status API instead.\n\n**3. \"No email\" ≠ \"not paid\".** Most banks only email you for instant transfers. So when a promised refund is overdue, the tool asks you to check your statement instead of jumping to conclusions.\n\nThat shaped the design:  \n**The LLM extracts, the code decides.** Claude turns email threads into strict structured facts (flight, promised payment, payment received, contract end…). Eligibility, amounts and deadlines are computed by plain Python from versioned YAML rules, each with its legal source and a \"verified\" flag.  \n**Everything becomes a \"money owed\" register** with explicit states: expected → overdue → received, with payment matching (exact amount, same payer or same reference).  \n**Privacy:** a non-LLM pre-filter keeps only known senders (airlines, banks, insurers…), so most of the mailbox is never read. IBANs, card and phone numbers are masked before anything goes to the API. Data stays in local SQLite.  \n**It never sends anything.** It drafts the claim or reminder letter, and you send it.  \n**Gmail without Google's restricted-scope audit:** each user brings their own OAuth client (or just imports a Google Takeout .mbox).\n\nIt's early alpha, France/EU rules first, open source (MIT).  \nI'd really like feedback on:  \nIs \"LLM for extraction, deterministic code for decisions\" the right split for something with legal/financial stakes? Where would you draw the line?  \nAny better way to *prove* a payment arrived without connecting a bank account?  \nWhat kinds of \"forgotten money\" exist in your country that I'm missing?\n\nLink in the comments if you want to look at the code.",
+    "developer": "chawkios",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

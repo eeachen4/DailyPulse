@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y83y45",
+  "sourceItemId": "1y83y45",
+  "sourceUrl": "https://www.reddit.com/r/selfhosted/comments/1y83y45/confused_on_drive_mounting/",
+  "detail": {
+    "longDescription": "I'm new to proxmox and selfhosting and currently setup immich in an LXC and the jellyfin iso stack in a VM in docker. \n\nI have a second computer running PBS and wanted to backup my VMs, LXCs, and images, but I think I've setup my hard drive mounting wrong. \n\nMy jellyfin VM was original setup with a virtual hard disk added to it from the webUI proxmox.\n\nAfterwards, I switched it to a ZFS dataset that I created, then mounted on with VirtioFS, cause I didn't care about my ISOs getting backed up. Realizing now I probably could've excluded the hard disk from backup, and also that this has decrease isolation...\n\nFor my immich(LXC) I kind of followed suit and created a zfs dataset, but then I did a bind mount, without knowing about managed mount points. Now it's excluded from PBS backup. \n\nAny tips on which ones I should use for LXCs and VMs to make backups easy? \n\nAlso wondering if the system drive fails and I get a fresh proxmox node and move the drive there, what does recovery look like for the different hard drive mounts. In which case can I see the files right away with just zfs, and in which cases do i need to recreate the vm?",
+    "developer": "Vandorlot",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.selfhosted"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

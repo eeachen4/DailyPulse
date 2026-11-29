@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y7s9dl",
+  "sourceItemId": "1y7s9dl",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y7s9dl/searching_16000_repos_skills_and_mcp_servers_with/",
+  "detail": {
+    "longDescription": "I built reponebula, a map of open-source tools for LLM work (repos, agent skills, MCP servers) that you can search from the command line or from an assistant through MCP. One constraint: no model and no embeddings on the map side, so it costs nothing to rebuild every 3 days and runs anywhere with plain Python.\n\nHow it works:\n\n* Collect: GitHub search over 12 themes, sliced by star bands to get past the 1,000-result cap per query, every repo with a SKILL.md, and the official MCP registry. Free APIs only.\n* Weigh: stars, stars gained per week, recent activity, forks, license. Archived repos are dropped.\n* Arrange: a TF-IDF tree of branches, with the reason two neighbours are close.\n* Search: pick the best branches level by level, then score every item as 0.7 x text match + 0.3 x weight, with a small bonus inside the chosen branches.\n\nThe lesson: my first version only searched inside the branches it picked. It looked fine by hand, but a bench of 22 requests with expected answers showed it missed good tools filed one branch over. Scoring everything, with the branch bonus as a tiebreaker, took it from 13 to 19 out of 20 requests with a right answer in the top 5, on a test sample. Second lesson: awesome lists won too many queries, so they are now a separate kind that only comes back when you ask for lists.\n\nIt installs with pip and works from the command line, for example \\`reponebula dive \"evaluate RAG pipelines\" --kind repo\\`. There is an optional step that writes a short card per repo with Haiku, but search never needs it. 3D view of the map: https://pierridotite.github.io/reponebula/\n\nRepo (Apache 2.0): https://github.com/pierridotite/reponebula\n\nHow do you test search quality on small catalogs like this? I'd like better bench cases than my 22.\n\nClaude helped me write this post.",
+    "externalUrl": "https://i.redd.it/sr1mj2oo7e4i1.jpeg",
+    "developer": "Cylicium",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

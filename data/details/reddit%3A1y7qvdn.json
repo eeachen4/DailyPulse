@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y7qvdn",
+  "sourceItemId": "1y7qvdn",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y7qvdn/max_tokens_is_not_a_contract_one_model_overshot/",
+  "detail": {
+    "longDescription": "I have been measuring completion-token counts on a fixed prompt across several models, and one of them does not respect the max\\_tokens value I send.\n\n\n\nSetup: one endpoint, one request body, max\\_tokens 600, temperature 0.7, five runs per model, reading usage.completion\\_tokens from the response.\n\n\n\n\\- doubao-seed-2.1-turbo: 1836, 1171, 897, 762, 1166\n\n\\- glm-4.7-flash: 812, 594, 452, 573, 709\n\n\\- deepseek-v4-flash: 93, 111, 393, 221, 84\n\n\\- qwen3-coder-flash: 32, 32, 32, 32, 32\n\n\n\nThe first one returned above 600 on all five runs, once at more than triple the cap. The other three stayed inside it.\n\n\n\nTwo things I would take from this.\n\n\n\nFirst, max\\_tokens is not a contract you can assume across providers. It is a request in some implementations and a hard limit in others, and if you are budgeting cost from it, or relying on it to bound a response, you want to know which case each of your models is in. The way to find out is one call with a low cap and a prompt that wants to be long.\n\n\n\nSecond, if it is not enforced, then any \"cost per request\" figure computed from max\\_tokens is a lower bound, not an estimate. In my sample the overshoot was up to 3x, which is the same order as the differences people are comparing between models.\n\n\n\nI have not tested whether this is the provider's gateway or the upstream model, so I am not naming a cause, only the behaviour on one endpoint on one day. Curious whether others see the same: does your provider enforce max\\_tokens, and do you check?",
+    "developer": "novai-max",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

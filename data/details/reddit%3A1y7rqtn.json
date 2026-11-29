@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y7rqtn",
+  "sourceItemId": "1y7rqtn",
+  "sourceUrl": "https://www.reddit.com/r/software/comments/1y7rqtn/i_made_reload_iso_install_an_os_from_your_own/",
+  "detail": {
+    "longDescription": "No USB stick lying around when I needed to reinstall, so I built a tool for it.\n\n**reLoad ISO** takes exactly 8 GB from a drive you pick, writes your ISO to it, and boots it once on the next restart. Install the OS from your internal disk, then remove the partition and get the space back.\n\n* Uses the **Rufus engine** for the actual image writing (ISO extraction, Linux boot-config patching, large `install.wim` splitting, Secure Boot checks)\n* Rufus' **Windows 11 options**: skip the TPM/Secure Boot/RAM check, no Microsoft account, local account, no BitLocker auto-encryption\n* \"Restart into ISO\" button, so you don't have to dig through boot menus\n* It can **only** touch its own 8 GB partition: it re-checks the partition's GUID, offset and size before every write and refuses otherwise\n\nRequirements: Windows 10/11 x64, UEFI + GPT, 13 GB free.\n\nFree and open source (GPL-3.0): [https://github.com/Mwixy/reLoad-ISO](https://github.com/Mwixy/reLoad-ISO)\n\nIt changes partitions, so back up first, especially with BitLocker. Feedback and bug reports welcome!\n\nhttps://i.redd.it/4sgwm5ts3e4i1.png\n\n",
+    "developer": "Bevo_ego",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.software"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019214",
+  "sourceItemId": "80019214",
+  "sourceUrl": "https://stackoverflow.com/questions/80019214/converting-any-pdf-to-pdf-x-4-format-in-a-foss-workflow",
+  "detail": {
+    "longDescription": "I want ghostscript to convert input.ps or input.pdf into a PDF/X output.pdf file. More precisely: from a generic PostScript or PDF file, create a PDF/X-4 document. I'd like to do this in a Linux environment, Ubuntu 26.04 Resolute Raccoon, using FOSS tools. Here is what I have so far. It displays \"GPL Ghostscript 10.08.0\". It does not yet work properly because PDFX_def.ps is only a \"prefix file for creating a PDF/X-3 document\", and I want to send a PDF/X-4 document to the print shop. #!/bin/bash cat > input.ps << EOF %!PS /Helvetica findfont 12 scalefont setfont 72 720 moveto (Hello world.) show showpage EOF gs \\ -dNOPAUSE \\ -dBATCH \\ -sDEVICE=pdfwrite \\ -dCompatibilityLevel=1.6 \\ -dPDFX=4 \\ -sColorConversionStrategy=CMYK \\ -sProcessColorModel=DeviceCMYK \\ -sOutputFile=output.pdf \\ -sPDFXDef=/usr/share/ghostscript/*/lib/PDFX_def.ps \\ -dPDFXCreateDef=1 \\ input.ps head -1 output.pdf # shows: %PDF-1.6",
+    "developer": "pee-j",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-1"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "41"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

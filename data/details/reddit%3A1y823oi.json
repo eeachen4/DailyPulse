@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y823oi",
+  "sourceItemId": "1y823oi",
+  "sourceUrl": "https://www.reddit.com/r/github/comments/1y823oi/public_repo_says_repository_is_disabled_for_every/",
+  "detail": {
+    "longDescription": "My repository [dopbase/dopbase](https://github.com/dopbase/dopbase) is public project, and its page, README and issues load normally. Every git operation on it fails, though:\n\n    $ git ls-remote https://github.com/dopbase/dopbase.git\n    remote: Repository 'dopbase/dopbase' is disabled.\n    remote: Please ask the owner to check their account.\n    fatal: unable to access 'https://github.com/dopbase/dopbase.git/': The requested URL returned error: 403\n\nSSH gives the same error. Someone hit it while trying to clone and opened [issue #188](https://github.com/dopbase/dopbase/issues/188) about it.\n\nThe REST API doesn't see a problem:\n\n    GET https://api.github.com/repos/dopbase/dopbase\n    \"private\": false, \"disabled\": false, \"archived\": false, \"visibility\": \"public\"\n\nI opened a support ticket on November 17 and haven't had any reply yet. I'm on GitHub Pro.\n\nIt's an open-source project with about 216 stars, and people install it from the GitHub releases. Without git access I can't push fixes or publish releases, so for now I'm shipping Docker images instead.\n\nI check my account, billing and settings there is no flag or banner everything look fine, check email there is no sign that my account get banned or block. Just some how the repo is disable without any reason.\n\nHas anyone seen this on a repo that the API still reports as public and not disabled? If you got it lifted, how: another support form, a contact at GitHub, something else? And is a second ticket worth it, or does that push the first one further back in the queue?",
+    "developer": "minootube",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.github"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
