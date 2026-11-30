@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8oi84",
+  "sourceItemId": "1y8oi84",
+  "sourceUrl": "https://www.reddit.com/r/artificial/comments/1y8oi84/a_citation_can_be_relevant_and_still_not_support/",
+  "detail": {
+    "longDescription": "A useful check for a sourced AI answer is to separate two questions: does the source discuss the topic, and does it actually support this sentence?\n\n  \nHere is a made-up example, not a report about a real product.\n\n  \nSource A: A team tested its assistant on 50 English support questions from one company's internal help desk. It answered 40 correctly. The test did not measure response time.\n\n  \nAI answer: \"The assistant achieves 80% accuracy across languages and responds faster than human support staff. \\[A\\]\"\n\n  \nThe citation is on-topic. The answer even contains a number that can be calculated from the source. But it bundles very different claims:\n\n  \n\\- 80% accuracy on those 50 questions: supported, because 40/50 = 0.80.\n\n\\- The same performance across languages: not established by an English-only test.\n\n\\- Faster than human staff: not established, because neither response time nor a human comparison was measured.\n\n  \nA narrower answer would be: \"In a test of 50 English questions from one company's help desk, the assistant answered 40 correctly (80%). The source does not establish multilingual performance or speed relative to human staff.\"\n\n  \nThis is why simply counting links can miss the problem. One citation at the end of a sentence can look like evidence for every clause, even when it supports only part of it.\n\n  \nFor a small manual audit, I would split the answer into checkable claims, put each claim next to the cited passage, and label it supported, contradicted, or not established. Keep not established separate from false: missing evidence does not prove the opposite. Also preserve the source's population, test conditions, and date rather than silently broadening them.\n\n  \nThe ALCE paper separates answer correctness from citation quality and evaluates whether cited passages support generated statements. It also describes limitations of automated checks, including partially supporting citations: [https://aclanthology.org/2023.emnlp-main.398.pdf](https://aclanthology.org/2023.emnlp-main.398.pdf)\n\n  \nThe checklist above is a simplified manual exercise, not ALCE's exact scoring procedure. Automated entailment checks can help triage, but they are not ground truth.\n\n  \nWhen checking a sourced AI answer, what do you find harder to catch: unsupported extra claims, or a real result quietly generalized beyond the test?\n\n  \nAI-assisted explanation; the example is deliberately constructed, with no claimed experiment on a real model.",
+    "developer": "Heavy-Confidence1826",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.artificial"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

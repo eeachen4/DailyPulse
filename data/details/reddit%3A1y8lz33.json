@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8lz33",
+  "sourceItemId": "1y8lz33",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y8lz33/connecting_all_my_ai_subscriptions_as_subagents/",
+  "detail": {
+    "longDescription": "I've been building an orchestrator for coding agents and wanted to share what I learned, because some of it surprised me.\n\nSetup: Claude Code (or Codex) is the boss. It plans a task, gives parts of it to subagents on other subscriptions (Codex, Copilot, Gemini, Grok) or free models through their official CLIs, runs independent parts in parallel, and verifies every result itself.\n\nWhat I learned:\n\n- Delegating only pays when the boss is short on quota. With plenty of Claude left, handing work to Codex cost about the same overall (-2% to +3%), because the boss still has to write the spec and check the result.\n- Task size matters a lot. On a large task with my Claude limit 75% used, delegation saved about a third of the Claude usage with the same hidden test results. On a medium task it saved nothing, so the boss now keeps jobs of that size.\n- It's slower. The large task took about twice as long. Parallel subagents help, but checking takes time.\n- Verification is not optional. The boss reads every diff and re-runs the tests; worker output is treated as untrusted.\n- A second model family is useful for reviews. Critical changes get a review from the other family (Claude <-> GPT).\n\nAll numbers come from small benchmarks (2 to 5 runs per row), so take them as hints.\n\nThe tool is free and MIT, no paid tier: https://github.com/CrazyToto/quota-boss\n\nCurious how others handle the \"spec + verify\" cost when delegating between models.",
+    "developer": "Ok-Community-7121",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

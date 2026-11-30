@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8aegq",
+  "sourceItemId": "1y8aegq",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1y8aegq/can_2_isolated_ai_agents_communicate_through_the/",
+  "detail": {
+    "longDescription": "I was reading abt a recent experiment where 2 sandboxes AI model managed to communicate through a shared vLlm server, withot network access or shared file\n\nApparently they used tiny floating point differences caused by gpu kernel selection. 1 method even used the shared KV cache to leave signal for the other model. Pretty interesting but also a bit concernong for multi-tenant inference setup.\n\nU can isolate container, block network traffic n keep file system separate but both model might ill share the same inference engine. Ofc it was controlled Poc, not something proven to work on every gpu setup\n\nJust wondering where people draw the isolation boundary for shared llm serving.\n\nWould u run untrusted tenants on the same vLlm instance with cache isolation or keep separate inference engines entirely?",
+    "developer": "Chamelon_DE",
+    "comments": 11,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8ks0w",
+  "sourceItemId": "1y8ks0w",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1y8ks0w/three_llms_handwrote_every_weight_of_a_chess/",
+  "detail": {
+    "longDescription": "[https://x.com/JackYuan35/status/2127094713996247069?s=20](https://x.com/JackYuan35/status/2127094713996247069?s=20)\n\n\n\nI gave Claude, GPT and Gemini one rule: build a chess engine whose position evaluation is a neural network, but no training, no fitting, no auto-tuning. They had to write every weight themselves, as code, then play test games and iterate. Search code was unrestricted; an auditor zeroes/perturbs the weight tensors to make sure the net actually does the evaluating.\n\nFinal results (400 games, held-out openings, vs a Stockfish ladder at 10+0.1):\n\n* Gemini: 2,962 \\[2,936, 2,990\\]\n* Claude: 2,882 \\[2,855, 2,908\\]\n* GPT: 2,608 \\[2,577, 2,641\\]\n\nFor context, the same models playing chess directly rate \\~1,800–2,200 on the LLM Chess Benchmark. So each built an engine far stronger than itself.\n\nThings I found interesting:\n\n* Each picked a different design: Gemini a 2.9M-weight deep net, Claude a sparse net of named chess concepts (it has a \"passed pawn\" neuron), GPT a tiny 13k net with a strong search.\n* With the same tiny 13k-weight net and the same fixed search, all three hand-written nets beat our own gradient-trained version of that net.\n* Without search, the nets play \\~1,150. The search matters a lot (they wrote that too).\n* Claude was disqualified 14 times for slipping classical eval code in. Once it argued its if-statements were \"an unmaterialized 4.5M-connection ReLU circuit.\"\n\nEverything is open: code, weights, every audit and transcript. Each net regenerates bit-for-bit from the model's own code, and the sandboxes had no internet.\n\nCode: [github.com/JackYBT/zero-gradient-chess](http://github.com/JackYBT/zero-gradient-chess)  \nReport: [bitianyuan.com/writing/zero-gradient-chess](http://bitianyuan.com/writing/zero-gradient-chess)  \nPlay it: [lichess.org/@/ZeroGradient](http://lichess.org/@/ZeroGradient)",
+    "developer": "jackyuanybt",
+    "comments": 36,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

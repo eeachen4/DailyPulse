@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8yey0",
+  "sourceItemId": "1y8yey0",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y8yey0/our_classification_pipelines_accuracy_problem/",
+  "detail": {
+    "longDescription": "We run text + image classification over scraped product listings, with a human review queue for the uncertain ones. For a while I kept swapping models expecting accuracy to move. It barely did.\n\nWhat actually moved it:\n\n- Every rejection now logs a skip\\_reason. Half of what looked like model errors turned out to be bad inputs the checker should have caught earlier\n- Low-confidence items go to review instead of getting force-labeled. Recall on the head categories sits around 0.94, the long tail is more like 0.71, and pretending otherwise just poisoned the stats\n- The validation rules around the model (field shapes, allowed label sets, dedup before classify) ended up mattering more than the model choice itself\n\nFeels like the checker layer is the unglamorous part everyone under-builds. How are you splitting eval between head and tail categories — one aggregate number, or tracked separately?",
+    "developer": "Ok_Fan2081",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

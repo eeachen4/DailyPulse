@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8habz",
+  "sourceItemId": "1y8habz",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1y8habz/how_do_you_test_autoscaling_changes_hpakeda/",
+  "detail": {
+    "longDescription": "I dropped VPA and now I rightsize from Prometheus history, committing values to Git. What I haven't cracked is validating changes before they ship.\n\nExample: a \"max across pods\" recommendation said a cache needed 10Gi per pod. Turned out one pod had a memory leak and got OOMKilled; the rest sit at \\~3Gi.\n\nI've been experimenting with replaying past traffic through k8s control plane (HPA + KWOK) in a simulator, but it's early, takes a long time to get results, and non-trivial to implement tbh.\n\nWhat do you do today? Staging load tests, canaries, ship-and-watch? Anyone replaying traffic or using KWOK/SimKube? Any change that looked fine and bit you later? What do you wish was more readily available to you, or the community at large for this type of validation? ",
+    "developer": "jake_schurch",
+    "comments": 10,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

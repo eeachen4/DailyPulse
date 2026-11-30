@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019346",
+  "sourceItemId": "80019346",
+  "sourceUrl": "https://stackoverflow.com/questions/80019346/firestore-standard-listen-returns-failed-precondition-when-realtimeupdatesmode-i",
+  "detail": {
+    "longDescription": "I have two Firebase projects using Cloud Firestore Native mode, Standard edition, in the same region ( europe-west1 ). Both applications use Firebase JavaScript SDK 11.10.0 / Firestore 4.8.0, with equivalent initialization and the default Firestore database. However, Firestore document reads through the Web SDK work in production but fail in staging. Expected behavior A getDocFromServer() request for a randomly generated, nonexistent document should complete and return exists() === false . Actual behavior Using an isolated Firebase client and a synthetic 64-character document ID: EnvironmentResultProductionexists: false in approximately 746 msStagingFirebaseError: unavailable after approximately 30 seconds An onSnapshot() listener in staging first receives a local snapshot with fromCache: true and exists: false , but never receives a server-confirmed snapshot. Protocol investigation I instrumented the Firebase SDK locally without enabling global debug logging. The staging WebChannel transport returns HTTP 200, but the response contains the RPC status: FAILED_PRECONDITION The SDK closes the stream and retries. In one test, this occurred nine times over approximately 28 seconds. A later test stopped after the first error. No Firestore writes were performed. The server's detailed error message was not retained, so the specific failed precondition is not yet known. Database metadata Both databases report: databaseEdition: STANDARD type: FIRESTORE_NATIVE locationId: europe-west1 concurrencyMode: PESSIMISTIC The significant difference is: FieldProductionStagingrealtimeUpdatesModeENABLEDDISABLEDCreated2025-08-172026-11-21 The staging database's realtimeUpdatesMode value was already present at creation. Its audit log records FirestoreAdmin.CreateDatabase , without showing an explicit value for that field. According to the documentation, realtimeUpdatesMode is immutable, while explicit configuration of Realtime Updates is described primarily for Enterprise edition. Both of my databases are Standard edition. What I have checked Firebase project configuration and API key match the deployed staging bundle. The Cloud Firestore API is included in the API key's allowed APIs. App Check enforcement is disabled for staging Firestore. The database is (default) in both projects. A REST GetDocument request to staging returns the expected 404 for a nonexistent document. Both environments use the same Firebase SDK versions. The problem is reproducible with an isolated client, independently of the application's notification system. Minimal reproduction import { initializeApp } from \"firebase/app\"; import { getFirestore, doc, getDocFromServer } from \"firebase/firestore\"; const app = initializeApp(firebaseConfig); const db = getFirestore(app); const id = crypto.randomUUID().replace(/-/g, \"\") + crypto.randomUUID().replace(/-/g, \"\"); const snapshot = await getDocFromServer( doc(db, \"subs\", id) ); console.log(snapshot.exists()); The Firebase configuration is project-specific and intentionally omitted. Questions Can realtimeUpdatesMode = DISABLED cause Firestore Web SDK Listen operations to fail with FAILED_PRECONDITION on a Standard edition database? Is this metadata difference expected for Standard databases created at different times? If this configuration is responsible, is there a supported, non-destructive way to restore Listen functionality? I would prefer not to delete or recreate the staging database without first confirming the cause.",
+    "developer": "EsteveMC",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-1"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "52"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

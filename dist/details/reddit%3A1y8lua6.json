@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8lua6",
+  "sourceItemId": "1y8lua6",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y8lua6/header_checks_before_an_agent_autoreplies_to_an/",
+  "detail": {
+    "longDescription": "I build an email API where an inbox can have an agent answer incoming mail. Before any model call, each inbound email goes through a check that mostly follows RFC 3834, which covers automatic responses to email.\n\nThe agent doesn't reply when the sender's local part starts with noreply, do-not-reply, mailer-daemon, postmaster or bounce. It also skips the email when Auto-Submitted is set to anything other than \"no\", when Precedence is bulk, junk, list or auto_reply, when there's an X-Auto-Response-Suppress, List-Id or List-Unsubscribe header, or when the spam check flagged it.\n\nThe replies it sends carry Auto-Submitted: auto-replied, so another system that follows the RFC won't answer them. Headers only help when the other side sets them, so there's also a cap: once the inbox has sent 5 messages in a thread, the agent stops replying there.\n\nWhat else do you check before you let an agent answer email on its own?",
+    "developer": "kumard3",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8f95x",
+  "sourceItemId": "1y8f95x",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1y8f95x/semval4j_what_if_javas_valid_could_validate/",
+  "detail": {
+    "longDescription": "Hey Java developers!\n\nI've been experimenting with an idea: why should Java validation stop at syntax and structure?\n\n\"@NotNull\", \"@Email\" and \"@Size\" are great, but what if we want to validate whether:\n\n- A product review is consistent with its rating.\n- A description actually matches its category.\n- A customer request contains contradictory information.\n\nThat's why I built SemVal4j, an open-source Java library that extends Jakarta Bean Validation with probabilistic semantic rules powered by Jev Decision Models.\n\nu/SemanticValid({\n    u/SemanticRule(\n        id = \"rating-consistency\",\n        question = \"Is the review consistent with its rating?\",\n        property = \"comment\",\n        passAt = 0.85,\n        failBelow = 0.20\n    )\n})\npublic record ProductReview(\n    u/Min(1) u/Max(5) int rating,\n    u/NotBlank String comment\n) {}\n\nYou can keep using standard \"@Valid\".\n\nKey features:\n\n- Native Jakarta Bean Validation integration.\n- Spring Boot starter.\n- One provider call per validated object.\n- Explicit VALID / UNCERTAIN / INVALID outcomes.\n- LangChain4j integration.\n- Deterministic offline testing.\n- Apache 2.0 license.\n\nThe goal isn't to replace deterministic validation, but to complement it when traditional constraints aren't enough.\n\nI'm particularly interested in your thoughts on latency, reliability, and where semantic validation belongs in a Java architecture.\n\nWould you use this in a real-world application?\n\nGitHub: https://github.com/mohamedikbel/semval4j\n\nMaven Central: https://central.sonatype.com/artifact/io.github.mohamedikbel/semval4j-spring-boot-starter\n\nFeedback and contributions are welcome!",
+    "externalUrl": "https://www.linkedin.com/pulse/java-x-ia-jai-créé-semval4j-pour-donner-une-nouvelle-dimension-sdiri-vztne?utm_source=share&utm_medium=member_android&utm_campaign=share_via",
+    "developer": "NiceLiterature4328",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "linkedin.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

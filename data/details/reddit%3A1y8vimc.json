@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8vimc",
+  "sourceItemId": "1y8vimc",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1y8vimc/noema_quantready_gemma_4_e2b_and_qwen35_2b_with/",
+  "detail": {
+    "longDescription": "Hey r/LocalLLaMA, Armin from NoemaAI here. We just released QuantReady versions of **Gemma 4 E2B, Gemma 4 E2B-it and Qwen3.5 2B**. They are drop-in replacements whose quantized files stay closer to the original model, whether you use GGUF, MLX, bitsandbytes or HQQ. In full precision they compute the same function as the originals, so none of the model's behavior is affected.\n\n**Why we built it**\n\nGoogle's QAT Gemma is trained for one format, Q4\\_0. We ran the Gemma 4 E2B-it QAT checkpoint through 30 quantizers and measured how far each file lands from the original model. Under 17 quantizers, the QAT checkpoint beats plain Gemma. Our QuantReady version beats plain Gemma under **29 of 30**. It is also closer to the original than Google's QAT under 21 of the 30, by more than 40x at Q8\\_0. QAT does keep its edge on Q4\\_0, the format it was trained for.\n\n**How it works**\n\nQuantReady learns per-channel rescalings of the weights that cancel exactly inside each transformer block, then folds them into the weights. The full-precision outputs match the original to within bf16 rounding (0.0004 nats of drift). What changes is how evenly the weights fill each quantization block, so every quantizer rounds them with less error. Training samples a different quantization format at every step, which is why the gain carries across quantizers. We never retrain the base weights, therefore the architecture and file sizes stay the same.\n\n**Results** (KL divergence from the original, lower is better)\n\n* **Gemma 4 E2B:** 1.47x lower on average, better under 30 of 30 quantizers, up to 2.06x on GGUF (Q3\\_K\\_S) and 2.56x on MLX 3-bit\n* **Gemma 4 E2B-it:** 1.26x on average, better under 29 of 30. Q4\\_K\\_M 1.37x, Q3\\_K\\_M 1.44x, Q8\\_0 1.19x, MLX 4-bit 1.55x\n* **Qwen3.5 2B:** 1.15x on average, better under 29 of 30\n* **With an imatrix** the gain stacks on top: 1.21x on Gemma 4 E2B and 1.16x on E2B-it\n* **In the paper:** the same recipe improved all 13 models we tried, from 1B to 8B, by 1.04x to 2.12x. On Qwen3-8B it averages 1.84x against 1.47x for Pre-SINQ over the same 30 quantizers and matches it on GGUF, and its Q3\\_K\\_M file scores 2 points higher on MMLU than the original's.\n\nThe GGUF repos carry Q8\\_0, Q5\\_K\\_M, Q4\\_K\\_M and Q3\\_K\\_M, and the bf16 weights are there if you want to make your own quants, imatrix included. Everything is Apache 2.0.\n\n**Compared with Pre-SINQ**\n\nHuawei's Pre-SINQ is the closest existing method, since it also leaves the full-precision model unchanged. We ran both on Qwen3-8B, on the same machines and the same 30 quantizers:\n\n* **Overall:** QuantReady averages 1.84x lower KL divergence and Pre-SINQ 1.47x. QuantReady improves 28 of the 30 quantizers and Pre-SINQ 24, and head to head QuantReady is the closer one under 20 of the 30.\n* **GGUF:** the two match (1.61x and 1.60x), and QuantReady holds up better on the low-bit imatrix i-quants, where Pre-SINQ drops below the original under four formats.\n* **bitsandbytes with double quantization**, a common option when loading in 4-bit: Pre-SINQ's checkpoint ends up 12x further from the original than plain Qwen, while QuantReady is 2.46x closer.\n\n**Links**\n\n* Models: [https://huggingface.co/collections/NoemaAI-labs/noema-quantready-6b0b0a4cf109cb84340614f8](https://huggingface.co/collections/NoemaAI-labs/noema-quantready-6b0b0a4cf109cb84340614f8)\n* Paper: [https://zenodo.org/records/24665150](https://zenodo.org/records/24665150)\n* Code: [https://github.com/noemaai-labs/quantready](https://github.com/noemaai-labs/quantready) (the full 30-quantizer evaluation harness, every per-window result, and a tool that rebuilds each release from the original and checks it tensor by tensor)\n\nWe’d love to hear your perspective on what QuantReady could mean for the future of model quantization!",
+    "developer": "Agreeable-Rest9162",
+    "comments": 7,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8mspc",
+  "sourceItemId": "1y8mspc",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y8mspc/the_catandmouse_game_of_freetier_quota_fraud_on/",
+  "detail": {
+    "longDescription": "Running a free tier on an LLM product sounds straightforward until you watch what actually happens in the logs. Every free run costs real money, and if the trial is generous enough to be useful, people will treat bypassing the quota as a puzzle worth solving.\n\nWhat surprised me is how cleanly the escalation plays out, layer by layer:\n\n1. **Guest mode and incognito windows.** People wipe browser state and mint fresh guest accounts. Keeping unverified caps tiny (15 runs) and pooling unverified usage and trial days by IP stops casual browser resets right away.\n2. **Gmail plus and dot aliases.** Once guest mode stops working, people try `name+1@gmail.com` or `n.ame@gmail.com`. Normalizing emails to canonical form and pooling quota across canonical peers closes this cleanly.\n3. **Disposable temp-mail domains.** Next comes throwaway inbox sites that rotate obscure domains constantly, so static hand-maintained blocklists go stale fast. Querying a disposable-domain reputation check (passing only the domain, never the actual email, and caching the result) blocks these at signup and verification.\n4. **VPNs and rotating residential IPs.** IP pooling slows people down until they switch VPN exit nodes to keep grabbing 15-run unverified pools. You cannot block every VPN or ISP range without hurting legitimate users on shared NATs.\n5. **SIM-farm phone verification.** This was the big lesson. A lot of apps treat phone verification as strong proof of uniqueness and unlock a big free trial. There is an entire gray market of SMS-activation services backed by real physical mobile SIM banks where one-time OTPs cost 30 cents to a couple of dollars. VoIP lookup does not catch them because carriers report them as real `mobile` lines, and IP-country checks fail against VPNs. If a $1 burner SIM unlocks $15 worth of free LLM inference, someone will do the math. And if verifying a phone exempts the account from IP pooling, they do not even need to rotate IPs between burner numbers.\n6. **Telephony side quests.** Once SMS verification is live, you also run into phone-swap trial recycling (needs an append-only phone ledger), account-merge quota resets (merges must sum usage and keep earliest trial anchors), and SMS OTP pumping on expensive international prefixes (needs per-user, per-phone, per-IP, and global circuit breakers plus fail-closed destination price caps).\n\nThe takeaway is that identity checks alone lose when the free payoff is way larger than the cost to forge an identity. Aligning the reward with the verification cost works much better:\n\n- Unverified: 15 runs (IP + canonical-email pooled)\n- Phone-verified: 100 runs (enough to test properly without making burner SIMs profitable; disposable emails blocked; IP pooling still active)\n- Card-verified at $0 setup (no auto-charge): 500 runs (prepaid cards rejected, card fingerprints recorded in a permanent ledger, only tier exempt from IP pooling)\n\nCurious what other LLM app builders are using here. Have you found anything that beats burner SIMs without adding a $0 card check?",
+    "developer": "uriwa",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

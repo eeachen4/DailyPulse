@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8dhrr",
+  "sourceItemId": "1y8dhrr",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1y8dhrr/run_nebius_ai_cloud_terraform_cli_and_sdk_code_in/",
+  "detail": {
+    "longDescription": "If you deploy to Nebius AI Cloud, you can now test infrastructure code in CI against a local emulator instead of a real tenant: NebiusMocker.\n\n* It's a single Go binary with in-memory state, ready in about a second on :4566.\n* The official Terraform provider, nebius CLI and Go SDK work unmodified, pointed at it through their normal endpoint settings.\n* 114 of the provider's 116 objects work, each tested through a full apply/plan/update/destroy cycle.\n* Permissions and quotas are enforced, so you can test failure paths (viewer tokens denied, quota exceeded) as well as the happy path.\n* Optional real backends in Docker: S3 (RustFS), the container registry (Harbor), Kubernetes (k3s), PostgreSQL and MLflow.\n\nI use it to run terraform plan/apply on every PR without credentials.\n\nIt doesn't boot VMs or provide GPUs, and it isn't an official Nebius project. It's early, so tell me what breaks.\n\nhttps://github.com/kfirgollan/NebiusMocker · FAQ: https://kfirgollan.github.io/NebiusMocker/faq.html",
+    "developer": "kfirgo",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

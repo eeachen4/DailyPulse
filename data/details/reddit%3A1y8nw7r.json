@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8nw7r",
+  "sourceItemId": "1y8nw7r",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1y8nw7r/building_a_provideragnostic_agent_harness_lessons/",
+  "detail": {
+    "longDescription": "Hi everyone,\n\nI've been building a local-first, provider-agnostic agent harness (UH) and wanted to share some architectural challenges we faced, in case it helps others working on similar problems.\n\nThe key idea: a single backend that can orchestrate any LLM (DeepSeek, free-tier models, local Ollama, etc.) with strict, fail-closed permissions and a capability-based router.\n\nKey challenges we faced:\n\n1. \\*\\*Tool calling across providers\\*\\*: Not all providers handle tool calls the same way. We had to build a normalization layer that translates between different API schemas (OpenAI-style, Anthropic-style, etc.) without losing context or breaking on edge cases.\n\n2. \\*\\*Provider routing and fallback\\*\\*: We wanted a \"free-first\" policy (try free models, fall back to paid only if explicitly allowed). The router classifies intent, builds a tiered chain, and handles 429s/timeouts by moving to the next candidate—all with a hard cap on candidates (MAX\\_CANDIDATES) so a paid model can't be silently reached.\n\n3. \\*\\*Fail-closed permissions\\*\\*: Every write path (file edits, shell commands, memory writes) goes through a guard that checks the current mode (chat, dev, review, observe). If a mode doesn't explicitly allow an action, the guard raises an exception \\*before\\* any bytes are written. This is enforced by tests that snapshot the filesystem before/after.\n\n4. \\*\\*Second brain integration\\*\\*: We wired the harness to a local RAG (hybrid dense+BM25), SiYuan (Markdown knowledge base), and a bridge service—all with read/write separation and explicit error handling (a downed service doesn't crash the whole loop).\n\nThe project is open-source (MIT for the specification, FSL-1.1-MIT for the implementation). The design docs and code are here if anyone wants to dig deeper: [https://github.com/Antoine-Thomas/UH-Universal-Harness](https://github.com/Antoine-Thomas/UH-Universal-Harness)\n\nI'd love to hear how others are handling provider-agnostic tool calling and permission models in their own harnesses. What patterns have worked for you?",
+    "developer": "omaths",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

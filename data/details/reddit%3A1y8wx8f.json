@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8wx8f",
+  "sourceItemId": "1y8wx8f",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1y8wx8f/testing_hipfire_with_qwen3827b_on_an_rx_7900_xt/",
+  "detail": {
+    "longDescription": "I’ve been trying [Hipfire](https://github.com/warpfront/hipfire) and the results on my 7900 XT look promising.   \n  \n**GPU:** RX 7900 XT · 20GB   \n**Model**: Qwen3.8-27B · MQ4-XTS   \n**Max context**: 49,152 tokens   \n**KV cache**: Q8   \n**Speculative decoding**: MTP enabled   \n  \nDuring a real conversation in Open WebUI, I got:   \n**Decode** • Result: 79.2 tokens/s   \n**Prefill** • Result: 1,831.7 tokens/s   \n**Time to first token** • Result: \\~7 seconds   \n  \nThe conversation was using **prefix caching**, so this isn’t a cold-prefill benchmark. I also tried a 4-bit KV cache to save VRAM, but performance dropped significantly compared to Q8 in my tests. It seems the quantized KV paths behave differently from llama.cpp—**less memory doesn’t always mean more speed**. For now, I’m keeping llama.cpp for longer contexts and video, but Hipfire has impressed me so far.\n\nMakes me want to get annoter XT or teh XTX.",
+    "externalUrl": "https://i.redd.it/zv0dyvt1zn4i1.png",
+    "developer": "Brilliant_Anxiety_36",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y8htp9",
+  "sourceItemId": "1y8htp9",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1y8htp9/streaming_compressed_4d_volumes_into_nvidia_fvdb/",
+  "detail": {
+    "longDescription": "Hey folks,\n\nI have been working on a 4D volumetric codec (VQField, originally spun out of my open-source [VQVDB](https://github.com/ZephirFXEC/VQVDB) which is a ML compression algorithm) mostly for VFX/simulation caches, and I recently wondered if it could actually help with 3D/4D ML datasets that are painful to store and stream.\n\nI put together a small C++/Python bridge that decodes compressed 4D archives directly into NVIDIA fVDB's layout on CPU, and tested it on Polymathic AI's The Well supernova dataset : [https://vqfield.com/research/fvdb](https://vqfield.com/research/fvdb)\n\nThe short version: it shrinks `2.3 GB` down to `~38-47 MB` (where Blosc2/Zstd only got `~1.1x`), speeds up cold-cache GPU loads by about `3x` over prepared FP32, and lands within `+0.7%` to `+2.0%` VRMSE on unseen test frames. I also ran comparisons against ZFP and SZ3 (including where 3D ZFP/SZ3 still win, like cold single-frame seeks).\n\nThis allows to keep massive datasets in RAM and only stream / decode what is necessary during training, for example, region of interests etc, a 32Gb system is able to hold 1.5Tb worth of compressed data in RAM :)\n\nI am much more of a graphics/systems person than an ML researcher, so I would really appreciate honest opinions ! ",
+    "externalUrl": "https://i.redd.it/wlip3l16pk4i1.png",
+    "developer": "ZephirFX",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

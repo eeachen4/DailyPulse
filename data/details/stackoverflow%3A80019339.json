@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019339",
+  "sourceItemId": "80019339",
+  "sourceUrl": "https://stackoverflow.com/questions/80019339/how-to-optimize-memory-usage-when-reading-and-merging-large-csv-files-in-pandas",
+  "detail": {
+    "longDescription": "I am working on a data analysis pipeline in Python using Pandas on a MacBook with 16GB of unified memory. I need to load two large CSV files (around 3GB and 1.5GB respectively) and perform a left merge on a string ID column. Currently, my script crashes or slows down significantly due to high memory consumption (swapping to disk). Here is a minimal reproducible example of what I am doing: import pandas as pd # Loading datasets transactions = pd.read_csv(\"transactions_large.csv\") customers = pd.read_csv(\"customers.csv\") # Merging on customer_id df_merged = pd.merge(transactions, customers, on=\"customer_id\", how=\"left\") # Basic aggregation summary = df_merged.groupby(\"category\")[\"amount\"].sum() I have tried selecting only the required columns using the usecols parameter in read_csv() , which helped slightly, but the merge still spikes RAM usage. What is the most memory-efficient way to handle this operation in Python without running out of RAM? Should I downcast data types beforehand, process the data in chunks ( chunksize ), or switch to a different library like Polars or DuckDB for this type of workflow?",
+    "developer": "fabian jimenez pulgar",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "164"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}
