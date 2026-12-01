@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9ts2k",
+  "sourceItemId": "1y9ts2k",
+  "sourceUrl": "https://www.reddit.com/r/selfhosted/comments/1y9ts2k/wyrmrss_free_selfhosted_rss_reader_adds/",
+  "detail": {
+    "longDescription": "Hi all, I wanted to share the biggest update Wyrm has received since its creation \\~7 months ago. A lot of work has gone into it and, since [v0.41.0](https://github.com/wyrmrss/WyrmRSS/releases/tag/v0.41.0), it now supports multiple accounts, each of which with their own feeds, posts, folders, webhooks, settings, shortcuts and host credentials.\n\nIf you're installing new or upgrading from a previous version, you will be greeted with a setup screen where you'll create the first owner/admin account. This account will own all the pre-existing data on the instance.\n\nRegistration is closed by default, but admins can open it from the Instance settings page. When enabled, anyone who can reach the instance can sign up.\n\nOIDC can be linked during account creation or later in the Account settings page. Each account is linked to whatever subject your IdP returns, and you can restrict access to only certain subjects via the instance's startup configuration. Accounts can also be re-linked with OIDC at any time.\n\nBy default, Wyrm won't allow creating feeds or webhooks that point or resolve to private addresses. This is to prevent users from using the app to probe the owner's local network. However admins can allow private addresses on the Instance settings page. If you have the RSSHub integration enable and your instance is local, then only that IP and port are allowed, even if private addresses are disabled.\n\nAdmins can also control other instance settings, such as polling intervals and HTTP timeouts, and manage users from a new Users section in settings. Admins can delete, promote or demote users, as long as that doesn't leave the instance without an admin account. Wyrm rejects requests in such cases. I plan to add a way for the owner to create admin accounts, maybe via a CLI, to to avoid getting locked out of the instance.\n\nFeed polling is now also scoped to users. Users' manual refreshes run in parallel and don't interfere with each other, nor with the instance-wide feed poller. Each user's feed is polled with its own separate HTTP client, which only carries that user's host credentials. That is, even if two users add the same restricted feed URL, each request is made with only that user's own credentials.\n\nNothing changes for the desktop app. It runs as admin and bypasses the whole authentication process.\n\nMy ambition with Wyrm is to make it a social app with some kind of federation, where users can subscribe to other Wyrm instances and share, comment on and like posts. I believe this is a big step towards it.\n\nI appreciate all the support and contributions it's received so far!\n\nLinks:\n\n\\- Website/docs: [https://wyrmrss.com](https://wyrmrss.com)\n\n\\- Demo: [https://demo.wyrmrss.com](https://demo.wyrmrss.com)\n\n\\- Repository: [https://github.com/wyrmrss/WyrmRSS](https://github.com/wyrmrss/WyrmRSS)",
+    "externalUrl": "https://i.redd.it/uq6xwqew4u4i1.png",
+    "developer": "wyrmrss",
+    "comments": 7,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

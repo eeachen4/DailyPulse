@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9igrj",
+  "sourceItemId": "1y9igrj",
+  "sourceUrl": "https://www.reddit.com/r/software/comments/1y9igrj/do_you_use_reverse_incremental_backup_software/",
+  "detail": {
+    "longDescription": "The main benefit of reverse incremental file backup is that the latest backup is always a full backup.\n\nMost of the time, when we need to restore our data, the latest backup is what we want and need, therefore it makes sense to have the latest backup in a full, easy to access form.\n\nrdiff-backup is a great reverse incremental file backup tool.  \nHowever, rdiff-backup was developed primarily for Linux and has a bug on Windows NTFS that hasn't been fixed since 2016:  \n[https://github.com/rdiff-backup/rdiff-backup/issues/11](https://github.com/rdiff-backup/rdiff-backup/issues/11)\n\nFast-Backup is a free, open-source reverse incremental backup software for Windows:  \n[https://github.com/AcclaimSoftwareLtd/Fast-Backup](https://github.com/AcclaimSoftwareLtd/Fast-Backup)\n\nFast-Backup strengths:\n\n1\\] Reverse incremental architecture. Last backup is always a full backup in a plain file format that can be verified, examined and restored with any file manager.\n\n2\\] Only new or modified files are copied during each backup run. Similar principle as running sync software in one way mirror mode.\n\n3\\] All changes between backup runs (deletion, creation, modification of files and folders) are stored in a database. Database and backup profile settings are located in a backup  repository. This allows to restore precise historic point-in-time directory states / directory snapshots.\n\nFast-Backup potential limitations:\n\n1\\] All previous versions of deleted or modified files are stored as full files. If you backup a lot of large files that change by a small amount (databases, virtual machine image files), this will cause substantial I/O and consume a lot of storage space.\n\nThis is the main difference between Fast-Backup and rdiff-backup.  \nrdiff-backup stores previous versions as partial files (diffs), not full files, therefore rdiff-backup is more I/O and space efficient.\n\n  \nThere is 1 other open source tool capable of reverse incremental backup for Linus and Windows:\n\n  \n1\\] DAR (Disk ARchive) has an option for decremental backup repository.  \n[http://dar.linux.free.fr/doc/usage\\_notes.html#Decremental\\_Backup](http://dar.linux.free.fr/doc/usage_notes.html#Decremental_Backup)\n\nThere are 3 other proprietary tools that use reverse incremental backup repository for Windows OS:\n\n1\\] BackupAssist by Cortex I.T. Labs\n\n2\\] Ashampoo Backup. Former Ocster Backup.\n\nAshampoo acquired Ocster Backup in 2016.\n\n3\\] AllSync by MTSD.\n\nallsync.de (don't confuse with allsync.com)\n\nSoftware with reverse incremental backup architecture can be useful. Consider including it in your **3-2-1 Backup strategy:**\n\n**3** copies of your data  \n**2** backup copies made using **2** different tools that use different backup repository designs stored on **2** different devices  \n**1** backup copy kept offsite.\n\n\n\nDo you use reverse incremental backup software?\n\nWhat other reverse incremental backup tools do you know?",
+    "developer": "Odramos",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.software"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

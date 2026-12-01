@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9yhh7",
+  "sourceItemId": "1y9yhh7",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1y9yhh7/kubecost_keeps_charging_our_namespaces_to_a_team/",
+  "detail": {
+    "longDescription": "Every namespace on our shared EKS clusters has a team label and Kyverno rejects anything without one, which is great right up untill a reorg. We've had two.\n\n    $ kubectl get ns -L team | grep checkout-core\n    payments-batch     Active   3y    checkout-core\n    payments-recon     Active   3y    checkout-core\n    ledger-export      Active   2y    checkout-core\n\nCheckout-core got split up a while ago and the people went to three different teams. Kubecost still rolls all of that up under checkkout-core in the cost allocation report and finance keeps asking me who checkout-core is. I'd like to know too, the Slack channel on the label is archived.\n\nFor payments-batch I found the new person with git log on th Helm chart. The last commits were from a backend engineer who's on the fraud team now and had no idea the namespace was on a cost report. I was hoping the Helm release secrets would at least show who ran the last upgrade but I haven't found that that there.\n\nIs there anything in the cluster that record a real owner? git log per chart works but I'm not doing it for 143 namespaces",
+    "developer": "ParnelliSelfa",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

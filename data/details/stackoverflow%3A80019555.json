@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019555",
+  "sourceItemId": "80019555",
+  "sourceUrl": "https://stackoverflow.com/questions/80019555/webpack-5-importing-css-from-external-package-throws-missing-module-postcss",
+  "detail": {
+    "longDescription": "I have a setup of a host application using several self-built dependencies shared with other applications. Everything worked well until I had to update to Webpack 5, which came with quite some dependency issues. Now one issue remains regarding the import of a index.css file from the self-built dependency @swrs/skrw-js into the host application. The index.css in the dependency is already compiled and build using its own Webpack setup with PostCSS. Now it just needs to be imported and packed by Webpack into the host application. But the compilation throws an error looking for the module postcss-import from the dependency's postcss.config.js and I don't get why. The dependency builds its styles to dist/index.css with Webpack and this package.json : \"name\": \"@swrs/skrw-js\", \"version\": \"2.2.0\", \"source\": \"./src/index.js\", \"main\": \"./dist/index.js\" Host application webpack.config.js for loading CSS under module.rules : { test: /\\.css$/, exclude: /node_modules/, use: [ { loader: MiniCssExtractPlugin.loader }, { loader: \"css-loader\", options: { importLoaders: 1, modules: false } }, { loader: \"postcss-loader\" } ] } Host application importing the CSS of the dependency @swrs/skrw-js into the file admin.js : import \"@swrs/skrw-js/dist/index.css\" When packing with Webpack I get this error: ERROR in css ../swrs/skrw/skrw-js/dist/index.css Module build failed (from ./node_modules/postcss-loader/dist/cjs.js): Error: Cannot find module 'postcss-import' Require stack: - /swrs/skrw/skrw-js/postcss.config.js - /app/node_modules/postcss-loader/node_modules/cosmiconfig/dist/loaders.js - /app/node_modules/postcss-loader/node_modules/cosmiconfig/dist/defaults.js - /app/node_modules/postcss-loader/node_modules/cosmiconfig/dist/index.js - /app/node_modules/postcss-loader/dist/utils.js - /app/node_modules/postcss-loader/dist/index.js - /app/node_modules/postcss-loader/dist/cjs.js - /app/node_modules/webpack/lib/logging/ProgressPlugin.js - /app/node_modules/webpack/lib/index.js - /app/node_modules/webpack-cli/lib/webpack-cli.js - /app/node_modules/webpack-cli/bin/cli.js - /app/node_modules/webpack/bin/webpack.js The file dist/index.css is already compiled (minified, etc.). When packing the host application, why does webpack seem to load the file postcss.config.js from the dependency and throw the missing postcss-import module error?",
+    "developer": "R4ttlesnake",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "59"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9xgno",
+  "sourceItemId": "1y9xgno",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1y9xgno/why_textonly_agent_evals_miss_silent_db/",
+  "detail": {
+    "longDescription": "In BenchSaaS V1.0, we evaluated 30 model configs across 100 tasks inside a 40-table business app (3 repeats per task, 8,850 valid runs) and separated grading into two mandatory gates:\n1. Gate 1 (ANSWER\\_MATCH): grades the agent's text response for accuracy, math, citations, and write receipts.\n2. Gate 2 (RESULT\\_CONSISTENCY): reads back the frozen post-run database snapshot on write tasks to verify persisted fields, status options, and relational links.\n\nEvery single one of the 165 Gate-2 database failures had already passed Gate 1. For example, on a draft purchase requisition task (Case 7.4), models created both the header and line item and replied cleanly, yet left the mandatory Available Stock field as NULL instead of 20 (overall pass rate: 44.32%).\n\nRunning 3 repeats per task also exposed huge variance in 3-of-3 repeat consistency: from 95.74% (Gemini 3.8 Flash Mid, 90/94 tasks passing all 3 runs) and 92.93% (Kimi K3.1 Pro High) down to 51.72% at the bottom of the table.\n\n- Interactive leaderboard: https://www.nocoly.com/landing/benchsaas/\n- Full 51-page English PDF report: https://www.nocoly.com/landing/benchsaas/assets/downloads/BenchSaaS\\_V1.0\\_Report\\_EN.pdf\n- Write-up: https://medium.com/@PhilRen\\_56555/introducing-benchsaas-can-llms-actually-deliver-inside-enterprise-software-7f4f8779c4aa\n\nFor folks running agent evals in LangSmith or custom harnesses, are you asserting directly against final DB snapshots on write tasks?",
+    "externalUrl": "https://i.redd.it/g4bhz96ulw4i1.png",
+    "developer": "Adventurous-Big-3821",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

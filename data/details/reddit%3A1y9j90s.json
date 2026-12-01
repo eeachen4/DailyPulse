@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9j90s",
+  "sourceItemId": "1y9j90s",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1y9j90s/deterministic_routing_one_llm_call_beat_a_full/",
+  "detail": {
+    "longDescription": "Sharing what I've seen building AI systems for business workflows, since agent loops get most of the attention here.\n\nFor most business processes, a full reasoning loop with tool calls adds latency, token cost and non-determinism without improving results. What I default to instead:\n\n1. **Deterministic code** for triggers, validation and routing\n2. **One LLM call** with structured output (Pydantic schema) for the step that needs judgment\n3. **Validation** before any write: schema check, business rules, confidence threshold\n4. **An agent loop** only when the task truly needs runtime tool selection, like multi-source research\n\nThings that made the biggest difference in production:\n\n* Testing on real historical data, not demo inputs, and keeping that set for regression tests when prompts or models change\n* Low-confidence outputs routed to a human queue instead of retried until they \"pass\"\n* Idempotency keys on every external write, so retries never double-send\n* Least-privilege tool access: read-only wherever possible\n\nThe question I ask before reaching for an agent: \"Can I sketch every branch before it runs?\" If yes, it's a workflow.\n\nCurious how others decide when LangGraph-style agent orchestration is worth the complexity versus a simple chain with routing.",
+    "developer": "TanveerBuildsAI",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LangChain"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ya0b9y",
+  "sourceItemId": "1ya0b9y",
+  "sourceUrl": "https://www.reddit.com/r/webdev/comments/1ya0b9y/upgrading_mysql_57_80_on_shared_hosting_a_live/",
+  "detail": {
+    "longDescription": "This is my first site that I'm deploying myself (someone else always handled this before), and it's for a small business, so a failure has real consequences for the owner.  \n  \nSetup:  \n\\- Shared hosting at Aruba (Italy), Percona Server 5.7.44, one MySQL service with 5 databases but only one is used (\\~13 MB, utf8mb4\\_unicode\\_ci, server charset latin1)  \n\\- Live site: WordPress 7.1.5, PHP 8.0.30 (will be bumped to the latest PHP at release)  \n\\- The site I'm deploying is pure custom code. It connects to the same database as the live WordPress site (but read/write a different db in the same mysql group).  \n\\- The host's panel has an \"Upgrade version\" button for 5.7 → 8.0. They explicitly say there is NO downgrade, and the service expires in 3 weeks.  \n  \nThe WP site has \\~20 plugins, many outdated, including a custom booking plugin with no update channel (the core of the business), an old Slider Revolution without a license, WPBakery 7.3, Meta Box 5.9, and a currency switcher for WooCommerce.  \n  \nMy priorities and fears:  \n1. The DB comes first. I'm afraid the upgrade will break WP settings/serialized options or custom tables, and that a 5.7 dump isn't enough of a safety net.  \n2. Since rollback is impossible, I want to be sure the backup actually restores.  \n3. I'm changing PHP and MySQL in the same release and want to avoid not knowing which one broke what.  \n  \nQuestions:  \n\\- Does an in-place 5.7 → 8.0 upgrade normally preserve everything (wp\\_options, serialized data, custom tables, triggers)? Which MySQL 8 differences should I check for in both WP plugins and my own code (reserved words, GROUP BY ordering, sql\\_mode, collation, charset)?  \n\\- What's the right mysqldump setup for this, and how do I truly validate the backup before upgrading (I have empty spare DBs on the same service)?  \n\\- With a DB shared between WP and my custom code, what's the safest order: PHP first, DB later? Staging on the same server using a copy of the DB, or locally with Docker (mysql:5.7 vs mysql:8.0)?  \n\\- Any experience with unmaintained plugins breaking on MySQL 8, and how would you test them before touching production?  \n  \nThanks, any checklist or war story is welcome.",
+    "developer": "Chrono_Wolf",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.webdev"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

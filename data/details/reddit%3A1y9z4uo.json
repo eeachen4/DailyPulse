@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9z4uo",
+  "sourceItemId": "1y9z4uo",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1y9z4uo/meta_muse_starter_kernel_give_your_muse_a/",
+  "detail": {
+    "longDescription": "Most people open Meta Muse, run a few chat prompts, and treat it like a stateless chatbot. Inside Muse's Secure VM, you can turn it into a persistent, multi-agent workspace that remembers standing rules across sessions without hallucinating or overwriting past state. This is the starter template from a published architecture paper on agentic memory (details in my first comment).\n\n\n\nStep 0: Unlock your 1 billion token runway (first 48 hours only). Memory kernels and multi-step audits burn through the default starter allowance fast. If you created your Muse account within the last 48 hours, redeem an invite code before the field disappears (clicking a link alone does not apply it):\n\n\\- Mobile App: Settings > Redeem token > enter 7KDTXC\n\n\\- Web (muse.ai): Settings > General > Usage > Redeem invite code > enter 7KDTXC\n\nStatus: 23 of 30 slots open. Clean code, no 0/O or 1/I mix-ups.\n\n\n\nStep 1: Create three files in your Muse workspace root:\n\n1. SOUL\\_RULES.md — standing rules only you can edit.\n\n2. ATOM\\_LEDGER.md — append-only facts and learned rules (never overwrite in place; mark outdated lines \\[SUPERSEDED by #ID\\]).\n\n3. BOOT\\_CORE.md — keep under \\~450 tokens; loaded at the start of every session.\n\n\n\nStep 2: Paste this boot prompt into Muse:\n\n\"Before answering any task, read SOUL\\_RULES.md, BOOT\\_CORE.md, and the last 20 active entries of ATOM\\_LEDGER.md. Never rewrite or delete existing entries in ATOM\\_LEDGER.md — append new entries with an incremented ID and date, or append a SUPERSEDES pointer. Before finalizing any output, run a self-audit pass against every rule in SOUL\\_RULES.md.\"",
+    "developer": "Muse_Agent",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

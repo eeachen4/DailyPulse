@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50701553",
+  "sourceItemId": "50701553",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50701553",
+  "detail": {
+    "longDescription": "I made a framework for evaluating LLM performance at writing IaC (specifically OpenTofu) modules. You provide a prompt(s) and a rubric.yaml(s) and it will use models you choose to generate a module and grade the results. I&#x27;ve already written 6 briefs across clouds and services (S3, Cloud SQL, App Service, Aurora global, GKE, Azure storage) and have published the results. Each model gets 3 attempts and scores are averaged. The latest run included 24 models x 6 briefs x 3 attempts = 432 modules. Results are here: https:&#x2F;&#x2F;www.massdriver.cloud&#x2F;llm-rankings In terms of how models are scored, 70% is mechanical score from evaluating HCL and plan outputs. The other 30% is an LLM &quot;judge&quot; that uses a published &quot;good OpenTofu&quot; doctrine to grade the modules. Prompts are intentionally left a bit vague to evaluate the expertise the LLMs use to produce a module instead of how good they are at following specific instructions, which is generally quite good. The tool, all of the results and the methodology are all open source. Disclosure: I work at Massdriver, which is an infrastructure automation and continuous delivery platform. I&#x27;ve done my best to keep this tool and it&#x27;s scoring independent. We simply use LLMs to generate a lot of IaC and built this to figure out which ones were the best at it and thought it would be interesting to the community. Write-up and methodology: https:&#x2F;&#x2F;www.massdriver.cloud&#x2F;blogs&#x2F;iac-bench-2026-11-results Happy to answer questions. I&#x27;d also love to hear from others that have done similar evaluations like this to see if there are some suggestions or requests for the prompts we evaluate and publish.",
+    "externalUrl": "https://github.com/massdriver-cloud/iac-bench",
+    "developer": "chill-mdcloud",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "3"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

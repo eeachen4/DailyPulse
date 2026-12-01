@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9ackc",
+  "sourceItemId": "1y9ackc",
+  "sourceUrl": "https://www.reddit.com/r/docker/comments/1y9ackc/why_we_copy_the_rust_toolchain_into_our_docker/",
+  "detail": {
+    "longDescription": "I maintain Scyvera, an open-source governance layer for AI agents. We ship it as a container with Python 3.12, Node 22, and Rust 1.100 in one image, so a single `docker run` covers all three runtimes. The interesting part for this sub is how the Rust toolchain got in.\n\nThe usual pattern is `RUN curl ... | sh`. We didn't do that. The toolchain is copied from a pinned official stage, and every base image is referenced by tag and digest:\n\nFROM rust:1.100 AS rust-toolchain\n\n\\# ...\n\nFROM python:3.12-slim@sha256:<digest> AS base\n\nCOPY --from=rust-toolchain /usr/local/cargo /usr/local/cargo\n\nCOPY --from=rust-toolchain /usr/local/rustup /usr/local/rustup\n\nThe reasoning:\n\n* A tag can move. `python:3.12` today is not `python:3.12` in six months. Digest pinning makes the build content-addressed.\n* `curl | sh` runs whatever the remote script is at build time. You can't attest a build that executes a moving script.\n* The `rustup-init` checksum-pinned option is a real middle ground. It still executes a downloaded installer, and every toolchain bump needs a new hash. We judged that a worse trade than a bigger layer.\n\nThe cost is image size, mostly the Rust layer. We accepted that because image size is a one-time pull cost, and reproducibility is a property you want on every build.\n\nWe publish multi-arch (amd64 and arm64) with BuildKit SBOM and provenance, plus a keyless cosign signature over the digest. The publish step is a maintainer command, not a CI job, so the PR pipeline never holds a registry credential.\n\nRuntime side: the container runs with a read-only root filesystem, tmpfs `/tmp`, `--cap-drop ALL`, `no-new-privileges`, host UID/GID, and network off by default. We never mount the Docker socket. It's the detail I'd check first in anyone's container setup, because a mounted socket turns \"contained\" into \"can start any container on the host.\"\n\nTwo questions for this sub, since you deal with these trade-offs daily:\n\n1. For a read-only `/work` mount where the agent also needs to write output, do you prefer a separate tmpfs output directory or a dedicated writable volume? We went with tmpfs.\n2. Is there a practical way to attest a digest-pinned toolchain layer beyond the SBOM and provenance we already publish?\n\nRepo: [github.com/Skull-boy/scyvera](http://github.com/Skull-boy/scyvera)",
+    "developer": "Trout_dev",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.docker"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

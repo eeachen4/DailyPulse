@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y97z59",
+  "sourceItemId": "1y97z59",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1y97z59/we_deleted_11500_lines_of_custom_scaletozero_glue/",
+  "detail": {
+    "longDescription": "I thought writing a Kubernetes scale-to-zero HTTP proxy would take a weekend. A few months later, our custom Node.js + Python idle gateway had grown to 4,500+ lines of proxy code (and ~11,500 lines total with CronJobs and 29 per-namespace NetworkPolicies), consumed ~855 MiB of resident RAM across 6 pods, took ~16.3s to wake a sleeping app, and occasionally hit Postgres deadlocks (40P01) from 5-second heartbeat loops.\n\nWe finally ripped the whole thing out on our bare-metal k3s cluster (Cilium full eBPF + gVisor + Traefik) and replaced it with KEDA + KEDA HTTP Add-on (0.16.0). Sharing the real numbers and a couple of gotchas in case anyone else is evaluating scale-to-zero options on Kubernetes:\n\n**Why we passed on Traefik Sablier:**\n- We tested Sablier first, but `dynamic` mode returns an HTML waiting page—which immediately broke `curl`, webhooks, and API clients.\n- `blocking` mode ran into redirect/concurrency race issues (sablier#1273).\n- KEDA's Go HTTP interceptor holds the TCP/HTTP stream cleanly until the target Pod passes readiness probes and returns `HTTP/2 200` with `+1.7ms` p50 steady-state overhead.\n\n**Measured before vs. after:**\n- Idle gateway memory: ~855 MiB (6 pods) -> ~153–174 MiB in clean PoC (~246 MiB across full production cluster traffic), roughly -70% to -80%.\n- Stateless HTTP cold wake (under gVisor): ~16.35s -> 2.383s in PoC, and 3.64–3.90s end-to-end in production.\n- Stateful apps with a ReadWriteOnce PVC: 12.661s cold wake (volume detach/reattach still dominates—something worth planning around if you run SQLite on local/RWO volumes).\n\n**Biggest takeaway:**\nReplacing custom glue with standard upstream `Deployment` + `Service` + `Ingress` + KEDA `HTTPScaledObject` (plus `ValidatingAdmissionPolicy` for route checks) mattered far more than any micro-optimization.\n\nFull write-up with architecture notes and benchmark tables if anyone wants the details:\nhttps://pangea.host/blog/deleting-our-custom-scale-to-zero-gateway-keda\n\nCurious how others here handle scale-to-zero for stateful RWO workloads—did you stick with KEDA, move to Knative, or just keep stateful pods warm?",
+    "developer": "Technical_Camp3162",
+    "comments": 9,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

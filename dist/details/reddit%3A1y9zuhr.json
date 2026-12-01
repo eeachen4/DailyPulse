@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9zuhr",
+  "sourceItemId": "1y9zuhr",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1y9zuhr/feature_engineering_for_mixedtype_timeseries/",
+  "detail": {
+    "longDescription": "I have time-stamped results from a set of checks. Each row includes a check name, a response value, and a creation time. Responses vary in type and scale: counts, decimal values, percentages, ratios, and dates.\n\nI’m using Isolation Forest to detect anomalies. I convert responses to numeric values with type-specific handling: percentages become proportions, large values are log-scaled, some counts are normalized by a related row count, and date responses are converted to numeric time-based values.\n\nI’ve tested three feature-set variants: **32 features** (numeric, ratio, time, frequency-encoded, and binary features; no one-hot encoding), **38 features** (the 32 base features plus six check-family one-hot features), and **43 features** (the 38 features plus five metric-type one-hot features).\n\nThe additional features describe recent behavior (previous-result changes, rolling deviations, robust historical deviation, range breaks, and volatility), check and table context (row-normalized values and related-check behavior), timing and history (execution gaps, weekday, history length, and baseline availability), and category frequency.\n\nFalse positives and false negatives remain high across the variants. I’m looking for general advice on validating whether engineered features represent useful signal, identifying redundant or noisy features, and evaluating feature sets for Isolation Forest.\n\nWhat approaches would you recommend?",
+    "developer": "Blazzer_BooM",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

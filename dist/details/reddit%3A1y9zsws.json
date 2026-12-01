@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1y9zsws",
+  "sourceItemId": "1y9zsws",
+  "sourceUrl": "https://www.reddit.com/r/artificial/comments/1y9zsws/training_multimodal_models_to_reason_about_human/",
+  "detail": {
+    "longDescription": "A hesitation does not necessarily imply uncertainty, just as confidence does not necessarily imply agreement. One of the challenges in multimodal social understanding is that individual behavioural cues can support several, sometimes competing, interpretations.\n\nWe've been exploring whether structured reasoning, inspired by Theory of Mind, can help multimodal models navigate this ambiguity. Today, we're releasing Inter-2 Deep and sharing some of the research behind it.\n\nThere are a few methodological decisions that might be interesting to others working on multimodal reasoning:\n- 𝗦𝘁𝗿𝘂𝗰𝘁𝘂𝗿𝗲𝗱 𝗶𝗻𝘁𝗲𝗿𝗽𝗿𝗲𝘁𝗮𝘁𝗶𝗼𝗻: A five-stage framework that moves from contextual and observable evidence through interpretation to signal prediction, distinguishing dimensions such as fluency and hesitation from interpersonal stance.\n- 𝗗𝗲𝗰𝗼𝘂𝗽𝗹𝗲𝗱 𝘀𝘂𝗽𝗲𝗿𝘃𝗶𝘀𝗶𝗼𝗻: Intermediate explanations were generated with teacher-model assistance, while final prediction targets came from human annotations.\n- 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 𝘄𝗵𝗲𝗻 𝗻𝗼𝘁 𝘁𝗼 𝗽𝗿𝗲𝗱𝗶𝗰𝘁: Background segments without labelled target behaviours were included during training to reduce unnecessary predictions.\n- 𝗗𝗮𝘁𝗮𝘀𝗲𝘁 𝗰𝗼𝗻𝘀𝘁𝗿𝘂𝗰𝘁𝗶𝗼𝗻: Our Signal-Bench P8 split comprises 11,462 clips from 435 recordings across four domains, with recording-level separation between training and evaluation. \nIn our evaluation across 2,397 conversational clips, we found that:- Deep preserved nearly 97% of the recognition performance of our strongest comparable direct-answer model.\n- It produced fewer signal predictions, with a higher proportion being correct.\n- A reasoning-trained checkpoint completed every evaluation response within a 2,048-token budget.\n- Separate reasoning-trained checkpoints showed improvements across broader social understanding tasks on EmoBench-M, including emotion, intent, humour and sarcasm. \n\nThe training data compositions differ between the models, so this should not be interpreted as a controlled ablation of reasoning alone.\n\nOne question that remains particularly interesting is how to evaluate the quality of social reasoning itself. A correct prediction accompanied by a plausible explanation does not establish that the explanation is faithful to the model's computations or adequately grounded in the audiovisual evidence.\n\nWould counterfactual evaluations, where individual behavioural cues are systematically altered or removed, offer a better way of assessing this? And how should such evaluations account for multiple equally plausible interpretations?\n\nI'd be interested in hearing from others working on multimodal reasoning, interpretability or computational Theory of Mind.\n\nResearch and methodology: https://www.interhuman.ai/blog/inter-2-deep",
+    "developer": "interhumanAi",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.artificial"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

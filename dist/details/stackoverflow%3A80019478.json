@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019478",
+  "sourceItemId": "80019478",
+  "sourceUrl": "https://stackoverflow.com/questions/80019478/hdf5plugin-is-asking-me-to-import-itself-before-i-can-import-it",
+  "detail": {
+    "longDescription": "I'm having this strange error when trying to process some scientific data using the nexusformat module. My code started as this: from nexusformat.nexus import nxload data = nxload('815641-diffraction.nxs') print(data.tree) # Displays the full hierarchy Which gave me the following error: ImportError: You should import hdf5plugin before importing h5py or PyTables However, when I tried to include import hdf5plugin , it gave me the same error, but coming from the import hdf5plugin line. ImportError Traceback (most recent call last) File c:\\~~~\\datavis.py:11 9 print(\"Hello world\") 10 #%% ---> 11 import hdf5plugin 12 from nexusformat.nexus import nxload 13 data = nxload('815641-diffraction.nxs') File ~\\AppData\\Local\\anaconda3\\envs\\PlotEnv2\\Lib\\site-packages\\hdf5plugin\\__init__.py:69 67 if compiler is not None: 68 if (\"h5py\" in sys.modules) or (\"PyTables\" in sys.modules): ---> 69 raise ImportError(\"You should import hdf5plugin before importing h5py or PyTables\") 70 current_path = os.getenv(\"HDF5_PLUGIN_PATH\", None) 71 plugin_path = os.path.join(os.path.dirname(__file__), 72 compiler) ImportError: You should import hdf5plugin before importing h5py or PyTables",
+    "developer": "L1qu1dN1trog3n",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "68"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}
