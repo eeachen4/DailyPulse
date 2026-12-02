@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yas262",
+  "sourceItemId": "1yas262",
+  "sourceUrl": "https://www.reddit.com/r/docker/comments/1yas262/phantom_container_processes_clogging_up_memory_on/",
+  "detail": {
+    "longDescription": "We're running a Windows Server host that creates runs and deletes Docker containers for development and CI/CD. All of them are Microsoft Dynamics 365 Business Central containers created with the BcContainerHelper powershell module. Every few months the host's memory gets clogged up and our main suspected cause are processes that belong to containers that no longer exist. The only fix we have found so far is rebooting the host.\n\nWhen we fetch processes with 'Get-Process sqlwriter' 99% of the time we find that they match the number of container processes, the only mismatch being when we start having memory issues. This lead us to a suspicion that a container process is left hanging after container deletion or perhaps faulty creation. Has anyone else encountered a similar issue with sqlwriter processes and if so did anyone manage to resolve/prevent it?",
+    "developer": "ShortBoysenberry6173",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.docker"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

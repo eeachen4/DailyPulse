@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yag07g",
+  "sourceItemId": "1yag07g",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1yag07g/why_running_an_ai_agent_test_once_is/",
+  "detail": {
+    "longDescription": "If you test traditional software once and the assertion passes, it passes. If you test an AI agent once and it passes, **you have learned almost nothing**.\n\nOn a 1/1 green test run, the 95% Wilson confidence lower bound is just **20.7%**. A workflow that fails 30% of the time in production still passes on the first try 7 times out of 10.\n\nAnd in multi-step agents, a single \"green\" output often hides real production bugs:\n\n1. **Two orders, one intent:** A write tool times out on the client after the server already processed it. The agent sees no error, retries, and silently creates a duplicate order.\n2. **200 OK with an empty** `[]` **payload:** A lookup tool swallows an upstream error and returns `[]`. The agent treats \"no error\" as \"done\" and writes a confident answer built on nothing.\n3. **Activity without progress:** An agent loops through tool calls for hours without changing the actual goal state—every step counter says it's working while burning tokens.\n4. **Silent reasoning exhaustion:** A reasoning model burns its entire token budget thinking and returns empty text (`finish_reason: \"length\"`), looking like a provider outage.\n\nWhen teams ship agents with tool calls, a single-run final-text check misses all four:\n\n* **Blocker gates** (write idempotency + read-back, explicit `ok | empty | error | unknown` tool statuses, Zod schemas) need 100% deterministic passes on every PR.\n* **Capability gates** need multi-run sampling (N ≥ 3 to 5) gated on the **95% Wilson lower bound**, not a lucky 1/1 pass.\n\nHow is your team currently deciding whether an agent change is \"good enough\" to deploy? \n\nAre you asserting on the tool trajectory and running multi-sample evals in CI, or still relying on local vibe checks?\n\nThanks in advance for any hints and best practices. Much appreciated.",
+    "developer": "abenko83",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LangChain"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

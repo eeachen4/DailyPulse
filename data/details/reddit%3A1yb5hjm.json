@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb5hjm",
+  "sourceItemId": "1yb5hjm",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yb5hjm/i_finetuned_qwen2515b_into_a_jevstyle_decision/",
+  "detail": {
+    "longDescription": "I fine-tuned Qwen2.5-1.5B-Instruct twice, training both its decision head and model weights using approximately **700K examples** from SargeDev/jev-distill-corpus-v3\n\nThe entire fine-tuning process took approximately **20 hours** on my RTX 5060 Laptop GPU (8GB VRAM).\n\nUnlike traditional LLMs that generate text token by token, **QJev doesn't generate text at all. It directly makes decisions.**\n\nFor example, when playing Snake, it evaluates LEFT, RIGHT, UP, and DOWN, assigns each move a confidence score, and selects the best action in a single forward pass.\n\nOpenCV → QJev Pipeline:  \nInstead of a heavy Vision-Language Model, I used OpenCV for game detection and connected it directly to QJev for real-time action selection (\\~28ms).\n\n# Performance\n\nTested on my RTX 5060 Laptop GPU (8GB VRAM).\n\n|Model|Inference|Latency|\n|:-|:-|:-|\n||\n|Official JEV (TypeSafe AI)|Cloud|\\~100–200ms|\n|**QJev-1.5B**|**Local rtx 5060 laptop**|**\\~26–30ms**|\n\nQJev trades some decision accuracy for faster, lightweight local inference with just 1.5B parameters.\n\n# Try It\n\n    git clone https://github.com/AnkitNayak-dev/QJev-1.5B\n    cd QJev-1.5B\n    pip install -r requirements.txt\n    pip install -r examples/snake/requirements.txt\n    python examples/snake/qjev_snake_agent.py\n\n# What's Next?\n\nPlanning to test it on **Super Mario Bros (NES)** next!\n\nWhat other games should I try? I'm open to collaborations, experiments, and contributions.\n\nFor more technical details, architecture, benchmarks, evaluation results, and implementation details, check out the GitHub repository:\n\nGitHub: [https://github.com/AnkitNayak-dev/QJev-1.5B](https://github.com/AnkitNayak-dev/QJev-1.5B)  \nModel: [https://huggingface.co/AnkitNayak-dev/QJev-1.5B](https://huggingface.co/AnkitNayak-dev/QJev-1.5B)",
+    "externalUrl": "https://v.redd.it/kphu3mnrp65i1",
+    "developer": "Cod3Conjurer",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

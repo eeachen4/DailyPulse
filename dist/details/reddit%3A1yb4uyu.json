@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb4uyu",
+  "sourceItemId": "1yb4uyu",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yb4uyu/i_built_a_computer_out_of_ebay_leftovers_acquired/",
+  "detail": {
+    "longDescription": "The idea was to serve DeepSeek-v4-Flash 0731, and with a limited budget I lucked out on a set of 8x16GB DDR4 sticks to marry to my legacy Radeon VII... And then I saw a V100 32GB already in UK with a fan that I couldn't pass up (which turned out to be a great investment, looking at the prices right now, holy fuck), and then Qwen-3.8-27B dropped, and now we're here.\n\nMy main silly idea was to maybe run higher quants of DeepSeek and feeding that off a 4x NVMe drives RAID - which didn't really work. The RAID is still useful, loading models into V100 is snappy (at basically full PCIe3.0-x16 speeds!), and once my homebrew harness (yea yet another one, forgive me reddit for I have slopped) has a handle on storing and restoring KV caches I expect it to be even more useful... But for serving deepseek it's not the bee's knees.\n\nBallpark guestimate was that I'd be getting about 20-25t/s generation on dsv4f (IQ3), in practice it turned out to be about 10. Disappointing, yes, but still fairly usable! Qwen-3.8-27B on V100 has been all over the sub, my numbers are exactly the same as everybody else's: 40-60 t/s generation on ninfer fork and NVFP8 variant of Swift. I'm yet to try 1cat, there's just so much infrastructure to wrangle, send help :D \n\nI have been making an effort to use my local stuff primarily, and only reaching for API-served when I absolutely must, and after a bit of an adjustment to new speeds (damn gemini is sonic-fast) I'd say 80% of my usage is now sovereign, woo! And I have not evolved my workflows yet into \"run a model overnight to try and crack a problem, review in the morning\" - we'll see how that works out.\n\nOverall - I know it's preaching to the choir, but local is good and usable and if you can swing it, I think you should do it. It's fun. Go have some fun :3",
+    "externalUrl": "https://www.youtube.com/watch?v=7cd_W8LXeVY",
+    "developer": "Taugeshtu",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "youtube.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

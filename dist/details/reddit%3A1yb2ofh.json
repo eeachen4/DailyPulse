@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb2ofh",
+  "sourceItemId": "1yb2ofh",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yb2ofh/running_cellgemma_in_llamacpp_a_tokenizer_fix_and/",
+  "detail": {
+    "longDescription": "Yesterday Google Deepmind released CellGemma, a Gemma 4 E4B fine-tune that predicts how human cells respond to drugs, CRISPR knockdowns and cytokines. it adds about 20k gene symbols to the vocab as single tokens and predicts the residual from a mean-shift baseline, then small per-dataset decoders turn the ranked gene list into fold changes.  \n  \ni wanted to run it locally so I ported it to llama.cpp. a few things broke along the way:  \n  \n\\- the converter typed the gene tokens as normal BPE pieces, so MYC got split up instead of staying one token. retyping them as USER\\_DEFINED fixed it and full prompts now match HF token for token  \n\\- Q8\\_0 gave NaN logits after 20-30 tokens, every single time. bisected it down to ffn\\_down, keeping just that in bf16 fixes it  \n\\- greedy parity vs transformers: BF16 matches 64/64 tokens, Q8\\_0 matches 47/64 then swaps two neighbouring genes  \n  \nAnyways, ended up wrapping it in a free open source windows app (Rust/Tauri, no python at runtime). about 4 min per prediction on an RTX 4000 Ada. contributors very welcome, especially for linux/mac builds and AMD testing.  \n  \nrepo: [https://github.com/Fazmin/cellgemma-workbench](https://github.com/Fazmin/cellgemma-workbench)  \nparity notes: [https://github.com/Fazmin/cellgemma-workbench/blob/main/scripts/PARITY.md](https://github.com/Fazmin/cellgemma-workbench/blob/main/scripts/PARITY.md)",
+    "externalUrl": "https://i.redd.it/7ka8w935335i1.png",
+    "developer": "Zipidyzip",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

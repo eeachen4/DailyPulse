@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb4ntq",
+  "sourceItemId": "1yb4ntq",
+  "sourceUrl": "https://www.reddit.com/r/software/comments/1yb4ntq/kinodisc_dvd_authoring_app_made_in_rust_v137_open/",
+  "detail": {
+    "longDescription": "Hey r/software,\n\nSince it's Wednesday I figured I'd share something I've been working on. Kinodisc is a free, open-source (GPL-3) desktop app that turns your videos into DVD-Video, AVCHD or Blu-ray discs with real menus. It runs on Windows, Linux and macOS and also has a command-line version with the same engine (if you're lazy you can ask an AI to use the command-line version to make an ISO and it works, but only do it if you're very very lazy about it).\n\nFull disclosure: a lot of the code was written with AI help (\"vibe coding\"), but this wasn't a weekend thing. It's been over a month of development, and every release went through long test rounds: discs verified against the specs, and ISOs burned and played on real hardware (a PS4 and a \\~10 year old DVD player hooked to a regular TV). Anything that broke on real hardware got fixed before release.\n\nWhat it does:\n\n- DVD-Video (NTSC/PAL), AVCHD on a regular DVD, and Blu-ray, all with menus (templates, animated thumbnails, menu music, chapters)\n\n- Fills the disc: it plans the bitrate for the whole disc and lands at about 99.4–99.7% of a DVD-5\n\n- MPEG-2 for DVD: I benchmarked it against HCenc (the classic DVD encoder). On average it comes out about even. It's ahead on live action and still behind on some animation. 24 fps films on NTSC DVD are stored as 24p with pulldown flags, the way commercial DVDs do it.\n\n- H.264 for AVCHD/Blu-ray via x264, two passes, plus an optional 3-second GOP that saves 6–20% vs 1 s (tested fine on PS4)\n\n- Subtitles (SRT/ASS/PGS): they look clean on DVD, show on PS4 in AVCHD, can be on by default, or burned into the image\n\n- Trimming with a frame-accurate timeline, multiple audio tracks, a preview with a virtual remote, a disc verifier, and direct burning\n\n- Available in 7 languages: English, Spanish, Portuguese, French, German, Italian and Japanese\n\n- Light and dark themes, and a first-run guide\n\nWhat it doesn't do yet: H.265 / UHD Blu-ray. That's next on the list, but I have no way to test it on real hardware yet. For the next release I'm doing fonts and colors for subtitles and more, but since this is a very stable version I'll wait until I have more suggestions.\n\nA few honest notes:\n\n- The Windows installer isn't code-signed (no budget for a certificate), so SmartScreen will warn you. SHA-256 hashes for every file are in SHA256SUMS.txt on the release page.\n\n- I've only tested the app myself on Windows. The Linux and macOS builds are there, but I haven't checked them on those systems.\n\n- Blu-ray discs pass the verifier, but I couldn't play one on a real Blu-ray player (I don't have a Blu-ray burner). DVD and AVCHD were tested on real hardware.\n\nDownload and screenshots: [https://github.com/Nicolasalucin/kinodisc/releases/tag/v1.3.7](https://github.com/Nicolasalucin/kinodisc/releases/tag/v1.3.7)\n\nFeedback is very welcome, especially if you try a disc on a standalone player. I'd love to know what works and what doesn't.\n\npd: if someone asks why i did this app the reason is quite simple it isn't because of money i don't need a lot of money either way tbh i did it because dvd editor apps are very outdated just look at multiavchd when was the last time it updated? 2012? or dvdstyler they are very old and im just filling the gap to modernize it and because i would feel happy making other people happy with this app helping people keep the physical media alive and because as a child i always watched dbz on the dics don't ask where i brought them.",
+    "developer": "Melodic_Concern459",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb5iqj",
+  "sourceItemId": "1yb5iqj",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yb5iqj/inclusionaiqwen3827bubtree_hugging_face/",
+  "detail": {
+    "longDescription": "**Qwen3.8-27B-UBTree-B16** accelerates [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) with a five-layer parallel draft network and a trainable bigram selector. The draft produces candidate tokens, the selector connects them into a tree, and Qwen3.8-27B checks the proposed continuations.\n\nLoad this checkpoint together with its target model, which supplies the tokenizer, token embeddings, and language-model head. The draft alone does not provide a text-generation service. This model card covers text inference.\n\n# [](https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree#how-ubtree-works)How UBTree works\n\n[](https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree/blob/main/assets/ubtree_pipeline.png)\n\n*UBTree pipeline*\n\nUBTree uses unigram predictions to propose tokens and bigram scores to choose branches:\n\n1. Predict candidates for several future positions in one parallel draft pass.\n2. Estimate how well neighbouring candidates fit together with the selector.\n3. Assemble a candidate tree up to the requested node budget.\n4. Run target verification and append the accepted tokens to the output.\n\nThe draft backbone starts from DFlash training, then learns jointly with the selector. Method details and tree-native supervision are described in the [paper](https://arxiv.org/abs/2609.39972).\n\n# [](https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree#model-specifications)Model specifications\n\n|Item|Value|\n|:-|:-|\n|Target model|[Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)|\n|Draft architecture|`Qwen3UBTreeModel`|\n|Draft backbone|5 full-attention Transformer layers|\n|Parameters stored in this checkpoint|1,841,887,774 (1.842B)|\n|Weight dtype|BF16|\n|Hidden size|5,120|\n|Attention heads / KV heads|24 / 4|\n|Target auxiliary feature layers (zero-based)|5, 19, 33, 47, 61|\n|Draft block size|16, including the anchor|\n|Candidate top-k|64 per draft position|\n|Default verification tree budget|64 non-root nodes + 1 anchor|\n|Serving tree budget below|32 nodes, including the anchor|\n|Training|DFlash warm start, followed by joint backbone and selector training|\n\nThe parameter count excludes the embeddings and output head loaded from the target. **B16** specifies the draft block size; the serving tree budget is configured separately. The serving profile overrides the checkpoint's 65-node default with a 32-node tree.",
+    "externalUrl": "https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree",
+    "developer": "jacek2023",
+    "comments": 12,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "huggingface.co"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

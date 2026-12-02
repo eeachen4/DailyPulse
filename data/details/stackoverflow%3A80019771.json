@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019771",
+  "sourceItemId": "80019771",
+  "sourceUrl": "https://stackoverflow.com/questions/80019771/trouble-with-tooltip-behavior-shifting-up-and-displaying-twice-in-jquery-ui-1",
+  "detail": {
+    "longDescription": "I've been tasked with updating jquery-ui on an old web site from version 1.12.1 to 1.14.2. This web site has a dozen or so inputs with tooltips (via the TT widget); each one has unique styling and positioning. I know there have been a lot of changes to the API and I've read the docs but I still can't seem to get it to work correctly. So, I wrote a small, single-file test case to experiment with. I am getting some of the same issues with this test. The two main problems I'm seeing: After I pass the mouse over the input elements, the TT text gets inserted at the bottom of the page, unstyled, in addition to being displayed as TTs. When I roll over (or cursor into) an input, the TT initially gets displayed (correctly) but then, after a second or so, it jumps to a position higher than the initial position, by roughly the height of the initial TT box. $(function() { //$(document).tooltip( { show: { effect: \"fade\", duration: 400 }, hide: { effect: \"fade\", duration: 400 } } ); $('#idFirst').tooltip({ classes: { 'ui-tooltip': 'required' }, position: { my: \"left center\", at: \"right+15 center\" } }); $('#idMiddle').tooltip({ classes: { 'ui-tooltip': 'optional' }, position: { my: \"left center\", at: \"right+15 center\" } }); $('#idLast').tooltip({ classes: { 'ui-tooltip': 'required' }, position: { my: \"left center\", at: \"right+15 center\" } }); }); .required { background: pink; max-width: 25em; padding: 4px; border: 2px solid darkred; border-radius: 6px; } .optional { background: cyan; max-width: 25em; padding: 4px; border: 2px solid blue; border-radius: 6px; } #idFirst, #idMiddle { margin-bottom: 1em; } <script type='text/javascript' src='https://code.jquery.com/jquery-4.0.0.min.js'></script> <!-- 4.0 --> <script type='text/javascript' src='https://code.jquery.com/ui/1.14.2/jquery-ui.min.js'></script> <!-- 1.14.2 --> <h1>What was your name???</h1> <div> <input id=\"idFirst\" type=\"text\" size=\"20\" title=\"Enter your first name (required)\" /> </div> <div> <input id=\"idMiddle\" type=\"text\" size=\"20\" title=\"Enter your middle name or initial (optional)\" /> </div> <div> <input id=\"idLast\" type=\"text\" size=\"20\" title=\"Enter your last name (required)\" /> </div>",
+    "developer": "user161165",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "98"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

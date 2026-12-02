@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50721854",
+  "sourceItemId": "50721854",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50721854",
+  "detail": {
+    "longDescription": "Hi there! I build a single binary to solve my biggest pain - checks before Helm version upgrades in my cluster. It scans current vs desired Helm chart version and gives an output about silently dropped values, selectors that cannot change, new required values, deprecated APIs, CRD issues, etc. and many more optional via additional flags like helm 3 vs 4. I designed it on a way that it never communicates directly with your Kuberentes cluster - you can export facts and use them, but otherwise you can just parse the helm chart, specify versions and provide your specific values.yaml that you use (you can even skip that if you want) and it will do the comparison. For the most common helm chart you can even do it online - https:&#x2F;&#x2F;stageproof.github.io&#x2F;index&#x2F;values&#x2F; Nothing is collected, no info is send back to central server, it can even run offline if you already have the chart locally. It can be used as part of the pipeline, blocking MRs if stageproof check fails (stageproof check-pr), integrated with rennovate. How it works - it renders the current vs updated values and it scans them in real, temporal api-server, there is even option to do --live check (false by default), which brings temporary kind cluster to do close to real case scenario tests - install current chart, upgrade to new one, smoke test, then rollback to current version to verify if that passes as well, --live uses prebuild container image with kind, kubectl, and helm inside. I am already using it in production. There is nightly build that checks top 300 most starred helm charts for new versions, this is how the index is build with 22485 reports already, but the project is new and there may still be bugs, will be glad if you open an issue when you spot some. It&#x27;s free and open source with no registration required, no AI scans, no data collection. Single binary that you can just download and run everywhere. Apache-2.0 license.",
+    "externalUrl": "https://github.com/stageproof/stageproof",
+    "developer": "kodka",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "3"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

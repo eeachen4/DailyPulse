@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80019417",
   "sourceItemId": "80019417",
+  "fetchedAt": "2026-12-02T21:31:40.215Z",
   "sourceUrl": "https://stackoverflow.com/questions/80019417/how-to-use-docker-buildkit-cache-mounts-with-a-non-root-user-without-hardcoding",
   "detail": {
     "longDescription": "I’m securing the Node.js Dockerfile to run as non-root along with utilizing Buildkit’s --mount=type=cache to speed up npm ci for CI/CD: FROM node:22-slim WORKDIR /app COPY package*.json ./ USER node RUN --mount=type=cache,target=/home/node/.npm \\ npm ci --omit=dev This is broken due to EACCES: permission denied as BuildKit defaults to mounting the cache directory as root:root. I tried: Mounting with uid=1000,gid=1000 hardcoded Works for node:22-slim, breaks silently when I change the base image or use custom users with non-1000 uid. Running npm ci as root and fixing ownership afterwards Fixes the cache mount, however causes chown -R to duplicate all the node_modules into a new layer, increasing the image size. Is there a way to mount the cache directory with matching user permissions in BuildKit without hardcoding any numbers?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "86"
+        "value": "99"
       },
       {
         "label": "状态",

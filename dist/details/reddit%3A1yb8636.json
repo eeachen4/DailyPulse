@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb8636",
+  "sourceItemId": "1yb8636",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1yb8636/is_this_how_your_team_runs_terraform_or_am_i/",
+  "detail": {
+    "longDescription": "I put together this sketch of how I think a team should run Terraform safely:\n\n* State in one S3 bucket with `use_lockfile = true`, one state file per environment\n* Every change goes through a PR, and CI posts the `terraform plan` as a comment\n* After merge, CI applies to dev and staging automatically\n* Prod waits for a senior engineer / tech lead to approve\n* A nightly `plan -detailed-exitcode` alerts us if someone changed things in the console\n\nA few things I'm unsure about:\n\n1. Do you let anyone apply from their laptop, even read-only plans against prod?\n2. Separate folders per environment, or workspaces?\n3. Is a nightly drift check enough, or do you run it more often?\n\nCurious how your team actually does it, especially if you're a smaller team without a dedicated platform team.",
+    "externalUrl": "https://substack.com/@adikaherick/note/c-401654511?r=2a1zsf&utm_source=notes-share-action&utm_medium=web",
+    "developer": "Nice_Thought_2000",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "substack.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

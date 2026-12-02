@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yb9y3u",
+  "sourceItemId": "1yb9y3u",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yb9y3u/we_ship_an_agent_on_a_35k_mini_pc_that_reads_the/",
+  "detail": {
+    "longDescription": "Not a benchmark post. A deployment post, because the interesting part of running local models for a business is everything except the model.\n\nSetup we sell: a mini PC (Ryzen AI Max, 128 GB unified memory), or a workstation, or a DGX Spark. Qwen3.8-Flash-Next or gpt-oss-120b locally, a 32B model for the routing and small steps, and a fallback to a hosted model only when the customer allows it.\n\nWhat actually made it work in an office:\n\n\\- The agent has to use a real browser and a real desktop. Half the systems in an Indian mid-size company are a Tally window and a bank portal with a captcha. Computer use is not a demo trick, it is the integration.  \n\\- Approvals are a product feature, not a safety note. Money moves, a letter goes out, a contract gets signed: all of it waits for a person in an inbox.  \n\\- Context windows are not the problem. Knowing which of 400 documents is the current version is. That is a retrieval and permissions problem.  \n\\- Everything must survive a model swap. We install a better open model on the same machine and nothing in the workflow changes.\n\nLatency numbers on the mini PC, if useful: a 7-step request, three tools, about 40 seconds wall clock, most of it the browser step waiting on Tally.\n\nHappy to go deeper on the routing, the desktop control loop, or the audit log schema.",
+    "externalUrl": "https://v.redd.it/8qjhnux7j75i1",
+    "developer": "Turbulent_Ad6290",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
