@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ybzrth",
+  "sourceItemId": "1ybzrth",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1ybzrth/arktype_30_settheoretic_precompilation_for/",
+  "detail": {
+    "longDescription": "library author here! ArkType 3.0 adds `@ark/aot`, an optional build-time precompiler that compiles runtime validation schemas into standalone plain JS — closer to Rust's `serde_derive` than an interpreted validator, while keeping zero-build dynamic mode unchanged.\n\nthe three main compiler pieces:\n\n1. **set-theoretic reduction before codegen:** definitions lower into a normalized set graph (`arksets`) before emitting JS. unions auto-discriminate into an O(1) `switch` without declaring a discriminator, branches skip checks already implied by the tag, overlapping ranges collapse (`> 0 & >= 10` \\-> `>= 10`), and unsatisfiable intersections fail the build.\n2. **zero** `ts-patch`**, zero** `new Function`**:** parses modules with `oxc` inside standard bundler plugins (Vite, esbuild, webpack, Rolldown, Turbopack, Bun, Node) so `tsgo` and Node type-stripping keep working, and strict CSP / Cloudflare Workers run compiled checks at full speed.\n3. **numbers (precompiled vs Zod 4):** 15x faster validation (median across 32 scenarios; #1 on public speed benchmarks), 21x smaller bundles (`1.21 kB` vs `25.1 kB` gz on Valibot's login form — smaller than Valibot's `1.56 kB` too), and 63x lighter startup on Node 24.\n\nrelease post: [https://arktype.io/docs/blog/3.0](https://arktype.io/docs/blog/3.0) | benchmarks: [https://arktype.io/docs/precompile/benchmarks](https://arktype.io/docs/precompile/benchmarks)\n\nhappy to answer questions on the set algebra, codegen, or benchmarks!",
+    "externalUrl": "https://arktype.io/docs/precompile",
+    "developer": "ssalbdivad",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "arktype.io"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

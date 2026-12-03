@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80019819",
   "sourceItemId": "80019819",
+  "fetchedAt": "2026-12-03T22:24:39.828Z",
   "sourceUrl": "https://stackoverflow.com/questions/80019819/how-to-check-if-an-event-target-is-contained-in-a-node-that-is-sensitive-to-clic",
   "detail": {
     "longDescription": "I am writing a dblclick event handler using the event delegation technique, and I want to catch events that happen within a particular kind of node, but only when clicking would not have led to any other action. For example: // some event handler defined in a completely separate place document.addEventListener('click', ev => { if (ev.target.closest('button.my')) { console.log(\"button clicked!\"); } }); document.addEventListener('dblclick', ev => { // XXX: this handler should be skipped // if we clicked on a link or a button if (ev.target.closest('.container')) { console.log(\"double click!\"); } }); <div class=\"container\" id=\"a\"> hello <a href=\"https://example.com/\">hello</a> <b>hello</b> <a href=\"#b\">hello</a> <button type=\"button\" class=\"my\">hello</button> hello </div> <p> no handler here <div class=\"container\" id=\"b\"> hello <select><option>hello</option></select> <b>hello</b> <input type=\"text\" value=\"hello\"> hello </div> I would like my handler to run if we clicked on text directly in a .container node, or within any descendant formatting element, but not on a link or a button, or anything else that could respond to click events on its own. Is there some ready-made predicate to test, or do I have to manually write out all possibilities, like if (!ev.target.closest(':any-link, button, select, input, ...')) return; ?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "102"
+        "value": "125"
       },
       {
         "label": "状态",

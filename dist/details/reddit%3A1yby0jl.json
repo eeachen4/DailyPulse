@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yby0jl",
+  "sourceItemId": "1yby0jl",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yby0jl/how_i_order_the_checks_on_an_agents_output_code/",
+  "detail": {
+    "longDescription": "I've been building a pipeline where agent output feeds into things that cost money, so I had to get serious about checking work before anything downstream acts on it. Sharing the order I landed on, because the order turned out to matter more than any single check.\n\n1. **Split the job into steps with a contract.** Each step declares what it hands back: format, required fields, time limit, and any invariants the agent itself claims (totals match line items, dates ascending, no duplicate IDs). If a step can't state a contract, I treat it as unverified instead of guessing.\n2. **Run anything untrusted in a sandbox, fail-closed.** If the sandbox errors or times out, the step fails. No \"let it through so the pipeline doesn't stall\".\n3. **Deterministic checks next, and they get a veto.** Parse it, validate the schema, recompute the sums, check ordering, check it came back inside the time limit, check the agent's own declared invariants. Cheap, boring, and they never hallucinate. Any hard violation ends the step, whatever comes after.\n4. **LLM judge last, with a floor.** Only output that survived step 3 gets graded for quality, against a rubric, with a minimum score to pass. A hard violation caps the score below the floor, so the judge can't talk its way past a broken total.\n5. **Keep the failures.** Every step result, pass or fail, gets logged with the input hash, output hash and the check that decided it. Failures sitting next to passes are what make a pass rate mean anything.\n\nThe main lesson: an LLM judge on its own is easy to fool. Confident, well-formatted output with one wrong number in it reads as high quality to a model. Putting code in front of the model fixed most of that.\n\nWhere I'm still unsure: steps that are mostly subjective (summaries, copy), where there's very little to check deterministically. What do people use there besides a judge and a rubric? Pairwise comparison against a reference? Multiple judges? Human spot checks?",
+    "developer": "NovaRail",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

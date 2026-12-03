@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ybxyt3",
+  "sourceItemId": "1ybxyt3",
+  "sourceUrl": "https://www.reddit.com/r/selfhosted/comments/1ybxyt3/cloudflare_tunnel_remote_media_streams_sometimes/",
+  "detail": {
+    "longDescription": "\n\n\n\nI self-host Emby and a few remote users connect through a Cloudflare Tunnel (cloudflared 2026.11.2 on Linux). For some of them a film regularly fails to start. The server side looks healthy, so I'm wondering whether this is a Cloudflare Tunnel thing that Plex and Jellyfin users run into as well.\n\n\n\nThe pattern is the same every time. The player asks for the original file, drops that first request after about 0.4 seconds as usual, and opens a second one. That second request stays open for 15 to 80 seconds without playback starting, and then the app gives up. In every failed start I could check, the two requests arrived at different Cloudflare locations within half a second (the code at the end of the Cf-Ray header). That switch also happens in some starts that work, so I'm not sure it's the cause.\n\n\n\nIt isn't tied to time of day or to particular files. The same title often starts fine for another remote viewer on the same evening, and it starts right away when I play it on my phone over mobile data through the same tunnel. One viewer whose app waits longer gets a slow start instead of a failed one, and also sees short stutters mid-film, probably when the long download breaks and the player reconnects.\n\n\n\nI've already ruled out a few things. Responses aren't cached (cf-cache-status DYNAMIC) and range requests come back correctly. Throughput through the tunnel is 300 to 480 Mbit/s, and storage reads take a few hundredths of a second. The cloudflared log shows no dropped tunnel connections around the failures I checked. Switching the tunnel protocol from QUIC to http2, and turning off HTTP/3 between viewers and Cloudflare, didn't stop it.\n\n\n\nThere's a longer write-up with server logs on the Emby forum: [https://emby.media/community/topic/151061-remote-direct-play-sometimes-never-starts-after-the-intro-cloudflare-tunnel-anyone-else/](https://emby.media/community/topic/151061-remote-direct-play-sometimes-never-starts-after-the-intro-cloudflare-tunnel-anyone-else/)\n\n\n\nNext I want to test one viewer without the tunnel. I know about the debate around Cloudflare's terms for video, so I'm mainly after experiences with the connection itself.\n\n\n\nHave you seen streams through a Cloudflare Tunnel stall at the start or break mid-film like this? If you moved away from the tunnel, what did you move to (port forward, a VPS with WireGuard, Tailscale), and did it fix it?",
+    "developer": "j_krol",
+    "comments": 12,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.selfhosted"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

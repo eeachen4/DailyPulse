@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.02712",
+  "sourceItemId": "2612.02712",
+  "fetchedAt": "2026-12-03T22:24:39.828Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.02712",
+  "detail": {
+    "longDescription": "arXiv:2612.02712v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) have become the default framework for connecting perception to language, yet perception remains tied to the language model it was trained with. Most systems, from adapter-based models to natively multimodal ones, still train their encoders jointly with one specific LLM, forcing retraining whenever a new language backbone arrives and breaking down for data-scarce modalities. Projecting frozen off-the-shelf encoders into unseen LLMs also falls short, because semantic and modality-specific information remain entangled. We study how to train perceptual encoders that arbitrary unseen LLMs can read directly, without compressing perception into words; we call the resulting representations Language-Native. To our knowledge, this is the first framework to optimize the language-shared variance fraction $\\eta$ during training rather than diagnose it afterward. By orthogonally splitting each feature into a language-shared subspace and a private complement, each modality aligns once to one frozen reference LLM in one to two GPU-hours, or under three hours from scratch for 3D fMRI. Any unseen frozen LLM, including Transformers, state-space models, and linear-attention hybrids, then connects in under a minute from plain text alone, with zero target-LLM multimodal pairs or weight updates. Across vision, audio, video, and 3D fMRI, one frozen encoder per modality transfers across six LLM families, reaching 96.0% COCO groundedness on Qwen3-8B, 93.7% on Olmo3-7B, and 90.0% on Mamba-2 hybrid Nemotron-3-4B with near-parity ImageNet classification and pixel reconstruction. Independently aligned encoders also compose audio and video without paired audio-video data and generalize zero-shot to unseen languages and held-out object categories. Language-Native representations provide a simpler, reusable foundation for modular multimodal intelligence. Code coming soon.",
+    "developer": "Yipeng Sun, Andreas Maier",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.AI"
+      },
+      {
+        "label": "第一作者",
+        "value": "Yipeng Sun, Andreas Maier"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

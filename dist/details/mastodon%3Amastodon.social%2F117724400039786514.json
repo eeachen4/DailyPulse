@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117724400039786514",
+  "sourceItemId": "mastodon.social/117724400039786514",
+  "fetchedAt": "2026-12-03T22:24:39.828Z",
+  "sourceUrl": "https://infosec.exchange/@blobster/117724399969863097",
+  "detail": {
+    "longDescription": "@flyingpenguin Trying to be a good boy, I  created a brand new ssh user key using algo `mldsa44-ed25519`. Then I did:\n\n```\n$ ssh -vv gitlab.com 2>&1 | less -ip '\\bhost key algorithms:'\n(...)\ndebug2: local client KEXINIT proposal\ndebug2: KEX algorithms: (...)\ndebug2: host key algorithms: ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519\n\n(...)\n\ndebug2: peer server KEXINIT proposal\ndebug2: KEX algorithms: (...)\ndebug2: host key algorithms: ssh-dss,ecdsa-sha2-nistp256,ssh-ed25519,rsa-sha2-256,rsa-sha2-512,ssh-rsa\n```\n\nMy understanding from this is that gitlab.com doesn't support any hybrid crypto scheme for authentication with user keys. 😔️ (It does support some, including `mlkem768x25519-sha256`, for key exchange, but that's a different thing.)\n\n[As it seems](https://github.com/orgs/community/discussions/214623), GitHub is no better in this respect. Oh well...\n\nThanks for the [guide](https://pqprobe.com/blog/openssh-nginx-quantum-ready)!\n\n#ssh #authentication  #mldsa44_ed25519 #GitLab #GitHub #cryptoApocalypse",
+    "developer": "@blobster@infosec.exchange",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "Infosec Exchange"
+      }
+    ]
+  }
+}

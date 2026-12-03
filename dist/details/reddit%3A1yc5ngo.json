@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yc5ngo",
+  "sourceItemId": "1yc5ngo",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yc5ngo/okay_strata_is_not_just_hype_even_on_8_gb_gpus/",
+  "detail": {
+    "longDescription": "I use a 8GB GPU (448GB/s) and 2x32 GB DDR4 3200 MT (sysmem shows 38GB/s effective bandwidth) and I run QFN swift1.5 at IQ3\\_S GSQ-RCO. ryzen 7 and 3000 series GPU\n\non llama.cpp (cuda 12), with lazy-mode = on, cpu-moe and no mmproj, dflash or MTP since it only slows things down, using 8 experts (kv-override = qwen4exp.expert\\_used\\_count=int:8) and 4 bit cache to even fit enough context in GPU, and mmap (otherwise OOM) I only get about:\n\n\\- 16 tok/s decode (dropping to 12 on long context) \n\n\\- 90 tok/s prefill\n\nI always thought strata was just hype so I pulled it, pointed it to my existing gguf (same weights, no 4 hour re-download) and made sure to have all necessary features to replicate llama.cpps \"lossless\" setup 1:1, meaning skipping only 2 experts, using 4 bit kv cache or k8v4 hybrid, no mmproj, no speculative decoding and nothing that would stand out compared to llama.cpp EXCEPT what strata is used for, being KV streaming (20480 gpu resident) and expert cache (auto), to have a somewhat fair comparison, although it certainly isn't apples to apples. \n\nI get:\n\n24 tok/s decode avg, never dropping below 21 tok/s even on long context\n\n600(!!!)tok/s prefill.\n\nwith dflash I even get up to 35 tok/s average on coding tasks, while the speed on other tasks is about 26tok/s decode on average, with prefill dropping to around 300 tok/s\n\nMy lesson here is that: It is not just hype. It is amazing. Even if you think it won't help you with the expert cache on a 8GB GPU (llama.cpp certainly didn't help, barely could even fit enough kv cache for coding), Strata definitely did something. I may even use 4 bits since it works this well. \n\nI cannot wait for qwen4 \\~120B to be released. This makes it usable on hardware that i would've not expected to work this well.\n\ngive it a try with your existing quants! I regret not using it until today",
+    "developer": "QuackerEnte",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

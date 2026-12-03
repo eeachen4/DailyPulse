@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yc2kyz",
+  "sourceItemId": "1yc2kyz",
+  "sourceUrl": "https://www.reddit.com/r/artificial/comments/1yc2kyz/before_adding_another_tool_to_your_agent_write/",
+  "detail": {
+    "longDescription": "A pattern I keep seeing when people extend agents: the toolset grows, but nobody defined a checkable \"done\" state for the tools already there. Then failures show up as plausible-looking output instead of errors.\n\n  \nWhat has worked for me on small agent projects:\n\n  \n1. For each tool, write one sentence that a script could verify. \"Email drafted\" is not checkable. \"Draft exists in the drafts folder with the right recipient and the attachment present\" is.\n\n  \n2. Make the agent read back state after it writes. A 200 response only says the call was accepted, not that the thing you wanted is true.\n\n  \n3. Keep a short log of \"claimed done\" versus \"verified done\". The gap between those two numbers tells you more than a pass rate on a benchmark.\n\n  \n4. When a check fails, return the failed check to the agent as the next input instead of letting it summarise around it.\n\n  \nNone of this is new, it is mostly ordinary test discipline applied to agents. But it is cheap, and it catches the quiet failures first.\n\n  \nCurious how others handle it: do you verify state after every tool call, only on the risky ones, or only at the end of the task?",
+    "developer": "Heavy-Confidence1826",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.artificial"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

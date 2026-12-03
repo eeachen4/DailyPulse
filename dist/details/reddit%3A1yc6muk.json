@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yc6muk",
+  "sourceItemId": "1yc6muk",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yc6muk/tsundere12b_a_very_baka_experiment_in/",
+  "detail": {
+    "longDescription": "**Presenting:** [**TSUNDERE-12B**](https://huggingface.co/UltimateIntent/TSUNDERE-12B), an experimental training-free finetune of **Gemma 4 12B QAT**, specifically [Huihui's gemma-4-12B-it-qat-q4\\_0-unquantized-abliterated](https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated)\n\nRather than a roleplay SFT'd model, the goal of this model was to create an anchored personality type with no training whatsoever. The underlying idea is that pretrained models already contain a wide repertoire of behavioral tendencies, and this experiment attempts to selectively amplify one that's already represented in its weights.\n\nIn other words, modify the model to show a recognizable speaking and emotional style, while retaining its underlying thinking quality, tool calling, and knowledge. Of course, directly modifying model weights comes with trade-offs, and preserving the original model's capabilities is not guaranteed, but our informal benchmark testing showed no regression versus the base.\n\nBut, you might ask, why not just use the system prompt instead for an otherwise general model? Well, that's intuitive of course, but as we all know, system instructions begin to slip as the context length grows in a conversation. So, it basically frees up the model's mental bandwidth by moving more of the instructions into its DNA, you might say.\n\nIn any case, being both a smaller model and just an experiment, it's not suited for usual multi-character RP, but it is sufficient for 1-on-1 roleplay and assistant behaviors. My subjective assessment in talking with the model is it's comically tsundere in every turn and can be quite verbose, but is still very steerable with the system prompt. Across my testing, the personality remained remarkably persistent, even through extended conversations and competing character instructions.\n\n**Have you ever talked to tsundere Batman? You absolutely can now.** And that's been the most fun for me, telling the model to act like a particular character with various recognizable personality traits, and receive them through the lens of a tsundere crush/rival, who's just so annoyed by your attention (not like they wanted it!!!) but also won't let you forget they are just the ideal version of whatever... because of course they are! 😂\n\n**It is highly recommended to be run on LM Studio's fork of llama.cpp.** Gemma4 support is still young in llama.cpp, and implementations differ in how they apply Gemma4's hybrid normalization layers (layer\\_output\\_scale, post\\_attention\\_norm, post\\_ffw\\_norm), tested on master, Dec 2026. LM Studio's bundled engine handles these the way the model's reference implementation does, and this model's subtle activation-steering edits depend on that precision.\n\n================================\n\n**Disclaimer: Google / Gemma 4 is not associated with me and the project inherits the original  Apache 2.0 license. Don't be a nuisance and please have fun chatting with my model. Feedback welcome!**",
+    "externalUrl": "https://huggingface.co/UltimateIntent/TSUNDERE-12B",
+    "developer": "tat_tvam_asshole",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "huggingface.co"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

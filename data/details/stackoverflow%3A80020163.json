@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020163",
+  "sourceItemId": "80020163",
+  "sourceUrl": "https://stackoverflow.com/questions/80020163/how-do-i-drag-an-object-using-the-html-canvas-in-js",
+  "detail": {
+    "longDescription": "I'm trying to make it so I can drag a circle in javascript yet I don't know how to. Javascript isn't my best language since I'm better at html, java and python. All of the stuff on here works (except for the increasing and decreasing radius when you click on the canvas, but that's just a placeholder so you're free to delete that) and all I need help on is just dragging the circles around the canvas. I have tried to use addEventListner 's and, apart from the resize function, it works, but not completely (it might be a variable error or something in the function but I'm not entirely sure). window.onload = function(){ var canvas = document.querySelector(\"canvas\"); canvas.width = window.innerWidth - 5; canvas.height = window.innerHeight - 6; var c = canvas.getContext(\"2d\"); //c.fillRect(x, y, width, height)] // c.fillStyle = \"white\"; // c.fillRect(100, 100, 100, 100); // console.log(\"a\"); // Line // c.beginPath(); // c.moveTo(50, 30); // c.lineTo(300, 100); // c.strokeStyle = \"cyan\"; // c.stroke(); // console.log(\"b\"); // Arc / circle //c.beginPath(); //c.arc(300, 300, 30, 0, Math.PI * 2, false); //c.strokeStyle = \"blue\"; //c.stroke(); // for (var i = 0; i < 3; i++) { // var x = Math.random() * window.innerWidth; //var y = Math.random() * window.innerHeight; //c.beginPath(); //c.arc(x, y, radius, starting angle, ending angle, drawing counter clockwse(bool)) //c.arc(x, y, 30, 0, Math.PI * 2, false); //c.strokeStyle = \"blue\"; //c.stroke(); //} var mouse = { x: undefined, y: undefined } var maxR = 40; //var minR = 2; var colourArray = [ '#FFFFFF', '#894328', '#234edf', '#4411aa', '#ff1100' ]; //console.log(colorArray.length); window.addEventListener('mousedown', function() { Circle.r += 1; }); window.addEventListener('mouseup', function() { Circle.r -= 1; }); window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; init(); }); function Circle(x, y, dx, dy, r) { this.x = x; this.y = y; this.dx = dx; this.dy = dy; this.r = r; this.minR = this.r; this.colour = colourArray[Math.floor(Math.random() * colourArray.length)]; this.draw = function() { c.beginPath(); c.arc(this.x, this.y, this.r, 0, Math.PI * 2, false); //c.strokeStyle = \"blue\"; c.strokeStyle = this.colour; //console.log(colorArray[Math.floor(Math.random() * colorArray.length)]); //console.log(colorArray.length); c.stroke(); //console.log(\"fgh\"); } this.update = function() { // velocity :3 // || is the operand 'or' // && is the operand 'and' // i need to start using '' more instead of \"\" tbh if (this.x + this.r > innerWidth || this.x - this.r < 0) { this.dx = -this.dx; } if (this.y + this.r > innerHeight || this.y - this.r < 0) { this.dy = -this.dy; } this.x += this.dx; this.y += this.dy; // Interactivity :3 // if (mouse.x - this.x < 50 && mouse.x - this.x > -50 && mouse.y - this.y < 50 && mouse.y - this.y > -50) { // if (this.r < maxR) { // this.r += 1; // } // } else if (this.r > this.minR) { // this.r -= 1; // } this.draw(); } } var circleArray = []; function init() { circleArray = []; for (var i = 0; i < 1000; i++) { var r = Math.random() * 3 + 1; var x = Math.random() * (innerWidth - r * 2) + r; var y = Math.random() * (innerHeight - r * 2) + r; var dx = (Math.random() - 0.5) * 8; var dy = (Math.random() - 0.5) * 8; circleArray.push(new Circle(x, y, dx, dy, r)); } } function animate() { requestAnimationFrame(animate); c.clearRect(0, 0, innerWidth, innerHeight); for (var i = 0; i < circleArray.length; i++) { circleArray[i].update(); } } init(); animate(); }; <canvas></canvas>",
+    "developer": "Luci",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "69"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yc5ezx",
+  "sourceItemId": "1yc5ezx",
+  "sourceUrl": "https://www.reddit.com/r/docker/comments/1yc5ezx/cli_dc2kit_turns_your_devcontainerjson_into_a/",
+  "detail": {
+    "longDescription": "  **Details**\n\n  - **Tool:** [dc2kit](https://github.com/aashish-thapa/dc2kit), written in Go, single static binary\n  - **Platforms:** Linux, macOS, Windows (amd64 + arm64)\n  - **Install:** grab a binary from Releases, or `go install github.com/aashish-thapa/dc2kit/cmd/dc2kit@latest`\n\n  **What it does**\n\n  Docker Sandboxes run coding agents (Claude Code, Codex, Gemini) in an isolated container with deny-by-default networking. The catch is that the sandbox\n  doesn't know your toolchain. Your project already describes that in `.devcontainer/devcontainer.json`, so dc2kit converts it:\n\n      dc2kit -o sbx-kit .\n      sbx run ./sbx-kit --kit docker/sbx-kit-claude-mixin:<version> .\n\n  - devcontainer Features are fetched, pinned by digest and installed in the same order the devcontainer CLI uses\n  - `postCreateCommand` and friends become sandbox install hooks\n  - the egress allow-list is built from presets for the toolchains it finds (npm, PyPI, Go proxy, crates.io, ...), plus `--allow` hosts\n  - anything a sandbox can't honor (`mounts`, `runArgs`, `postAttachCommand`) gets a warning instead of being dropped silently\n  - before writing, every kit is checked against Docker's own spec library\n\n  **Does it work on real repos?**\n\n  I ran it on the devcontainers of 28 popular projects: 22 convert to a valid kit, including VS Code, TypeScript, CPython, Next.js, Deno, moby and ruff. The\n  other 6 are Compose-based setups (not supported yet) and one config with no base image. Full table:\n  [docs/compatibility.md](https://github.com/aashish-thapa/dc2kit/blob/main/docs/compatibility.md)\n\n  There's also a GitHub Action that fails CI when the committed kit drifts from `devcontainer.json`.\n\n  It's experimental, like the kit format itself. Feedback and broken devcontainers are very welcome.",
+    "developer": "Friendly_Platform875",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.docker"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

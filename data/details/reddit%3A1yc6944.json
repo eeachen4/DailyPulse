@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yc6944",
+  "sourceItemId": "1yc6944",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1yc6944/langgraph_is_my_state_machine_the_part_that_made/",
+  "detail": {
+    "longDescription": "I'm building a reference architecture for agent-assisted banking on LangGraph — and I'll be upfront: the graph is doing exactly what it's for. Deterministic control flow around non-deterministic LLM calls. That part works.\n\nThe case I care about is the hard one: an LLM in front of a system where a wrong output moves money. Not \"could be a risk\" — a wrong output *is* the failure. A hallucinated amount, an invented account, a transfer that \"succeeded\" when it didn't.\n\nThe reframe that mattered: **LangGraph gives you the spine, but the spine isn't what makes the money case safe.** The graph routes steps; it doesn't, by itself, stop the model from being the thing that decides a write. What makes it safe is the set of boundaries *around* the graph.\n\nThe ones that actually hold:\n\n* **The model's tool surface is read-only.** No `transfer()` node it can invoke — not a guarded one, *none*. The write is a separate path taken by a human in the app — an `interrupt`, not a tool call.\n* **Money ops are declared** `agent_callable: false` in a versioned contract the model never sees — enforced in code and CI, not a sentence it reads and forgets. The graph routes *around* these; it can't call them.\n* **Values are rendered from the system of record, never generated.** If the read fails, the state is \"unavailable,\" not \"let me guess.\"\n* **Abstention is a typed terminal state** — READY / NEEDS\\_MORE / ABSTAIN — not a confidence score I invent. I've left the threshold blank on purpose until it's calibrated; I'd rather ship \"I don't know\" than a fake 0.85.\n\nNotice these are all *state, transitions, and gates* — exactly the kind of determinism LangGraph is built for. So this isn't \"instead of LangGraph.\" It's LangGraph in the hardest domain, with the boundaries made explicit.\n\nWhere I'd genuinely like to hear from this sub — you've all fought these:\n\n* How do you model \"the model can't call this\" in a graph? A node it's refused, a filtered-out tool, a precondition gate? I keep landing on a versioned contract checked in CI — what's cleaner?\n* Human-in-the-loop on the *irreversible* actions only: `interrupt()` inline vs. a separate confirmation path outside the graph? Approval fatigue is real once a human's on every step.\n* **The audit question:** is a checkpointer (PostgresSaver) enough to \"show an auditor exactly what the agent was allowed to do, and when\" — or do you layer something on top? I suspect checkpoint history *is* the trail; want to know if that holds in practice.",
+    "externalUrl": "https://v.redd.it/sonjh2gxye5i1",
+    "developer": "Lazy_Eggplant8795",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

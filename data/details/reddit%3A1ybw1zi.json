@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ybw1zi",
+  "sourceItemId": "1ybw1zi",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ybw1zi/dont_read_env_in_claudemd_isnt_enforcement_notes/",
+  "detail": {
+    "longDescription": "    I've been digging into how coding agents pull files into context, mostly Claude Code and Codex. A few things surprised me.\n    \n    **1. Telling the agent not to read something isn't enforcement.**\n    One Claude Code issue describes a CLAUDE.md that said not to read .env unless needed. While debugging, the agent still ran grep -n on .dev.vars and printed live tokens into the transcript. The Register tested a .env listed in .claudeignore and it was read anyway. On Codex, people report ignore rules in AGENTS.md being skipped, and hooks missing reads that go through the shell.\n    \n    **2. There's often a second door.**\n    Path-based deny rules in .claude/settings.json govern the built-in Read tool. Add an MCP server with its own read_file tool and the agent has another way in, one those rules don't cover.\n    \n    **3. It's not rare.**\n    A May paper ran about 7,500 agent sessions across 500 scenarios. Out-of-scope actions showed up in 5.4% to 27.7% of normal tasks, depending on the tool. Another study found agents routinely pull in sensitive info the task didn't need, and more capable models read more.\n    \n    What bugged me most is that there's usually no record. You see the answer, not the inputs.\n    \n    So we've been logging what agents read per session and looking at it afterwards. No blocking, just seeing.",
+    "developer": "Worried-Addition-836",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

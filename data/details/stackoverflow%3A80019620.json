@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80019620",
   "sourceItemId": "80019620",
+  "fetchedAt": "2026-12-03T22:24:39.828Z",
   "sourceUrl": "https://stackoverflow.com/questions/80019620/how-can-i-prevent-a-next-js-service-worker-from-caching-authentication-redirect",
   "detail": {
     "longDescription": "I'm working on a Progressive Web App (PWA) built with Next.js and JavaScript. The application uses a service worker to cache pages and static assets to improve performance and support offline functionality. I've encountered an issue where authentication-related navigation responses, particularly HTTP redirects (301, 302, and 307), can potentially be cached by the service worker.This creates problems when a user's authentication or subscription status changes. The browser may continue using a previously cached redirect instead of requesting the latest response from the server. I want to ensure that: Authentication-related routes are never cached. HTTP redirect responses (301, 302, and 307) are never stored in the service worker's cache. Normal static assets and eligible pages can still be cached. Existing offline functionality remains unaffected. What is the recommended way to implement these exclusions in a service worker? Should I handle this using request URL matching, response status checks, navigation request strategies, or a combination of these approaches? What I've considered: Excluding authentication-related URL prefixes from the cache. Checking response status before calling cache.put() . Using a network-only strategy for sensitive navigation requests.",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "100"
+        "value": "106"
       },
       {
         "label": "状态",

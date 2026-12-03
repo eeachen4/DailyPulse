@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80019986",
+  "sourceItemId": "80019986",
+  "sourceUrl": "https://stackoverflow.com/questions/80019986/trying-to-df-pivot-after-pd-concat-to-make-a-table-but-i-got-valueerror-in",
+  "detail": {
+    "longDescription": "I want to turn a DataFrame into a table for easier comprehension for my meat brain, but my code is not working. As Test, I used a test file like this (Table of Test.txt): Type Alpha Type Beta Type Gamma A 100 A 110 A 100 B 50 B 40 B 60 C 1 C 1 C 0 X 1 Y 2 Z 1 And I wanted to turn it into this: Type Alpha Beta Gamma A 100 110 100 B 50 40 60 C 1 1 0 X 1 Nan Nan Y Nan 2 Nan Z Nan Nan 1 (I would turn Nans into 0s later.) I did get help to make a code for it but when it came time to pivot it, I ran into the error in the title. import pandas as pd df0 = pd.read_csv('Table of Test.txt', sep='\\t') df1 = df0.iloc[:, 0:2] df2 = df0.iloc[:, 2:4] df3 = df0.iloc[:, 4:] #works df1.rename(columns={'Alpha':'Value'}, inplace=True) #'Type':'Type' df2.rename(columns={'Type.1':'Type', 'Beta':'Value'}, inplace=True) df3.rename(columns={'Type.2':'Type', 'Gamma':'Value'}, inplace=True) df1 = df1.assign(Source=['Alpha', '', '', '']) df2 = df2.assign(Source=['Beta', '', '', '']) df3 = df3.assign(Source=['Gamma', '', '', '']) frames = [df1, df2, df3] result = pd.concat(frames) result.pivot(index='Type', columns='Source', values='Value') #here is the error. The result dataframe contains this: Type Value Source 0 A 100 Alpha 1 B 50 2 C 1 3 X 1 0 A 110 Beta 1 B 40 2 C 1 3 Y 2 0 A 100 Gamma 1 B 60 2 C 0 3 Z 1 What have I done wrong? PS. I would like to point out that this code is also meant to run actual data. I want to compare frequency of genes in three sample subgroups. Here are the first 6 rows as example: There are 89 unique genes, and the middle sample has 13 less genes (rows) then the other two subgroups (#¤%&!). I want to make a code that can turn this into a table as above.",
+    "developer": "Dragoran21",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "5"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "195"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

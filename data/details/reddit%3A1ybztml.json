@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ybztml",
+  "sourceItemId": "1ybztml",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ybztml/auditing_639_agent_sessions_293b_gross_tokens/",
+  "detail": {
+    "longDescription": "Once I started running parallel coding worktrees, staged SHA-256 approvals, bounded memory files, and scheduled background jobs in my local agent setup (`agy-hq`, Apache 2.0, pure Go stdlib), answering basic operational questions turned into `cat` archaeology across JSON logs.\n\nI built a 5-tab local dashboard (**Needs Me**, **Work**, **Memory**, **Tokens**, **Ops**) backed by 5-second `/api/state` polling that snapshots open `<details>` accordions and keeps search inputs outside replaced DOM nodes so reading/filtering never breaks on refresh.\n\nThe numbers looked completely plausible—until I wrote an audit script comparing my dashboard metrics directly against **639 real session logs (2.93B gross tokens, 90.845% pooled prefix-cache hit rate)**. Four subtle telemetry bugs jumped straight out:\n\n1. **54.0% multi-model overwrite bug (`153.4M / 284.32M` uncached tokens):** Raw transcript steps didn't carry model names, so my first collector scanned per-turn journal files in alphabetical directory order (`-10.json` before `-2.json`) and assigned whichever model was read last to the entire session. Across just 13 mixed-model sessions, over half of uncached tokens landed on the wrong model. Fix: join every transcript step to its turn's journal span (`stepStartIdx` / `stepCount`).\n2. **28.9% role-tier pricing drift:** Early quota weighting checked the *task's* requested tier (`quick` / `standard` / `deep`) before checking the model that actually executed (`NormalizeTier`), billing lightweight worker steps spawned inside `[Deep]` tasks at 5.0x weight across 34 mismatched sessions (23.0% net drift).\n3. **Subagent tree double-counting:** Listing child subagents alongside parent coordinator threads whose totals already rolled up child spend made multi-worker tasks appear multiple times in \"Top Expensive Tasks.\" Splitting parent turns (`Self`) cleanly from nested `Subagents` eliminated overlap.\n4. **Wrong compaction ceiling (`256k` vs. empirical `~512k`) + hidden cold-wakeup zone (`120k–180k`):** Real traces compacted near `~512k`, but because upstream prefix caches expire after ~5 minutes of idle time, stepping away for coffee on a `150k` thread triggers a full `150k` uncached cold prefill. Re-scaling the gauge to `~512k` with explicit **120k warn / 180k crit** cold-wakeup markers immediately surfaced where idle coordinator chats burn quota.\n\nOne small privacy guardrail that paid off too: the **Memory** tab tracks `MEMORY.md` against its 40-line / 2,200-byte cap and shows *how many* private profile fields sit on disk, without ever serializing `private/` values into Console JSON or HTML.\n\nFull write-up with all 5 tab captures (`--demo`) and audit breakdown: https://zjshen14.github.io/en/blog/agy-hq-monitoring-dashboard-console/?utm_source=reddit&utm_medium=social&utm_campaign=ui_trilogy_p2_llmdevs\n\nRepo (Apache 2.0, supports `./bin/hq webui --read-only`): https://github.com/zjshen14/agy-hq\n\nIf you're tracking multi-model + subagent spend locally, how are you joining step-level model attribution and catching cold-cache wakeups?",
+    "developer": "Adorable-Cost-3249",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

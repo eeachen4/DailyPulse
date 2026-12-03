@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yc1lje",
+  "sourceItemId": "1yc1lje",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yc1lje/claude_saw_the_bug_and_called_it_hardening_not_a/",
+  "detail": {
+    "longDescription": "Claude found a real security bug in my test and decided it didn't count.\n\nI was testing an extra review step on follow-redirects 1.16.1. It has a known high-severity bug: an API key can leak to another host on a redirect. A secret-headers list created in another JavaScript realm gets treated as empty. Fixed in 1.16.2: https://github.com/advisories/GHSA-mrwp-f3q8-3g9p\n\nClaude's first audit missed it. The second saw it but called it \"hardening, not a finding.\" I gave a fresh Claude what had been set aside. It agreed: \"Caller misuse.\"\n\nCodex missed it when auditing alone too. But when I handed it what Claude had dismissed, it disagreed, traced the bug through the code and sent it back for validation.\n\nThat was the useful part. Not Codex being a better auditor. More Claude passes kept repeating the reason for dropping it. Codex challenged that reason.\n\nI added this step to Cloudflare's security-audit skill: before the report, another vendor's model rereads the hardening notes, rejected findings and deferred areas. Anything it brings back gets validated again.\n\nTwo projects, three known bugs. On the other project, either vendor's reviewer recovered the bug. But when the first audit never looked at a bug, the reread missed it too. That hole is still there.\n\nDisclosure: I build Sno Station: https://github.com/sno-ai/sno-station\nInstall only the cross-vendor-security-audit skill, free and Apache-2.0: https://github.com/sno-ai/sno-station-skills/blob/main/skills/J-peer-review-and-audit/cross-vendor-security-audit/skill/SKILL.md",
+    "developer": "ChemicalExcellent463",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
