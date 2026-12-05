@@ -5,13 +5,13 @@
   "fetchedAt": "2026-12-03T22:24:39.828Z",
   "sourceUrl": "https://stackoverflow.com/questions/80019790/controlled-atomic-cancellation-in-sympy",
   "detail": {
-    "longDescription": "I have a complicated rational expression in sympy that looks something like this: import sympy as sp U1, U2 = sp.symbols(\"U_1 U_2\") a, b, c, d, e, v = sp.symbols(\"a b c d e v\", positive=True) expr = U1 * b**2/(v*b + v*c) + U2 * b * d/(v*d + v*e) # more terms still after this I'd like to multiply the entire expression by v and cancel only that variable . (It's the RHS of an equation, and I have some known relationships on b and c, d and e that I'd like to substitute in once V is out of the way.) However, simple multiplication doesn't perform any cancellation, >>> expr * v v*(U_1*b**2/(b*v + c*v) + U_2*b*d/(d*v + e*v)) while using cancel() or factor() lead to drastic changes in the structure that I don't want to perform and are difficult to undo. >>> (expr * v).cancel() (U_1*b**2*d + U_1*b**2*e + U_2*b**2*d + U_2*b*c*d)/(b*d + b*e + c*d + c*e) How can I simplify things in a much more controlled manner? Either by choosing a single variable and only affecting that, or by only applying \"trivial\" cancellation and no further?",
+    "longDescription": "I have a complicated rational expression in SymPy that looks something like this: import sympy as sp U1, U2 = sp.symbols(\"U_1 U_2\") a, b, c, d, e, v = sp.symbols(\"a b c d e v\", positive=True) expr = U1 * b**2/(v*b + v*c) + U2 * b * d/(v*d + v*e) # more terms still after this I'd like to multiply the entire expression by v and cancel only that variable . (It's the RHS of an equation, and I have some known relationships on b and c, d and e that I'd like to substitute in once V is out of the way.) However, simple multiplication doesn't perform any cancellation, >>> expr * v v*(U_1*b**2/(b*v + c*v) + U_2*b*d/(d*v + e*v)) while using cancel() or factor() lead to drastic changes in the structure that I don't want to perform and are difficult to undo. >>> (expr * v).cancel() (U_1*b**2*d + U_1*b**2*e + U_2*b**2*d + U_2*b*c*d)/(b*d + b*e + c*d + c*e) How can I simplify things in a much more controlled manner? Either by choosing a single variable and only affecting that, or by only applying \"trivial\" cancellation and no further?",
     "developer": "a52",
     "comments": 1,
     "stats": [
       {
         "label": "分数",
-        "value": "13"
+        "value": "14"
       },
       {
         "label": "回答",
@@ -19,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "488"
+        "value": "690"
       },
       {
         "label": "状态",

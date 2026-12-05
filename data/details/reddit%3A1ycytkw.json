@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ycytkw",
+  "sourceItemId": "1ycytkw",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ycytkw/frontier_agent_swarms_on_5_terminalbenchscience/",
+  "detail": {
+    "longDescription": "Published results on agent swarms are inconsistent. Some studies report that teams reach comparable outcomes in less time or exceed a single agent, and other reports indicate that collaboration lowers the success rate. The study here examines task structure as one possible source of the inconsistency. It asks which task properties could allow a team to outperform a single agent, and whether frontier models use those properties when a team is available.\n\nThe study used the following setup.\n\n* Five Terminal-Bench-Science tasks, selected at random across a range of leaderboard pass rates.\n* Five properties hypothesized to favor a team. These are parallelizable subcomponents, method exploration, distinct roles, discovery, and ambiguity. An LLM jury (Grok 4.7, GPT-6-Luna, Gemini-4-Neon) rated each task, with manual corrections. The ratings are assessments of the task descriptions and have not been validated as predictions.\n* Teams of 4 and 8 agents on Harbor, with a shared sandbox and a message channel. No roles were assigned.\n* GPT-6-Astra (Codex) and Opus 5.5 (Claude Code) at medium reasoning effort. Each configuration had 5 trials. Spin glass had no eight-agent runs.\n\nResults are reported as passes out of 5 trials, with 1, 4, and 8 agents.\n\n* Spin glass. GPT-6-Astra 5, 5, n/a. Opus 5.5 5, 5, n/a.\n* Inelastic materials. GPT-6-Astra 5, 5, 5. Opus 5.5 0, 2, 1.\n* Stereo DEM. GPT-6-Astra 2, 4, 5. Opus 5.5 3, 2, 1.\n* Nanoindentation. GPT-6-Astra 0, 0, 0. Opus 5.5 2, 1, 2.\n* CMB cross-inference. GPT-6-Astra 0, 2, 2. Opus 5.5 0, 0, 0.\n\nParallel decomposition reduced wall-clock time. On spin glass, Opus teams averaged about 110 minutes against 314 for a single agent, with matching pass rates. GPT-6-Astra times were similar with and without a team (about 4.4 and 5.2 minutes).\n\nTranscript review showed differences in behavior that align with the outcomes. On Stereo DEM, the passing GPT-6-Astra teams continued to evaluate candidate alignments on data not used to fit them. The failing Opus teams stopped once the result appeared physically plausible. On inelastic materials, Opus teams assigned labels to whole groups of materials at once, so a single incorrect label affected six materials. GPT-6-Astra teams inspected individual files and discussed ambiguous labels. On nanoindentation, teams calibrated once and assigned one sample to each agent, with no independent verification step. Nine of 10 failing Opus runs and every GPT-6-Astra run missed the same creep correction.\n\nThe main finding is that frontier agent swarms did not demonstrate the use of these properties to gain an edge over single agents. Tasks that combined several properties remained difficult. Given the sample sizes, the observed differences appear to track team behaviors such as verification and continued exploration more closely than team size.        ",
+    "externalUrl": "https://research.snorkel.ai/thoughts/agent-swarms-task-structure/",
+    "developer": "NaivelyBayesic",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "research.snorkel.ai"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

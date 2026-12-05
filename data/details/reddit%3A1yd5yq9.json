@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd5yq9",
+  "sourceItemId": "1yd5yq9",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yd5yq9/help_with_qwen4_build_flags_9070xt/",
+  "detail": {
+    "longDescription": "I know theres a 1,000 qwen posts, but most are flaunting the t/s and it running, well im here to buck the system and ask for help.   \n  \nBelow is my run bat file for that was normally for Qwen3.6-35B, Im getting out of memory errors, and im sure its my config, but i dont know what to look for and i dont know how to offset it. \n\nAny recommendations and improvements would be appreciated, i have the 16GB 9070xt on VULKAN. \n\n  \n===================================================\n\nu/echo off\n\ntitle Qwen4-35B-A3B THINKING : 9931 VULKAN\n\necho.\n\ncd /d C:\\\\llamaVULKAN\n\nset GGML\\_VK\\_ALLOW\\_GRAPHICS\\_QUEUE=1\n\n\n\nllama-server.exe \\^\n\n  \\--model \"C:\\\\llamaVULKAN\\\\models\\\\Qwen4-35B-A3B-UD-IQ3\\_S-00001-of-00002.gguf\" \\^\n\n  \\--spec-type draft-mtp,ngram-mod \\^\n\n  \\--spec-draft-n-max 2 \\^\n\n  \\--spec-draft-ngl auto \\^\n\n  \\--spec-draft-type-k q4\\_0 \\^\n\n  \\--spec-draft-type-v q4\\_0 \\^\n\n  \\--port 9931 \\^\n\n  \\--host [0.0.0.0](http://0.0.0.0) \\^\n\n  \\--ctx-size 61440 \\^\n\n  \\--fit on \\^\n\n  \\--gpu-layers auto \\^\n\n  \\--load-mode none \\^\n\n  \\--cache-type-k q8\\_0 \\^\n\n  \\--cache-type-v q8\\_0 \\^\n\n  \\--batch-size 2048 \\^\n\n  \\--ubatch-size 2048 \\^\n\n  \\--threads 12 \\^\n\n  \\-np 1 \\^\n\n  \\--flash-attn on \\^\n\n  \\--context-shift \\^\n\n  \\--sleep-idle-seconds 300 \\^\n\n  \\--temp 0.8 \\^\n\n  \\--top-k 0 \\^\n\n  \\--top-p 0.95 \\^\n\n  \\--min-p 0.1 \\^\n\n  \\--repeat-penalty 1.05 \\^\n\n  \\--no-ui \n\n\n\necho.\n\necho Server stopped.\n\npause\n\n",
+    "developer": "uber-linny",
+    "comments": 17,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

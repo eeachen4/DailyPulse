@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "hackernews:50751206",
   "sourceItemId": "50751206",
+  "fetchedAt": "2026-12-05T04:46:18.943Z",
   "sourceUrl": "https://news.ycombinator.com/item?id=50751206",
   "detail": {
     "longDescription": "Hi, I&#x27;m Victor one of the co-founders of Contrast. Our team built Lakeserve and open-source analytical database for open table foramts because we kept seeing that realtime (sub-second) analytics options required moving a secondary copy of the data custom formats (Clickhouse MergeTree, StarRocks, etc...) or some sort of proprietary vendor lock-in (Lakehouse&#x2F;&#x2F;RT, Snowflake native tables). We&#x27;re super excited to open-source it today! [1] We did a lot of interesting work to get it to the performance numbers which we&#x27;re super proud of. [2] Just for some highlights on TPC-DS SF-1000 (geomean, 64 vcpu), using their managed formats 3.55x over Databricks SQL Serverless 2.52x over Snowflake Gen2 1.66x over open-source ClickHouse on MergeTree (always take db benchmarks with a grain of salt so please look at our reproduction steps, also open source [3]) - It speaks Spark Connect, so you can point any Spark Connect client at it and run SQL and DataFrame queries against our Rust engine (built on a heavily modified fork of DataFusion at its core). - You can run it single node even on a laptop or scale it across a cluster. - Some optimizations we did to improve efficiency across queries: two users can ask different questions and still do a lot of the same work. If one queries this week’s orders and another queries last week’s, both may build the same hash table for the join against customers. Lakeserve can recognize a recurring join and reuse that hash table across queries. New orders can arrive and the customer build is still useful. [4] - There’s also a lot of work to save before query execution starts (really important for making subsecond on Iceberg a reality). We significantly pipeline and cache Iceberg metadata work. Lakeserve caches the decoded table metadata, manifest lists, and manifests. So even if the next agent asks a completely different question, the planner can apply its new filters to metadata already in memory instead of fetching and decoding the same manifests from S3 again [5]. - There&#x27;s a lot more cool stuff too, take a look at the repo! If you want to try it, the quickstart walks through creating a local Iceberg table and querying it from PySpark [6]. [1] https:&#x2F;&#x2F;github.com&#x2F;contrastdata&#x2F;lakeserve [2] https:&#x2F;&#x2F;contrastdb.com&#x2F;bench [3] https:&#x2F;&#x2F;github.com&#x2F;contrastdata&#x2F;lakeserve-benchmarks&#x2F;blob&#x2F;ma... [4] https:&#x2F;&#x2F;github.com&#x2F;contrastdata&#x2F;lakeserve&#x2F;blob&#x2F;main&#x2F;docs&#x2F;per... [5] https:&#x2F;&#x2F;github.com&#x2F;contrastdata&#x2F;lakeserve&#x2F;blob&#x2F;main&#x2F;docs&#x2F;con... [6] https:&#x2F;&#x2F;github.com&#x2F;contrastdata&#x2F;lakeserve#run-a-local-databa...",
@@ -11,7 +12,7 @@
     "stats": [
       {
         "label": "积分",
-        "value": "3"
+        "value": "4"
       },
       {
         "label": "评论",

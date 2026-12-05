@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ycvnnw",
+  "sourceItemId": "1ycvnnw",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ycvnnw/running_ai_agents_on_kubernetes_one_pod_per_agent/",
+  "detail": {
+    "longDescription": "seeing three ways people run ai agents on k8s now:\n\n- one long-lived pod per agent, with warm pools to skip cold starts (agent-sandbox, the sig apps project)\n- many agents on a few worker pods, idle ones snapshotted and resumed on the next message (agent-substrate, which kagent 1.0 runs its chat sessions on)\n- plain deployments behind a queue\n\nthe second is the cheapest, but kubectl stops telling you much. when one agent session crashes, its worker pod stays Ready.\n\ni work on radar (open source k8s ui) and we just added views for these, so i'm biased toward visibility. what are you running, and how do you find out when a single agent dies?",
+    "developer": "royLskyhook",
+    "comments": 20,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

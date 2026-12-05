@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd7myc",
+  "sourceItemId": "1yd7myc",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yd7myc/qwen435ba3b_quality_tests_bfcl_livecodebench_and/",
+  "detail": {
+    "longDescription": "Here are some results from my batch of quality tests.  Tables built by AI using my dataset.\n\n## Setup\n- 1× RTX A6000 48 GB, EPYC 7343 with 28 vCPU, 256 GB RAM\n- llama.cpp b12973, unsloth UD-Q6_K_XL, q8_0 KV, 1,048,576 context, flash attention on, MTP off\n- Engram table on CPU with `-ot per_layer_token_embd=CPU`\n- Thinking runs used effort `high`, the template default, with temp 1.0, top_p 0.95, top_k 20 and min_p 0\n- RULER used greedy decoding with thinking off and `cache_prompt: false`\n- One request at a time. 95% Wilson CIs.\n\n## Summary\n\n| Test | n | Score [95% CI] | Mean output tokens | Mean s per item |\n|---|---:|---|---:|---:|\n| BFCL v4 single-turn | 120 | 100/120, 83.3% [75.7, 88.9] | 205 | 2.3 |\n| BFCL v4 multi-turn base | 12 | 6/12, 50% [25, 75] | 1,648 | 19 |\n| LiveCodeBench v6 pass@1 | 30 | 18/30, 60.0% [42.3, 75.4] | 13,883 | 154 |\n| RULER 32K to 999K, strict | 44 | 44/44 | n/a | 12 to 599 |\n\n## BFCL v4, FC mode, partial eval\n\n| Category | n | Pass |\n|---|---:|---:|\n| simple_python | 20 | 19 |\n| multiple | 20 | 19 |\n| parallel | 20 | 20 |\n| parallel_multiple | 20 | 13 |\n| live_irrelevance | 40 | 29 |\n| Total | 120 | 100 |\n\n- Leaked tool-call text, truncated calls and empty replies: 0\n- False calls on irrelevance items: 11 of 40\n- Multi-turn failures: 4 wrong final state, 2 empty turns, 0 step-limit hits\n\n## LiveCodeBench release_v6, problems dated 2025-02-01 to 2025-04-30, 32,768-token cap\n\n| Difficulty | n | Pass [95% CI] | Cap hits | Mean output tokens | Mean s per item |\n|---|---:|---|---:|---:|---:|\n| Easy | 10 | 8 [49.0, 94.3] | 0 | 544 | 5.7 |\n| Medium | 10 | 7 [39.7, 89.2] | 3 | 14,958 | 165.5 |\n| Hard | 10 | 3 [10.8, 60.3] | 6 | 26,147 | 289.7 |\n| All | 30 | 18 [42.3, 75.4] | 9 | 13,883 | 153.6 |\n\n- Cap hits that still passed: 0\n- Median output: 3,306 tokens\n- Total time for 30 problems: 77 min\n- Median decode: 98 tok/s\n\n## RULER\n\nniah_multivalue retrieves 4 values. vt follows 1 chain with 4 hops. Scoring is strict, so the extracted set must match exactly.\n\n| Length | Mean prompt tokens | NIAH-MV | VT | Mean s per item |\n|---|---:|---:|---:|---:|\n| 32K | 32,408 | 5/5 | 5/5 | 12 |\n| 128K | 130,714 | 10/10 | 10/10 | 47 |\n| 512K | 523,738 | 4/4 | 4/4 | 245 |\n| 999K | 999,558 | 3/3 | 3/3 | 599 |\n\n## Notes\n- BFCL needs `underscore_to_dot=True` for local FC models. Without it, every dotted function name scores as wrong. The harness doesn't replay reasoning between steps.\n- The LiveCodeBench problems are older than the model's likely training cutoff.\n- Harness commits: gorilla 6ea57973, LiveCodeBench 28fef95e, RULER db43f92f.",
+    "developer": "SamSausages",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

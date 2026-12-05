@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd73xb",
+  "sourceItemId": "1yd73xb",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1yd73xb/malachi_an_open_source_log_broker_in_elixir_whose/",
+  "detail": {
+    "longDescription": "I've been building Malachi, an open source log broker written in Elixir on OTP 28, and I just published a post introducing it. It is an independent implementation inspired by the public design of LinkedIn's NorthGuard, not affiliated with or endorsed by LinkedIn.\n\nThe parts that might interest this sub:\n\n**No fixed partitions for clients.** A client deals in a topic, a key and a position. A topic is a set of ranges that an operator splits and merges while producers keep writing, and a consumer's position is an opaque token the new ranges accept after a split.\n\n**Acknowledged means on a majority of disks.** A write is acknowledged once a majority of its segment's replicas has fsynced it. Metadata goes through Raft (\\`ra\\`), membership through SWIM.\n\n**Evidence per release.** Every release runs chaos drills (killing nodes, breaking storage, bad config rollouts) and load tests on its exact code, and publishes the results with the hardware and the run-to-run noise.\n\nIt is in active development and not production-ready, so I'm mostly looking for feedback: on the client model (tokens instead of offsets), and on what you would need to see before trying something like this.\n\n[Post Introducing Malachi](https://malachi-hq.github.io/malachi/blog/2026-11-25-introducing-malachi.html)\n\n[Repo](https://github.com/malachi-hq/malachi)\n\n[Documentation](https://malachi-hq.github.io/malachi/introduction.html)",
+    "externalUrl": "https://malachi-hq.github.io/malachi/blog/2026-11-25-introducing-malachi.html",
+    "developer": "hectorcardoso",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "malachi-hq.github.io"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

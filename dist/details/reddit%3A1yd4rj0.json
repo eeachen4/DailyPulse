@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd4rj0",
+  "sourceItemId": "1yd4rj0",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yd4rj0/calico_flaw_lets_one_pod_take_over_the_whole/",
+  "detail": {
+    "longDescription": "Tigera published three Calico flaws today, and the worst one is an escape. A driver that the Tigera Operator puts on every node runs as root and trusted a pod label that Kubernetes never checked. A pod creator who changed the spelling of that label could point the driver at the node's own files and take the machine. On a control-plane node, that reaches the cluster admin credentials too.\n\nIt is fixed in Calico 3.32.4 and 3.33.1. The check is the image tag on the calico-node pods. Until the upgrade lands, enforce the restricted Pod Security Standards profile where people you do not fully trust create pods.\n\nFull write-up with the other two fixes from the same day: https://hol.org/blog/cve-2026-129109-calico-flexvol-container-escape",
+    "developer": "kantorcodes1",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

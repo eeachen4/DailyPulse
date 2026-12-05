@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd8jye",
+  "sourceItemId": "1yd8jye",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yd8jye/i_upcycled_qwen306b_with_3_recurrent_looping_512m/",
+  "detail": {
+    "longDescription": "I modified Qwen/Qwen3-0.6B-Base to loop its middle 20 layers up to 3× per token (68 effective layers from a 0.6B backbone), added a 512M 2/3-gram Engram lookup table, compressed cross-loop core KV by 10.7× so looping doesn't 3× memory, and ported the whole thing natively to llama.cpp.\n\n- Report & Interactive Benchmarks: https://qwen3-looped.amuhak.com/\n- GGUFs (Q8_0 → IQ1_S + imatrix): https://huggingface.co/amuhak/Qwen3-Looped-CSA2-Engram-0.6B-GGUF\n- BF16 Safetensors: https://huggingface.co/amuhak/Qwen3-Looped-CSA2-Engram-0.6B\n- llama.cpp Fork (qwen3-looped branch): https://github.com/amuhak/llama.cpp-qwen3-looped\n- Training / Triton FP4 Code: https://github.com/amuhak/Qwen3-Looped-CSA2-Engram\n\nTL;DR numbers (all 0.6B backbone; trained 20B tokens):\n\n- 8K Val PPL: 2.96 vs. 3.60 matched 6B-token standard Qwen3-0.6B (−17.6%)\n- Coding: 47.6% HumanEval (+8.5 pts), 48.6% MBPP (+7.4 pts)\n- Tool Calling (BFCL v3): 61.3% Pre-RL / 58.5% Final (mostly from multi-turn SFT; 96.8% valid JSON)\n- Long Context: 10/10 8K & 16K NIAH under 10.7× FP4 KV (caveat: multi-key RULER drops past 8K since Stage 2 trained at 8K; MMLU-Redux dips −3 pts)\n- Early-Exit: 2.55× faster than fixed 3-loop on H200 (1.22 avg loops/token) with slightly higher GSM8K (51.6% vs 51.2%)\n\nQuantization highlights (34 GGUFs benchmarked, chart attached):\n\n- Best all-rounder: qwen3looped-Q4_K_M-imatrix-compact.gguf (0.72 GB, 4-bit Engram, 95.2% BF16 recovery / 90.5% top-1)\n- Near-lossless: qwen3looped-Q8_0.gguf (1.37 GB, 98.2% top-1, 0.0015 KL)\n- Imatrix matters a ton on looped weights: cuts Q4_K_M KL nearly in half (0.0667 → 0.0377) and boosts Q2_K by +23.4 pts\n- Local KV: -ctk q8_0 -ctv q4_0 is ~805 MB total at 16K context (96.6% top-1)\n\nWhy? Why not, I felt like exploring what this combination of ideas would produce. \nWhy Qwen3 0.6B? Compute, time, and this is just a proof of concept.\nAI usage? Yes.\n",
+    "externalUrl": "https://i.redd.it/ut5o9h233o5i1.png",
+    "developer": "amuhak",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

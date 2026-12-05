@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020034",
   "sourceItemId": "80020034",
+  "fetchedAt": "2026-12-05T04:46:18.943Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020034/cannot-store-bound-method-in-weakkeydictionary-while-lambda-works-in-python-3-15",
   "detail": {
     "longDescription": "I have a project where I store callable as key in a WeakKeyDictionary and I'm fairly convinced this used to work previously. import weakref storage = weakref.WeakKeyDictionary() ltest = lambda: print('lambda') class Test: def method(self): print('method') inst = Test() storage[ltest] = 'lval' storage[inst.method] = 'cval' for wref, val in storage.copy().items(): print(wref) Output: <function <lambda> at 0x00000185DE78E610> I expected 2 stored callables. Anyone know of changes or bugs? Or am I mistaken and this never worked?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "181"
+        "value": "326"
       },
       {
         "label": "状态",

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd5ptf",
+  "sourceItemId": "1yd5ptf",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yd5ptf/lets_debunk_the_toks_slop_for_a_second_27b_vs_fn/",
+  "detail": {
+    "longDescription": "First off the facts before we escalate.  \nMy rig runs :   \n\\- 128GB DDR5\n\n\\- RTX 5080 + 5070Ti which HF states not even in the upper third for hardware (so I am mid AF)\n\n\\- Ryzen 9700X\n\n\\-Asus ProArt Neo a board with true x8/x8 lanes, not the gamer x16/x4\n\n\\- llama.cpp for dense 27B with heavily optimized engine to dodge Nvidias kneecapping on accumulation\n\n\\- basalt for flash next which I evaluate as superior over Strata\n\nllama.cpp mid optimization for 35B ( basalt is next )\n\n  \n27B has the advantage of tensor split 1,1 and a lot of optimizations like custom quant by copying unsloths 3.1 Q4\\_K\\_XL recipe + adding a bit of NVFP4 over Q4 and belows = a bit heavier\n\n  \nFlash Next the same story basalts DQ8 with a bit of tailoring\n\n  \n35B default unsloth Q4\\_K\\_XL\n\n  \nAll of this on FP8 cache/Int8 cache  ( FP8 had to be ported for 35B )\n\nI ran a simple ass test to correct a story I have written. So pure prose test here, no coding needed.  \n( Which my harness handles when needed via grep, glob, shell, git and so on )\n\n  \nHere the results : \n\nhttps://i.redd.it/s6wb278qcn5i1.png\n\n  \nBasalt is next on the chopping block and I will test the MoE there. I condemn Dflash users since it doesnt read the whole context. I condemn tail skippers and I condemn non KLD believers.\n\nI use these LLMs for everything from agentic coding to writing to ordering pizza.",
+    "developer": "Interesting-Ad689",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

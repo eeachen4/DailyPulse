@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ycoo57",
+  "sourceItemId": "1ycoo57",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ycoo57/do_platform_teams_actually_let_you_keep_23/",
+  "detail": {
+    "longDescription": "Hi, I've been digging into multi-tenant model rollouts (mostly mid-sized vision/tabular classifiers, though curious about 7B-14B LLMs too) and keep seeing a gap between what ML teams want on paper and what platform teams will actually tolerate in prod.\n\nOn paper, keeping 2 to 4 recent checkpoints warm alongside a new release makes a lot of Day-2 stuff much cleaner: shadow dual-scoring on live traffic, per-tenant version pinning, or instant rollback when one site's metrics quietly drift. In practice, I'm trying to figure out where the real ceiling is before the K8s / GPU infra folks shut it down.\n\nFor anyone running Triton, KServe, Ray Serve, or vLLM in production across multiple customers or sites: If you need 2-4 checkpoints warm at the same time (or want to score the same request against multiple versions), what breaks first in your setup: VRAM budget, dynamic batching efficiency, or p95 latency?\n\nIs multi-version serving basically a solved problem now with Triton/ModelMesh or multi-LoRA / shared-backbone head routing, or do those setups still create enough routing and cache headaches that most shops just enforce one active checkpoint per tenant and call it a day?\n\nRoughly what model size is the cutoff where keeping extra versions warm stops being cheap?\n\nThanks",
+    "developer": "Loner_Indian",
+    "comments": 9,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

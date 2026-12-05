@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ycswzv",
+  "sourceItemId": "1ycswzv",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ycswzv/poker_ai_on_one_academic_gpu_budget_041_bb100_337/",
+  "detail": {
+    "longDescription": "I'm a CS undergrad at VU Amsterdam. This is a continual re-solver for heads-up no-limit hold'em, in the DeepStack / ReBeL family, built and evaluated on about 1,510 H100-equivalent hours on the Dutch national supercomputer. I wanted to see how far that design gets without industrial compute.\n\n\n\nMain result: 15k hands against GTO Wizard AI, sample size fixed before the first hand: −0.41 bb/100, 95% CI \\[−3.37, +2.55\\]. No ordering either way. It also beat Slumbot in two pre-registered blocks, +6.71 \\[+2.04, +11.39\\] and +7.56 \\[+1.46, +13.65\\].\n\n\n\nThe parts I think are actually interesting:\n\n\n\n1. My first agent failed in a useful way. Searching on top of its own blueprint, it beat that blueprint by 65 ± 17 bb/100, gained nothing against a blueprint from another seed (+0.3 ± 22.8), and lost to GTO Wizard AI by more than the blueprint alone. Hand it the opponent's true strategy and the gain came back (+62 ± 22). The search was only exploiting the one opponent whose ranges it knew.\n\n\n\n2. Value nets at the leaves hurt more than I expected. With a river net at the turn solve's leaves, the turn solve was 2.48% of the pot exploitable, against 0.155% when solving the river exactly. So Cerberus solves turn and river to showdown on the GPU.\n\n\n\n3. Evaluation was half the project. AIVAT against Slumbot is only unbiased if the agent's solves don't depend on its own hole cards, and my first version broke that. Fixing it gave an 81.7x variance reduction.\n\n\n\nCaveats: GTO Wizard's server computes the AIVAT (its value function isn't public; its totals match my own logs). Two other GTO Wizard runs are reported too: −1.73 \\[−5.45, +2.00\\], and a later version at −4.91 \\[−9.22, −0.61\\]. I looked at both during play, so they're kept apart from the main result. It's also slow, about 97 s per hand.\n\n\n\nThere's a companion theory paper on when re-solving is safe. For one searcher it's fine with any number of players, but with three or more players safety doesn't compose: two re-solves that each halve NashConv can raise it 49.5x together.\n\n\n\nPapers and write-up: [stefanneciu.dev/cerberus](http://stefanneciu.dev/cerberus) .Feedback on the evaluation especially welcome.",
+    "developer": "NoResolve5209",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
