@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydywzo",
+  "sourceItemId": "1ydywzo",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1ydywzo/how_do_you_handle_a_tool_call_that_times_out/",
+  "detail": {
+    "longDescription": "My agent calls a few external APIs, and a call that times out is the failure I handle worst. I cannot tell from the timeout alone whether the other side finished the work, so retrying can duplicate it, and not retrying can leave the run half done.\n\n\n\nRight now I make the retry safe only where the call is idempotent, and I put a hard cap on retries with a short pause between them. For anything that moves money or writes a record, I stop the run and leave it for a human check instead of retrying on my own.\n\n\n\nHow do you decide when a timed out call is safe to retry, and what do you do when you cannot tell whether it went through?",
+    "developer": "Wezabis2",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

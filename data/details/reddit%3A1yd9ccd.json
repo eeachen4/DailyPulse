@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yd9ccd",
+  "sourceItemId": "1yd9ccd",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yd9ccd/k3s_on_a_2015_i3_laptop_behind_cgnat_plus_two/",
+  "detail": {
+    "longDescription": "I've been building Project Aether, a hybrid homelab on hardware I already had. The main box is a 2015 HP laptop (i3-5005U, 16 GB RAM, 250GB SSD and a 500 GB HDD). It sits behind CGNAT with no public IP.\n\nAt home it runs Proxmox with three Ubuntu VMs for K3s, one control plane and two workers. RAM is tight, so I skipped Longhorn. Databases use local-path and app files live on NFS over ZFS. There's no HA, so I lean on backups and restore drills.\n\nAn Oracle Cloud free-tier VM (2 ARM OCPU, 12 GB) runs Prometheus, Loki, Alertmanager, Grafana, Kestra for scheduled jobs, and a few apps. I keep monitoring off the laptop so I still hear about it when the laptop dies.\n\nA Google Cloud e2-micro is the low-trust box, with no public IPv4 and no inbound TCP. It watches the other two and serves a public status page through a Cloudflare Tunnel.\n\nTailscale connects all three, with role-based access rules and tests on the policy. Envoy Gateway handles ingress, using a Let's Encrypt wildcard cert for names that only resolve on the mesh. Terraform builds the machines, Ansible configures them, and ArgoCD with KSOPS runs the cluster. A signed GitHub webhook starts a sync about a second after I push.\n\nBackups follow 3-2-1, with an object-locked copy offsite. \n\nA restore drill for the cloud host runs weekly, and I've drilled cluster restores too. Alerting has a dead-man's switch. I've also written 21 blameless reviews of things that actually failed.\n\n**Repo:**  [Github](https://github.com/ChetanThapliyal/Project-Aether)\n\n**Status page**: [https://status.chetan-thapliyal.cloud](https://status.chetan-thapliyal.cloud)\n\n**The main project post** is [Project Aether, End to End ](https://chetan-thapliyal.cloud/posts/project-aether-end-to-end/)\n\n[All homelab posts](https://chetan-thapliyal.cloud/tags/homelab/)\n\nHappy to answer any questions about Homelab. Would absolutely love to hear your opinions and suggestions and feedback. Any constructive criticism is gladly accepted.",
+    "externalUrl": "https://i.redd.it/ap0i975rbo5i1.jpeg",
+    "developer": "Dazzling_Demon7",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

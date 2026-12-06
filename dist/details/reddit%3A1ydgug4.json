@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydgug4",
+  "sourceItemId": "1ydgug4",
+  "sourceUrl": "https://www.reddit.com/r/software/comments/1ydgug4/i_built_a_free_opensource_windows_app_that/",
+  "detail": {
+    "longDescription": "Instagram doesn't tell you who unfollowed you, and most \"unfollower\" apps are closed-source services that take your password onto their servers. I wanted the same thing without a middleman, so I built Followtrail.\n\n\n\nWhat it does when you connect your account (Windows):\n\n\n\n\\- Records your follower/following lists on a schedule and shows who followed, who left, and who came back, with the first and last time each person was seen in the list.\n\n\\- Keeps a change history for profiles you choose to save (follower/following counts, username and bio changes), with notes and favorites.\n\n\\- Sends notifications for changes and shows them on a timeline.\n\n\\- Supports multiple accounts, each in its own encrypted vault.\n\n\n\nHow it talks to Instagram:\n\n\n\n\\- Requests go straight from your PC to Instagram. There's no Followtrail server, no ads, and no telemetry.\n\n\\- It uses Instagram's private (unofficial) endpoints, the same ones the official apps use. It deliberately stays slow: 6–10 seconds between requests, and a per-account cap of 120 requests per hour and 3,000 per day. The Summary screen shows how much of that budget is used.\n\n\\- If Instagram changes an endpoint, automatic reading stops instead of retrying blindly. You get a notification, and you can file an error report that contains no username or account ID.\n\n\\- Your session and history are stored locally, encrypted with Windows DPAPI.\n\n\n\nThe honest part: using unofficial endpoints may break Instagram's terms of use. Instagram can ask for extra verification, rate-limit you, or restrict the account. The pacing reduces that risk but can't remove it. Only use it on your own account, and only if you accept that.\n\n\n\nIf you'd rather not log in at all, there's also a ZIP mode: download your data from Instagram (Accounts Center → Your information and permissions → Download your information, JSON format), then open it in the app or in the browser viewer, which doesn't upload anything. Comparing two exports shows who followed and who left.\n\n\n\n\\- Source (MIT): [https://github.com/KaanKaya17/Followtrail](https://github.com/KaanKaya17/Followtrail)\n\n\\- Browser viewer for exports: [https://kaankaya17.github.io/Followtrail/](https://kaankaya17.github.io/Followtrail/)\n\n\\- The Windows EXE isn't code-signed, so SmartScreen will warn. The SHA-256 and build provenance are on the release page.\n\n\n\nNot affiliated with Instagram or Meta. Happy to answer questions about how it works.",
+    "developer": "KaanKaya17",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.software"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

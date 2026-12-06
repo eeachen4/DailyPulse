@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydin4c",
+  "sourceItemId": "1ydin4c",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ydin4c/opensourced_9_tla_rollout_edgetrust_models_78_tlc/",
+  "detail": {
+    "longDescription": "If you run automated dependency or base-image updates against Kubernetes clusters, we just open-sourced 9 TLA+ specifications (`CampaignWaveAndCanary`, `EdgeZeroTrustAndKillSwitch`, `EdgeSyncStreams`, `EdgeMergeLineageAndWorkloadBinding`, plus 5 more) with 78 intentional TLC mutants under Apache 2.0:\n\nhttps://github.com/osty-dev/supply-chain-benchmark\n\nYou can run the full model-check and mutant-kill suite locally with Java and `tla2tools.jar`:\n\n`TLA_TOOLS_JAR=/path/to/tla2tools.jar formal/tla/verify.sh`\n\n`verify.sh` fails if any checked property lacks a mutant, then applies each of the 78 patches and fails unless TLC catches the violation.\n\nAlongside the TLA+ specs, we published our 15-scenario benchmark dataset (`dataset.json`, CC-BY-4.0; full writeup at https://osty.dev/benchmarks; the Go integration tests themselves run inside our source tree against Docker Compose Postgres/MinIO/Temporal). Three scenarios map directly to Kubernetes fleet operations:\n- `a02` (multi-stage build separation & runtime mutation drift): a Debian 12 image built from a `gcc-12` toolchain stage deployed to Kubernetes and mutated in place while running - builder-only `gcc` never leaks into `RUNTIME_IMAGE`, while in-place container mutation raises `runtime_mutation_drift`.\n- `a11` (zero-trust edge vs compromised control plane): rejects rogue `MergePR` commands, redeploys without observability, and wrong policy digests locally against the Git-pinned `.osty/policy.yaml`.\n- `a12` (stateful-safe kill switch): freezes a compromised package within 1 second, contains a service that ran `migrations/0042_add_ledger.sql` for a forward rebuild instead of a blind rollback, and requires two distinct signed operators before rolling back stateless services.\n\nIf Trivy is flagging Debian, Ubuntu, Alpine, or RHEL base images with backport false positives, we also put a free browser-only Trivy JSON checker at https://osty.dev/tools/backport-check (runs locally in your browser; `fixtures/trivy-debian-backport.json` in the repo has a sample CVE-2024-5535 scan).\n\nDisclosure: I'm the founder of Osty - happy to answer questions on the TLA+ invariants or why we mutation-test specs in CI.",
+    "developer": "ohigs",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

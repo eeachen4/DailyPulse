@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydl0pq",
+  "sourceItemId": "1ydl0pq",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ydl0pq/cosmo_a_50mparameter_worldaction_model_diffusion/",
+  "detail": {
+    "longDescription": "I've been working on Cosmo, a small world-action model trained from scratch on a single GPU. One diffusion transformer jointly predicts the next camera frames, the robot's next joint states and the next actions. Because frames and actions get separate noise levels in training, the same network works as a world model (given actions, imagine the frames), a policy (given frames, choose actions), or both together.\n\nDemo (SO-101 arm, wrist camera only, live view next to the model's prediction): [https://youtube.com/shorts/MV59WmabutI](https://youtube.com/shorts/MV59WmabutI)\n\nSome details:\n\n* \\~50M-parameter DiT on top of a convolutional VAE, v-prediction, adaLN-Zero conditioning\n* Pretrained on 12.6k public SO-100/101 episodes from the LeRobot community, fine-tuned on 91 of my own cube-stacking demos, with frozen DINOv2 features of the current frame\n* 81.4% success across 36 LIBERO simulation tasks with a single model\n* On the real arm it stacks a cube in about half of the attempts, so it's a working prototype, not a polished policy\n\nEverything is open (MIT): code, pretrained model, demo data, a write-up with diagrams, and a log of \\~40 experiments, including the ones that failed.\n\nCode: [https://github.com/Mandred009/Cosmo\\_Small\\_WAM](https://github.com/Mandred009/Cosmo_Small_WAM) \n\nWrite-up: [https://mandred009.github.io/Cosmo\\_Small\\_WAM/](https://mandred009.github.io/Cosmo_Small_WAM/)\n\nHappy to answer questions, and I'd appreciate feedback from anyone working on world models or low-cost arms.",
+    "externalUrl": "https://i.redd.it/yv7uqdi8jr5i1.jpeg",
+    "developer": "Primordial_Gamers",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

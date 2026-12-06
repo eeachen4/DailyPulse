@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydo415",
+  "sourceItemId": "1ydo415",
+  "sourceUrl": "https://www.reddit.com/r/github/comments/1ydo415/a_github_action_that_comments_when_a_pr_changes/",
+  "detail": {
+    "longDescription": "I upgraded a Spring Boot app from 4.1.1 to 4.2.0. All 204 tests passed and CI was green. But error responses on 37 endpoints no longer contained `instance` (ProblemDetail; see spring-framework #35969). No test checked that field, so nothing failed.\n\nSo I built **Seismo**. It runs your project's *existing* tests on a pull request's base and head, records the HTTP responses those tests receive, and diffs them field by field. It reports:\n\n* removed or added fields, type and format changes\n* status code changes and missing headers\n* tests that pass on the base but fail on the PR\n\nIt runs the base twice to learn what's random (timestamps, UUIDs, generated ids), so noise doesn't show up as a change. It uses no AI, needs no test code or changes to your code, and sends no telemetry.\n\n**Honest limits:** Maven only, Spring MVC only (no WebFlux), and it only sees what your tests call over HTTP (MockMvc or a real server). A run takes about 3× your test time.\n\nIt's early and not public yet. I'm looking for \\~5 people with a Spring Boot + Maven project to run it on one or two PRs, ideally a dependency upgrade you've already merged, and tell me what it got right and wrong. Comment or DM and I'll send the jar and a short guide (30–60 min).\n\nHappy to answer questions about how it works.",
+    "developer": "Any-Monk-6721",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.github"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

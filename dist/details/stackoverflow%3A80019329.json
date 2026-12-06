@@ -7,7 +7,7 @@
   "detail": {
     "longDescription": "I wrote this Rust program to call transformers 's pipeline : // src/main.rs use pyo3::prelude::*; use pyo3::types::IntoPyDict as _; const RESET: &str = \"\\x1b[0m\"; const RED: &str = \"\\x1b[31m\"; fn main() { println!(\"{RED}Initializing...{RESET}\"); Python::initialize(); println!(\"{RED}Initialized{RESET}\"); let mut number: usize = 0; Python::attach(|python: Python| { println!(\"{RED}Inside `Python::attach`, incrementing `number`...{RESET}\"); number += 1; println!(\"{RED}Number is {number}, importing `transformers`...{RESET}\"); let transformers: Bound<PyModule> = PyModule::import(python, \"transformers\")?; println!(\"{RED}Pipelining...{RESET}\"); let _generator: Bound<PyAny> = transformers.getattr(\"pipeline\")?.call( (\"text-generation\",), Some(&[(\"model\", \"openai-gpt\")].into_py_dict(python)?), )?; println!(\"{RED}End of `Python::attach`\"); // todo!(\"use the generator\"); Ok::<(), PyErr>(()) }) .unwrap(); println!(\"{RED}All done!{RESET}\"); } This program lives in a package called a . However, when I run cargo run inside a : The default interactive shell is now zsh. To update your account to use zsh, please run `chsh -s /bin/zsh`. For more details, please visit https://support.apple.com/kb/HT208050. bash-3.2$ PS1='' cargo run Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s Running `target/debug/a` Initializing... Initialized Inside `Python::attach`, incrementing `number`... Number is 1, importing `transformers`... Pipelining... W1129 09:11:17.184000 19125 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs. Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 146/146 [00:00<00:00, 18068.76it/s] [transformers] OpenAIGPTLMHeadModel LOAD REPORT from: openai-gpt Key | Status | | ---------------------+------------+--+- h.{0...11}.attn.bias | UNEXPECTED | | Notes: - UNEXPECTED: can be ignored when loading from different task/architecture; not ok if you expect identical arch. Initializing... Initialized Inside `Python::attach`, incrementing `number`... Number is 1, importing `transformers`... End of `Python::attach` All done! Pipelining... W1129 09:11:20.090000 19132 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs. Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 146/146 [00:00<00:00, 21561.51it/s] Initializing... [transformers] OpenAIGPTLMHeadModel LOAD REPORT from: openai-gpt Key | Status | | ---------------------+------------+--+- h.{0...11}.attn.bias | UNEXPECTED | | Notes: - UNEXPECTED: can be ignored when loading from different task/architecture; not ok if you expect identical arch. Initialized Inside `Python::attach`, incrementing `number`... Number is 1, importing `transformers`... End of `Python::attach` All done! Pipelining... W1129 09:11:22.831000 19139 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs. Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 146/146 [00:00<00:00, 19555.74it/s] [transformers] OpenAIGPTLMHeadModel LOAD REPORT from: openai-gpt Key | Status | | ---------------------+------------+--+- h.{0...11}.attn.bias | UNEXPECTED | | I have cut the program off, but it prints its output forever instead of stopping. Weirdly, the program seems to exit after printing its output once, but then the output keeps printing on top of the prompt (which is why I set the prompt to '' ). Also, the process ID seems to be changing (this is in another window): bash-3.2$ pgrep '^a$' 19531 bash-3.2$ pgrep '^a$' 19531 bash-3.2$ pgrep '^a$' 19531 bash-3.2$ pgrep '^a$' 19531 bash-3.2$ pgrep '^a$' 19531 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 bash-3.2$ pgrep '^a$' 19536 19551 bash-3.2$ pgrep '^a$' 19536 19551 bash-3.2$ pgrep '^a$' 19551 bash-3.2$ pgrep '^a$' 19551 What is the reason for this unexpected behavior? The program works fine without the last pipeline call. I am on MacOS, and I believe that pyo3 is using Python 3.12.",
     "developer": "byun4335",
-    "comments": 1,
+    "comments": 0,
     "stats": [
       {
         "label": "分数",
@@ -15,15 +15,15 @@
       },
       {
         "label": "回答",
-        "value": "1"
+        "value": "0"
       },
       {
         "label": "浏览",
-        "value": "367"
+        "value": "439"
       },
       {
         "label": "状态",
-        "value": "已回答"
+        "value": "未回答"
       }
     ]
   }

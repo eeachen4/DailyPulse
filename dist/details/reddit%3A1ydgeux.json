@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydgeux",
+  "sourceItemId": "1ydgeux",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ydgeux/does_automated_k8s_remediation_actually_work_in/",
+  "detail": {
+    "longDescription": "was debating this in a discord yesterday and someone made a solid point that automating fixes in prod is a trap cuz it hides bad arch u actually need to fix\n\nbeen messing around with a Go side project in this space and honestly trying to figure out if theres a sane way to do it without just being a fancy band-aid. not talking about an LLM running kubectl on prod lmao, more like an in-cluster Go engine locked in read-only shadow mode by default that needs human sign off before touching anything live. aimed at ugly cascades like hidden cgroup cpu throttling, tracing 504 storms back to db lock contention or blocking an HPA scale-out before it kills postgres, with AI strictly read-only for weird unknown stuff\n\nfor ppl running real prod clusters, would ur team ever trust live human-approved containment or does argo/flux basically mean anything beyond read-only RCA + opening a PR is a non-starter? also curious what kinda nasty prod cascades have actually burned u guys",
+    "developer": "DarkRose20k",
+    "comments": 12,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

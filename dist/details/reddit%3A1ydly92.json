@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydly92",
+  "sourceItemId": "1ydly92",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ydly92/google_budget_alerts_run_on_spend_data_that_can/",
+  "detail": {
+    "longDescription": "Google's budget alerts run on actual spend, and the Cloud Billing docs say calculating actual spend \"typically takes up to 24 hours.\" That lag is what sank a developer this week. He posted in r/googlecloud that an overnight Gemini 2.5 Flash job on Vertex AI spent C$75,951 before anything stopped it, and what finally stopped it was his card declining an auto charge.\n\nWhat he says arrived, and when:\n\n1. Early signal anomaly alert, which Google's docs promise \"with an expected latency of 20 to 40 minutes\": came 9h42m after spend started, and couldn't name the product.\n2. 50, 80 and 100 percent budget emails on a C$286 budget: never came.\n3. 120 percent and forecasted emails: over two hours after he'd already killed the job.\n\nThat's one person's account, and I couldn't find a public reply from Google. A Pub/Sub kill switch wired to a normal budget would have fired on the same late numbers.\n\nHow i'd guard an unattended LLM job now:\n\n1. If it's your own loop of API calls, meter it yourself. Gemini responses include usage metadata, so multiply tokens by list price, keep a running total, and stop at a hard number. Nothing is faster than that.\n2. Set a provider spend cap as the backstop. Google's caps went GA on Oct 30, run on estimated cost and trigger within minutes for AI services. Read the limits first: not instant, overage still billed, one project and one service per cap, credits ignored, Provisioned Throughput never halted. Eligible: Gemini API, Vertex AI, Cloud Run, Cloud Run functions.\n3. Treat budget alerts as receipts.\n\nIf you submit a batch job and walk away, layer 1 doesn't exist and the cap is the only thing that can stop it.\n\nThread: https://www.reddit.com/r/googlecloud/comments/1yazk1p/\nSpend cap docs: https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps\nBudget API docs: https://docs.cloud.google.com/billing/docs/how-to/budget-api-overview",
+    "developer": "michaelTM_ai",
+    "comments": 8,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

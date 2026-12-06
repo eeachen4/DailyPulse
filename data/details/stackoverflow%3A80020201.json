@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020201",
   "sourceItemId": "80020201",
+  "fetchedAt": "2026-12-06T04:21:49.760Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020201/why-does-scanning-primary-key-ranges-return-fewer-rows-than-expected-in-milvus-2",
   "detail": {
     "longDescription": "I am using Milvus 2.5.6 in standalone Docker mode with PyMilvus 2.5.6 on Ubuntu 22.04. My collection contains an INT64 primary key named BID and a 1024-dimension vector field. AutoID is disabled because the IDs come from the source data. The collection is created as follows: from pymilvus import DataType, MilvusClient client = MilvusClient(uri=\"http://localhost:19530\") schema = MilvusClient.create_schema( auto_id=False, enable_dynamic_field=True, ) schema.add_field( field_name=\"BID\", datatype=DataType.INT64, is_primary=True, ) schema.add_field( field_name=\"dense\", datatype=DataType.FLOAT_VECTOR, dim=1024, ) index_params = MilvusClient.prepare_index_params() index_params.add_index( field_name=\"BID\", index_type=\"STL_SORT\", ) index_params.add_index( field_name=\"dense\", index_type=\"FLAT\", metric_type=\"COSINE\", ) client.create_collection( collection_name=\"bg_embeddings\", schema=schema, index_params=index_params, ) I inserted approximately 448,000 rows using MilvusClient.insert() in multiple batches. The original dataset contains approximately 445,000 rows, and some records were inserted more than once. The primary keys are not consecutive. They range from 1 to 542390 . To retrieve the stored IDs, I query consecutive ranges of 1000 possible primary-key values: data = [] for start in range(1, 542390, 1000): result = client.query( collection_name=\"bg_embeddings\", filter=f\"BID >= {start} and BID < {start + 1000}\", output_fields=[\"BID\"], consistency_level=\"Strong\", ) if result: data.extend(result) print(f\"total count: {len(data)}\") This retrieves only approximately 225,000 records, considerably fewer than the original dataset or the collection’s reported entity count. I understand that repeated inserts may make the reported entity count differ from the number of distinct primary keys. However, I expected the range queries to retrieve all available IDs because the ranges cover the source IDs without overlapping. The queries already use Strong consistency, and I have not specified an explicit limit . Does this loop reliably retrieve every matching record in each range? How can I distinguish a query-result limit or duplicate-primary-key effect from genuinely missing records?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "149"
+        "value": "209"
       },
       {
         "label": "状态",

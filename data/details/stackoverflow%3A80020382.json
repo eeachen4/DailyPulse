@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020382",
   "sourceItemId": "80020382",
+  "fetchedAt": "2026-12-06T04:21:49.760Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020382/how-to-tell-modulefinder-about-dynamic-imports",
   "detail": {
     "longDescription": "Suppose I have a script called a.py that dynamically imports a module: math = __import__('math') modulefinder fails to find it: from modulefinder import ModuleFinder finder = ModuleFinder() finder.run_script(\"a.py\") print(sorted( (set(finder.modules.keys()) | set(finder.badmodules.keys())) - {'__main__'} )) # [] This is because modulefinder inspects the script statically instead of executing it. I tried adding an explicit guarded import statement, similar to the if typing.TYPE_CHECKING construct: math = __import__('math') if False: import math I expected it to work, because modulefinder can identify conditional imports. However, I still get: [] Why does this happen? Is there any way to inform modulefinder about dynamic imports?",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "0"
+        "value": "1"
       },
       {
         "label": "回答",
@@ -18,11 +19,11 @@
       },
       {
         "label": "浏览",
-        "value": "66"
+        "value": "163"
       },
       {
         "label": "状态",
-        "value": "未回答"
+        "value": "已回答"
       }
     ]
   }

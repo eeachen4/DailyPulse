@@ -2,9 +2,10 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020192",
   "sourceItemId": "80020192",
+  "fetchedAt": "2026-12-06T04:21:49.760Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020192/workflow-with-schedule-does-not-run-at-any-time",
   "detail": {
-    "longDescription": "I have the following GitHub Actions workflow in my project : name: Build and Release on: workflow_dispatch: push: branches: - 'release/**' - 'epic/**' schedule: - cron: '15 6 * * *' permissions: contents: write issues: write pull-requests: write packages: write concurrency: group: release-${{ github.ref }} cancel-in-progress: false I've noticed that this ran once, then stopped running at all. For the past three days the only time it's run is when I manually kicked it off. I want to have the job run around 1am EDT, and it's set up to only run when there are fixes or features added since the last build. I've added several features, but the workflow literally isn't even listed as scheduled or as having run since Monday. Any ideas?",
+    "longDescription": "I have the following GitHub Actions workflow in my project : name: Build and Release on: workflow_dispatch: push: branches: - 'release/**' - 'epic/**' schedule: - cron: '15 6 * * *' permissions: contents: write issues: write pull-requests: write packages: write concurrency: group: release-${{ github.ref }} cancel-in-progress: false I've noticed that this ran once, then stopped running at all. For the past three days the only time it's run is when I manually kicked it off. I want to have the job run around 1am EDT, and it's set up to only run when there are fixes or features added since the last build. I've added several features, but the workflow literally isn't even listed as scheduled or as having run since Monday. There are literally no log entries on the repository indicating that Github attempted to run the workflow. Any ideas?",
     "developer": "mcpierce",
     "comments": 0,
     "stats": [
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "102"
+        "value": "112"
       },
       {
         "label": "状态",

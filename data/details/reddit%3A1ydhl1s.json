@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydhl1s",
+  "sourceItemId": "1ydhl1s",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ydhl1s/what_if_we_replaced_some_serial_transformer/",
+  "detail": {
+    "longDescription": "I've been experimenting with small language model architectures and had an idea: why not replace some serial Transformer layers with parallel computation along the depth axis?\n\nI call it ParDepth (Parallel Depth).\n\nInstead of using only the final hidden state, ParDepth collects intermediate layer states, performs bidirectional attention along the depth axis, and then applies linear fusion followed by a single SwiGLU FFN.\n\nSome interesting engineering properties:\n\n* Reduced persistent KV cache when replacing token-attention layers.\n* Exact skipping of ParDepth computation at unnecessary positions during prefill.\n* Parallel depth projections using batched GEMM.\n* No need to sacrifice full multi-head attention for KV cache reduction.\n\nI've implemented it and am currently using it in my own model's pretraining.\n\nI have limited compute and honestly don't know how well it scales. If you have the GPUs and find this interesting, give it a try. Whether it works or not, let me know!\n\nGitHub: [https://github.com/EliteytGe/ParDepth](https://github.com/EliteytGe/ParDepth)",
+    "externalUrl": "https://i.redd.it/ray6iuc8rq5i1.png",
+    "developer": "VillageRich3834",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

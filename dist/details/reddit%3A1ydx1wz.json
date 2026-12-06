@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydx1wz",
+  "sourceItemId": "1ydx1wz",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ydx1wz/open_source_streamlit_probe_to_measure/",
+  "detail": {
+    "longDescription": "While researching how prefix caching behaves across separate requests, I built a small open-source Streamlit instrument to measure whether prior processing of a prompt prefix leaves a reliable TTFT (Time-To-First-Token) signal—and at what point third-party context traffic evicts it.\n\n**GitHub (MIT License):** [https://github.com/yurureru/prefix-cache-observability](https://github.com/yurureru/prefix-cache-observability)  \n**Open Dataset (420 trials, CSV + manifests):** [https://doi.org/10.5281/zenodo.24867406](https://doi.org/10.5281/zenodo.24867406)  \n**Preprint (engineering & philosophical analysis):** [https://doi.org/10.5281/zenodo.24876450](https://doi.org/10.5281/zenodo.24876450)\n\n# How the tool works\n\n* **Sham-preheated paired trials (**`Lab` **tab):** Both `warm` and `cold` trials run an identical preheating step (the target prefix vs. an unrelated sham prefix of equal length), followed by a randomized measurement pass so temporal drift doesn't skew the comparison.\n* **Metrics & ground truth:** Works out of the box with any OpenAI-compatible endpoint (`vLLM`, `SGLang`, `llama.cpp`, `Ollama`, `LM Studio`), and optionally scrapes vLLM's Prometheus `/metrics` endpoint to verify `prefix_cache_hits` / `queries` deltas.\n* **Latency-only** `Blind Test` **tab:** Randomly chooses whether to preheat the prefix, shows only the measured TTFT in ms, and computes an exact one-sided binomial p-value for your guesses.\n\n# Summary of results (vLLM on Google Colab T4, Qwen/Qwen3-0.6B)\n\n* **Prefix caching enabled (default):** `72.08 ms` warm median vs. `435.81 ms` cold median (`6.05x` ratio, `AUC = 1.000`, `311 ms` empty separation corridor).\n* **Prefix caching disabled (control):** `439.19 ms` vs. `428.36 ms` (`AUC = 0.372`—complete overlap).\n* **Eviction under filler load:** Under restricted KV memory (`13,824` tokens, 64-token blocks), a 1,344-token prefix stayed 100% intact up to `0.90x` capacity, partially survived at `1.00x` (4 of 21 blocks), and was completely evicted (`0/30` runs) once filler traffic crossed `1.10x`.\n\nNote: Strictly a measurement/observability tool for local setups and authorized testing. Feedback on SGLang, llama.cpp, or Ollama behavior is very welcome!",
+    "developer": "efeefty",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

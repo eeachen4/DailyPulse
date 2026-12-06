@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydvs8k",
+  "sourceItemId": "1ydvs8k",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ydvs8k/let_every_transformer_layer_reach_states_at_all/",
+  "detail": {
+    "longDescription": "In a standard Transformer, each layer only reads the KV cache from its own depth. A shallow layer cannot use what deeper layers already computed for earlier tokens. When deep layers need to reach shallow ones, that information also has to pass through the residual stream, which has limited bandwidth.\n\nOur recent work, WhiteMatter: All-to-All Cross-Layer Connections via KV Source Mixing, lets every layer read from every depth. Each layer's keys and values are a learned mix of states from all layers.\n\nMain results:\n\n\\- Trained on the same number of tokens, WhiteMatter matches a standard Transformer with 50% more layers (4%-8% perplexity reduction).\n\n\\- With half the KV cache, it still beats matched standard Transformers.\n\nThe catch: a token's shallow layers now depend on the deep layers of earlier tokens, so training and prefill cannot process all tokens at once. Our solution, cyclic iteration, matches token-by-token quality in 4 parallel passes, compared to 53 for the Jacobi method used in prior work (12.5x faster at matched quality). Training and prefill are still slower than a standard Transformer, which is the main thing we are working on next.\n\nPaper: [https://arxiv.org/abs/2608.18486](https://arxiv.org/abs/2608.18486)\n\nVideo: [https://www.youtube.com/watch?v=NCjJzBGdgTU](https://www.youtube.com/watch?v=NCjJzBGdgTU)\n\nCode: [https://github.com/Cy-47/White-Matter](https://github.com/Cy-47/White-Matter)\n\nX Post: [https://x.com/Cylius4/status/2105380645459644693](https://x.com/Cylius4/status/2105380645459644693)",
+    "externalUrl": "https://i.redd.it/jawj6fcpwt5i1.png",
+    "developer": "Cy74",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

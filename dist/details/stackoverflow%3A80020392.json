@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020392",
   "sourceItemId": "80020392",
+  "fetchedAt": "2026-12-06T04:21:49.760Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020392/python-rich-library-cannot-access-local-variable-table-where-it-is-not-associ",
   "detail": {
     "longDescription": "when i try to create table to view tasks by rich library in python i have a problem In the view() method, which displays data stored in an SQLite database The error occurs on this line: table = table.Table(box=box.SQUARE, title=\"To-Do List\") and when i run the method i got this error Invalid input Err : cannot access local variable 'table' where it is not associated with a value my question: Why does Python raise this error even though the variable has been assigned a value? and how can i solve this error? here's a code of class # here is we will build create task Class import sqlite3 from rich import print,box,table import datetime class Create: def __init__(self): global db,cr self.task = None db = sqlite3.connect(\"app.db\") cr = db.cursor() cr.execute(\"CREATE TABLE if not exists task(id INTEGER PRIMARY KEY AUTOINCREMENT,name text, datetime DATETIME)\") self.create() self.view() def create(self): Task = input(\"Enter Your Task > \") self.task = Task date = datetime.datetime.now() cr.execute(\"INSERT INTO task(name,datetime) VALUES(?,?)\",(self.task,date)) db.commit() print(f\"Your task is {self.task}\") print(f\"Your Task has been saved in Database \") db.close() def view(self): table = table.Table(box=box.SQUARE, title=\"To-Do List\") # here is a problem table.add_column(\"ID\", justify=\"center\", style=\"bold green\") table.add_column(\"Task\", justify=\"left\", style=\"bold blue\") cr.execute(\"SELECT * from task\") for row in cr: table.add_row(str(row[0]), row[1]) print(table) db.close()",
     "developer": "King Marw",
-    "comments": 0,
+    "comments": 1,
     "stats": [
       {
         "label": "分数",
@@ -14,15 +15,15 @@
       },
       {
         "label": "回答",
-        "value": "0"
+        "value": "1"
       },
       {
         "label": "浏览",
-        "value": "10"
+        "value": "277"
       },
       {
         "label": "状态",
-        "value": "未回答"
+        "value": "已回答"
       }
     ]
   }

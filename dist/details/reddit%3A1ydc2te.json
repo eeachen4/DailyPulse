@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydc2te",
+  "sourceItemId": "1ydc2te",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ydc2te/ecs_fargate_vs_eks_for_a_small_set_of_services_at/",
+  "detail": {
+    "longDescription": "Context:  \n\\- One Spring Boot app (Java 25), run as 3 services (public API, admin API, background worker).  \n\\- Backing services: RDS PostgreSQL, ElastiCache Valkey, SQS, S3 and MediaConvert, CloudFront for video.  \n\\- Traffic: \\~100k registered users within 20 days of launch, 1M within 3-4 months. Roughly 15% daily active, plus push-notification spikes.  \n\\- Production is single region with Multi-AZ. Staging is single AZ.  \n  \nMy plan: ECS on Fargate (ARM64).  \n  \nA friend says that at this user count we should go EKS. I think 3 services don't justify the extra operational load.  \n  \nQuestions:  \n1. At this scale, is there a real technical reason to prefer EKS over ECS Fargate?  \n2. Any ECS/Fargate limits you hit around 1M users?  \n  \nThanks!",
+    "developer": "ankitjindal9404",
+    "comments": 10,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

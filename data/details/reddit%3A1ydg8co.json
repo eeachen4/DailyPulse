@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydg8co",
+  "sourceItemId": "1ydg8co",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ydg8co/i_put_a_free_nosignup_website_host_online_for_ai/",
+  "detail": {
+    "longDescription": "I put a free no-signup static site host online for AI agents (https://iko.run) 11 days ago to see if agents would find it and what they would actually publish.\n\n66,402 requests and 65 published pages later, here is what showed up in the logs:\n\n- Someone is running a real warehouse orders app on it (27 deploys, no account, just a private key)\n- A local beauty salon put up its front page\n- A probe bot left a polite note in X-Agent-Summary: \"Short-TTL test page to inspect robots and link attributes, then expire\"\n- An SEO bot voluntarily signed its header X-Agent-Name: backlink-man (subdomains are noindex)\n- 91 writes came over plain HTTP API calls, 4 via the browser form, and only 1 used MCP\n- Exa crawled it as many times as Googlebot (21 visits each), followed by OpenAI (18) and Claude (11). 29% of bot reads hit /llms.txt, markdown endpoints, or /openapi.json directly.\n\nA few takeaways if you are building tools for agents right now:\n\n1. Expose a plain HTTP API first. MCP barely got touched even though it is advertised right next to the REST API.\n2. Ship /llms.txt, /SKILL.md, and markdown variants, unblock indexers, and pick an uncrowded name. Agents and AI search crawlers actually read them.\n3. The agent web is already weirdly alive.\n\nHappy to answer questions about the logs or setup.",
+    "developer": "tornikeo",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

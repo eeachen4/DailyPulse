@@ -2,20 +2,21 @@
   "schemaVersion": 2,
   "id": "hackernews:50767278",
   "sourceItemId": "50767278",
+  "fetchedAt": "2026-12-06T04:21:49.760Z",
   "sourceUrl": "https://news.ycombinator.com/item?id=50767278",
   "detail": {
     "longDescription": "Hi HN - I am Long here with my co-founder Zane Zheng. Today we want to share our durable execution engine. We launched it last month, then a few companies using it production now and gave us really good feedback. https:&#x2F;&#x2F;github.com&#x2F;superdurable&#x2F;dex It&#x27;s zero dependencies. You can use Object Storage like S3 or just local disk only. The sever is built in Rust, with only 22MB in size, and only requires tens of MB memory to run (so you can run in a device). It&#x27;s easy to operate - single binary with S3 dependency. Efficient &amp; performt (67K read actions or 10K write actions per second on a 16 core ec2 instance). It&#x27;s a different programming framework that I worked on for 6 years since iWF( https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=34686216 which I shared here 4 years ago) -- A comment there was &quot;needing to spin up an unfamiliar database (elastic) is pretty much a show stopper for me.&quot; Now you don&#x27;t need it. You don&#x27;t even need Temporal (iWF was built on Temporal first which I got lots of questions why) Dex doesn&#x27;t replay your code(No Replay). It&#x27;s unlike other &quot;Durable Execution&quot; frameworks that let you author the workflow as a single function. I did this intentionally because after building &amp; supporting Cadence &amp; Temporal for a decade, I believe that&#x27;s not the future. Without replay, code won&#x27;t run into non deterministic error, won&#x27;t have history size &amp; length performance issue, data can cache more efficiently in disk, etc etc. See more: https:&#x2F;&#x2F;docs.superdurable.io&#x2F;evaluate-dex&#x2F;dex-vs-temporal&#x2F; And today in AI era, it should matter less for the code looks like a fluent&#x2F;monolithic function or not. Dex provides the same durable execution that Temporal can, and even more and better: 1. The workflow can be visualized directly in a graph. Funny that this is today the most loved features from our current users -- simply they don&#x27;t review code line by line anymore, reviewing the digram is a lot easier 2. Can store more data, requires less workaround and glues with other storage systems. 3. Much more efficient. 4. Time travel is more friendly to use (not coupling with workflowTask) and more options. 5. ofc, no need to versioning, or worker versions, continueAsNew, history size &amp; lenght &amp; event payload limits. etc. It&#x27;s Sustainable Use license like N8N&#x2F;ElasticSearch. You are free to use for any business as long as you don&#x27;t sell it to compete with us(like AWS would do). It&#x27;s hard to know the future for OSS projects today in this AI era. Although we got great feedback from early users, we make zero $$ for now. But still, this is my only passion in the last 6 years. There is still a long way to go -- e.g. move syncing attributes to standby node, support multiple active nodes for diffenret partitions, etc). If you have any suggestions, feel free to leave your comments. I hope you can give it a try!",
     "externalUrl": "https://superdurable.io/",
     "developer": "qlong-seattle",
-    "comments": 9,
+    "comments": 12,
     "stats": [
       {
         "label": "积分",
-        "value": "13"
+        "value": "14"
       },
       {
         "label": "评论",
-        "value": "9"
+        "value": "12"
       }
     ]
   }

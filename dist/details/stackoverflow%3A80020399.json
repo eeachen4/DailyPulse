@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020399",
+  "sourceItemId": "80020399",
+  "sourceUrl": "https://stackoverflow.com/questions/80020399/more-performant-algorithm-to-find-the-distance-between-land-and-water-on-a-list",
+  "detail": {
+    "longDescription": "So currently I just loop over every cell, and check if it is water, and if it is find the distance to the cell I am checking, put all the distances in a loop and find the lowest. This crashes the program every time it runs. Why? Is there a better way? distance is a function to calculate the simple distance between two points IE (x1-x2)+(y1-y2) Map is a list of lists like this [[],[],[]] cells can either be land or water. Distance to water is called in the part of code responsible for calculating the humidity of the cell, which also takes into account distance from the equator (centre y axis). The function should return the minimum distance to water and should recieve a coordinate obviously def distance_to_water(x,y): \"\"\"works by going through every cell and adding all the distances into a list when the cell is water, then finding the highest distance\"\"\" global map xt,yt = 0,0 distances = [] for row in map: for cell in row: if not is_land(xt,yt): distances.append(distance(x,y,xt,yt)) xt+=1 xt,yt=0,yt+1 return min(distances) def calculate_TempAndHumid(x,y): humidity = random.randint(45,55) temperature = random.randint(45,55) #some utility stuff equator = columns//2 _50_3 = columns *(50/3/100/2) #now work out zones dist = abs(y-equator) if dist <= _50_3: humidity += random.randint(25,40) temperature += random.randint(25,30) elif _50_3 < dist <= _50_3*3: humidity -= random.randint(15,40) temperature += random.randint(15, 45) elif dist>0.4*columns : temperature -= random.randint(25, 45) humidity -= random.randint(10,25) #humidity is affected by distance from shore distance_from_shore_percent = round(distance_to_water(x,y)/avg([rows, columns])) humidity += random.randint(0, abs(50-distance_from_shore_percent)) return (temperature, humidity) def generate_biomes(): #mountains, biomes, temperature, humidity global map new = [] x,y = 0,0 for row in map: adder = [] for cell in row: if is_land(x,y): climate = calculate_TempAndHumid(x,y) adder.append(calculate_biome(climate[0], climate[1])) else: adder.append(\"ocean\") x+=1 new.append(adder) x,y=0,y+1 return new !!!!!! THIS IS THE MAIN ISSUE LINE !!!! distance_from_shore_percent = round(distance_to_water(x,y)/avg([rows, columns])) #this line is a performance issue for some reason",
+    "developer": "phoenix irwin",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "3"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "242"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

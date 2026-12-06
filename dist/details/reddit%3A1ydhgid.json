@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ydhgid",
+  "sourceItemId": "1ydhgid",
+  "sourceUrl": "https://www.reddit.com/r/LanguageTechnology/comments/1ydhgid/let_every_transformer_layer_reach_states_at_all/",
+  "detail": {
+    "longDescription": "In a standard Transformer, each layer only reads the KV cache from its own depth. A shallow layer can't use what deeper layers already computed for earlier tokens. Similarly, when deep layer need to reach shallow ones, the information will need to pass through the residual stream, which has a limited bandwidth.\n\nOur recent work, *WhiteMatter: All-to-All Cross-Layer Connections via KV Source Mixing*, lets every layer read from every depth. Each layer's keys and values are a learned mix of states from all layers. Trained on the same number of tokens, it matches a vanilla model with 50% more layers.\n\nThe catch: a token's shallow layers now wait on the deep layers of earlier tokens, so training & prefill can't process all tokens at once. Our solution, cyclic iteration, matches token-by-token quality in 4 parallel passes. The Jacobi method use in prior works needs 53.\n\nPaper: [https://arxiv.org/abs/2608.18486](https://arxiv.org/abs/2608.18486)\n\nVideo: [https://www.youtube.com/watch?v=NCjJzBGdgTU](https://www.youtube.com/watch?v=NCjJzBGdgTU)",
+    "externalUrl": "https://i.redd.it/m1ss3445qq5i1.png",
+    "developer": "Cy74",
+    "comments": 9,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
