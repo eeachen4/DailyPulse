@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yeh7de",
+  "sourceItemId": "1yeh7de",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1yeh7de/kav_a_purely_functional_systems_language_with_a/",
+  "detail": {
+    "longDescription": "i’ve been working on this for a while and i think im ready to show it off a bit :)\n\ni started working on this project after getting excited by functional programming and type systems after learning some haskell, followed by some ATS. kav takes ideas from both but it’s also quite different. the language makes uses of linear and dependent types, compiled with functional purity, which is both safe and fun to program in. however, i won’t go into too much detail about the language design but more about the compiler implementation.\n\nthe compiler is fairly compact (about 6000 lines, although liens aren’t everything it gives you a ballpark idea of the scale) and implemented in portable C11, using bidirectional type checking and a small fourier-motzkin solver for proving index constraints. it uses QBE as the backend, which is also fairly compact and implemented in C. this makes the compiler pretty fast, and easy to bootstrap even from one of the more primitive C compilers.\n\nthe lexer is generated using re2c, but most of the actual re2c regex is generated using an X-macro of the list of tokens, which makes it very easy to add new keywords to the language.\n\nthe languages runtime is also tiny and not dependent on libc or a C compiler, which means the binaries are tiny and linking is quick. it uses a small bump allocator with free-lists for allocation. this is written in C, and ten compiled to qbe using the cproc C compiler. then that generated qbe code is linked into every binary as the runtime allocator.\n\nthe compiler is very fast, it takes about 30ms on my machine to compile a fairly substantial amount of kav code (most of that is qbe/assembler/linker which are out of my control, the frontend only takes a few ms)\n\nthere is also a standard library, which is not finished, but has enough to write some fun programs (i’m working on a posix make implementation)\n\ni’m pretty excited about this and i’d love more people to get involved or just to try it out.",
+    "externalUrl": "https://srcdump.net/shrub/kav",
+    "developer": "realguy2300000",
+    "comments": 9,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "srcdump.net"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

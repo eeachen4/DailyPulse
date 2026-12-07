@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yeu0pt",
+  "sourceItemId": "1yeu0pt",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yeu0pt/qwen435ba3bint4denseint8qengine_bpx03s_checkpoint/",
+  "detail": {
+    "longDescription": "I have a Dell r740.  It has 2 Xeon Golds 6240s, 288gb ECC RAM 2666mhz and 2 3090s hanging off the back of it.  \n\nQwen4 35b is smart enough for most of the work that I need it to do and my constraint has always been concurrency and speed.  This model relieves those constraints, whilst enabling additional flexibility in a multi-gpu setup.   \n  \nI was previously running Flash Next Q6 on both of the cards before today at 200 tk/s across 4 workers, but I was getting queues a lot and that was resulting in failed runs etc. The extra intelligence it has is somewhat redundant most of the time for me.  That model is also great by the way, but a luxury for some of the work I needed it to do.  I could run lower quants faster, as a half way house, but they still pale in comparison to the speed 35b can do at a similar level of intelligence.\n\nPreviously, I could also run 27b across vllm and get massive speed results and concurrency with the right amount of intelligence, but the problem was that I had to take the whole thing down to switch in or out another model and some of what I do entails media generation.  \n\nI now have a huge Qwen4 35b swarm, the ability on either card to switch in or our media generation or higher intelligence (or I can get DSF 1017 running, if I really need the smarts).  The big win here for me is the level of flexibility this model has enabled me to create within my hardware at the level of intelligence I need, with lightning speed.\n\nThe 1,160tk/s was under test conditions across both cards.  In real life conditions I have consistently been above 800tks.  Single workers on each card get 200tk/s+ by the way.  I have included a little more detail on the setup below.  Hope useful for someone (AI pulled the table and did the topology diagram for me (and yes, I know that having both GPUs off socket 0 is not the best, but here we are!)):\n\n|What|Setup|\n|:-|:-|\n|Host|Dell PowerEdge R740, 2 × Xeon Gold 6240, 288 GB ECC RAM|\n|GPUs|2 × RTX 3090, 24 GB each. Each runs its own copy of the model; no split across GPUs.|\n|Engine |QEngine 1.7.1 |\n|Quant|[Qwen4-35B-A3B-INT4-DenseINT8-QEngine](https://huggingface.co/bpx03/Qwen4-35B-A3B-INT4-DenseINT8-QEngine): GPTQ INT4 experts, INT8 dense layers|\n|Concurrency|8 slots per card, 16 total. One fleet-wide slot is reserved for chat when background jobs pile up.|\n|Context cap|524,288 tokens per request, subject to room in that card’s shared pool|\n|Active KV|2,000,384 FP8 KV tokens per card, using 22.9 GB of pinned host RAM each. The slots share that capacity as needed. About 4M total, but not one pool.|\n|What stays on the GPU|1,408 MB KV index + 750 MB block cache per card. QEngine pulls the KV blocks it needs from host RAM rather than copying the whole conversation into VRAM.|\n|Other host memory|20.8 GB pinned INT8 n-gram table per instance, plus a 12 GB checkpoint archive budget per instance. Neither is part of the active 2M pool.|\n|Prefill and drafting|Local GPU prefill patch; 2,048-token chunks under load, 4,096 when idle. MTP set to one draft token.|\n|Vision|Both cards take images. The vision encoder lives in host RAM and uses VRAM on demand.|\n|CPU and PCIe|Both GPUs are wired to socket 0, each over PCIe 3.0 ×16. Engine A’s CPU and RAM are pinned to socket 0; Engine B’s to socket 1, so Card B crosses UPI to reach its host RAM.|\n|Routing|Inference requests go through LiteLLM to the shared router. Chat gets priority. New jobs generally go to the less busy card, with some preference for a matching warm prefix.|\n|Alternate workloads|Flash Next Q6\\_K\\_XL / Strata, FLUX stills or MiniMax H3 video. These are switch modes, not models running alongside QEngine on the same card. I haven’t re-tested the handoff on both cards.|\n\n  \n \n\n  \n",
+    "developer": "jbro1985",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

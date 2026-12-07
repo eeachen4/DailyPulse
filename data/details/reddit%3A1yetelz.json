@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yetelz",
+  "sourceItemId": "1yetelz",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yetelz/i_was_reading_6_ai_newsletters_plus_the_openai/",
+  "detail": {
+    "longDescription": "I was subscribed to TLDR AI, The Rundown, Ben's Bites, and a few others, and on top of that, I was checking the OpenAI, Anthropic, Google Research, and AWS blogs. Most mornings I read the same story 3–4 times.\n\nSo I built an agent that reads them all and sends one email instead:\n\nRSS fetch → split newsletter issues into individual stories → dedupe (URL memory 30 days + embedding similarity 7 days) → cheap-model triage → parallel deep reads (LangGraph Send fan-out) → editor → content-safety check → send.\n\n**What it reads every day (20+ sources):**\n\n\\- **AI labs and companies:** OpenAI, Anthropic, Google Research, AWS Machine Learning, Hugging Face\n\n\\- **Newsletters:** TLDR AI, The Rundown AI, Ben's Bites, Last Week in AI, Import AI, Latent Space\n\n\\- **Research and experts:** arXiv, MIT Technology Review, Berkeley AI Research (BAIR), Simon Willison, Eugene Yan, Hamel Husain, Interconnects\n\nHow it's different from a typical newsletter:\n\n\\- **One email, all of the above.** You don't need a dozen subscriptions and bookmarks.\n\n\\- **Each story appears once.** If three outlets cover the same launch, you see it once.\n\n\\- It reads the full article, not just the headline, and explains why it matters in plain English.\n\n\\- **Every story links to the original source,** so the original writers still get the click.\n\nWhat I learned building it:\n\n\\- **Dedupe needs two layers.** URL matching misses the same story from different outlets, so embeddings catch those.\n\n\\- **Cheap-model triage first** keeps costs low. The strong model only reads the few articles that survive.\n\n\\- **\"Why it matters\" was the hardest prompt.** Models love to paraphrase rather than explain.\n\nIt's free and called **AI Engineering Digest**. If you're tired of inbox overload too, please give it a try. Link in the first comment.",
+    "developer": "JustSpreadingPeace",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

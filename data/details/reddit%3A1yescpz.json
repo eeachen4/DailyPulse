@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yescpz",
+  "sourceItemId": "1yescpz",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yescpz/amazon_authors_tested_what_an_agent_does_with_an/",
+  "detail": {
+    "longDescription": "A preprint from Amazon authors (arXiv 2612.06911, Dec 4) changes one harness setting at a time on SOP-Bench across 11 models to see what actually moves an agent's results.\n\nThe part that's easy to use is empty results. When a lookup finds nothing, all nine harnesses they probed, LangGraph and Strands Agents included, hand the empty result to the model with no warning. The agents often say the data is missing and answer anyway. When the same call returned an explicit error, every model on the benchmark re-queried more often, and a short re-query rule recovered 57 to 70 percent of the success lost to transient empty results (beyond noise in two of the three models they tested it on).\n\nTwo more numbers. When a tool required a value and gave no way to say \"unknown\", agents made one up in 94 to 100 percent of runs. And thirty look-alike tools listed after the real ones cost up to 9 points of task success, though one model called them in 40 percent of runs with no loss.\n\nIf you write your own tool wrappers, the cheap changes are returning an error with a reason instead of an empty object, and adding an explicit \"unknown\" option.",
+    "developer": "shoumikgoswami",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ye164q",
+  "sourceItemId": "1ye164q",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ye164q/bipo_a_1b_model_that_writes_64x64_photos_from_raw/",
+  "detail": {
+    "longDescription": "I trained BIPO (Bytes In, Pixels Out), a 1B-parameter model that reads a caption as raw UTF-8 bytes and writes a 64x64 photo as raw RGB bytes. \n\n[Live demo](https://huggingface.co/spaces/emadgg/bipo-demo)\n\nThere is no learned tokenizer, text encoder, VAE, codec, or pretrained weights in the network. One vocabulary of 256 byte values and one next-byte loss. The model first writes an 8x8 colour sketch, then fills the image as 256 tiles of 4x4 pixels. To my knowledge this is the first published model that generates natural photos from captions this way.\n\nBIPO-1B has 970M parameters. The 1B run saw 70M image samples from about 23M image-caption pairs (COCO, CC3M, CC12M, and Megalith-10m) and cost $262 of GPU time, about two days on 8 GPUs.\n\nOn 1,024 locked COCO test captions, one sample each, at 64x64, FID is 46.6 at guidance 3 and 49.8 at guidance 6 (real-photo floor: 39.1). CLIP 32-way R@1 is 0.888 / 0.919 (real photos: 0.902). These numbers use a small 64px test set, so they are not comparable to the FID scores in big papers, and the CLIP score is maxed out at guidance 6.\n\n[Demo](https://huggingface.co/spaces/emadgg/bipo-demo)\n\n[Code](https://github.com/Emad-log/bipo)\n\n[Weights](https://huggingface.co/emadgg/bipo-1b)\n\n[Paper (PDF, arXiv pending)](https://github.com/Emad-log/bipo/blob/main/paper/BIPO-paper.pdf)",
+    "externalUrl": "https://i.redd.it/6724qv7yav5i1.gif",
+    "developer": "Legitimate_Bath2683",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

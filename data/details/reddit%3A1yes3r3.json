@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yes3r3",
+  "sourceItemId": "1yes3r3",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yes3r3/qwen4_35b_50_ts_vs_qwen36_35b_68_ts_on_m1_max/",
+  "detail": {
+    "longDescription": "Finally took the plunge on Qwen4 35B, using llama.cpp inside LM Studio at Q6 quant.  Interesting observations:\n\n* After downloading, the decoding speed was only 26 t/s.\n* GPU Offload was set to 30 layers by default (strange).\n* Increasing GPU Offload to 41 layers (maximum) increases speed to 45 t/s, with MTP on.\n* Turning MTP off increases speed (just like Qwen3.6) to 50 t/s.\n* Memory usage was 30 GB after loading model, vs 29 GB for Qwen3.6 (both with MTP off).\n\nFor comparison, Qwen3.6 decoding speed at Q6 is 68 t/s with MTP off.\n\nDoes anyone have the Q6 data for oMLX for M1 Max?\n\n",
+    "developer": "jcmyang",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

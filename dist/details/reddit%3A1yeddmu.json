@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yeddmu",
+  "sourceItemId": "1yeddmu",
+  "sourceUrl": "https://www.reddit.com/r/software/comments/1yeddmu/i_built_an_offline_linux_command_assistant_using/",
+  "detail": {
+    "longDescription": "I built **lxask**, a small natural-language-to-shell assistant that converts plain English into Linux commands.\n\nFor example:\n\n    $ lxask \"show disk usage of each folder here, biggest first\"\n    \n    $ du -h --max-depth=1 . | sort -hr\n\nThe interesting part isn't just generating commands. It's making a small model more reliable.\n\n**How it works:**\n\n* Fine-tuned Qwen2.5-Coder-1.5B (Q4\\_K\\_M GGUF).\n* llama.cpp embedded into a single Rust binary.\n* Retrieves relevant tldr pages and local man pages before generating.\n* Validates programs and command-line options against local documentation.\n* Retries when validation fails.\n* Marks anything it cannot verify as `unverified:`.\n* Asks clarifying questions instead of guessing when a request is ambiguous.\n\n**Resource requirements:**\n\n* \\~1.1 GB disk space\n* Under 1 GB RAM\n* \\~2 seconds per answer on my laptop CPU\n* No GPU required\n* No Python, Ollama or API keys\n* No network connection after installation\n\nIt also has an `--explain` mode that breaks down existing shell commands and Ctrl+G integration for bash, zsh and fish.\n\nI built this because I wanted something useful on machines where running cloud-based AI tools isn't an option, including older laptops and remote Linux environments.\n\n**Limitations:** It's a 1.5B model, so it isn't comparable to larger cloud models for complex requests. It's specifically designed for Linux command assistance, not general-purpose coding.\n\n**GitHub:** [https://github.com/arxhr007/lxask](https://github.com/arxhr007/lxask)\n\n**Model:** [https://huggingface.co/arxhr007/lxask](https://huggingface.co/arxhr007/lxask)\n\nCode, weights, training data and evaluations are open.\n\n**Open source:** Yes, lxask is MIT licensed.\n\nI'd be interested in feedback, especially on command accuracy, the validation approach and how well it performs on different Linux distributions.",
+    "externalUrl": "https://i.redd.it/7omy8ljyoy5i1.gif",
+    "developer": "Arch-r007",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yer6tt",
+  "sourceItemId": "1yer6tt",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yer6tt/i_got_tired_of_coding_agents_confidently_breaking/",
+  "detail": {
+    "longDescription": "Every time I trusted a single coding agent on a real refactor, one of two things happened:\n\n1. It locked onto a flawed assumption on step 1 and spent 15 minutes confidently editing the wrong files.\n2. Halfway through, it hit a context wall or rate limit - and switching tools meant losing the entire thread and starting over.\n\nInstead of betting on one model, I built an open-source (MIT) desktop cockpit called **CyberSlots** that wraps **8 local coding CLIs** in one workspace (Claude Code, Codex, Kimi, opencode, OMP, Pi, DSH, and Antigravity). The biggest accuracy jump didn't come from a better prompt - it came from forcing the engines to argue before editing code:\n\n- **Adversarial Race (Plan -> Rebuttal -> Judge -> Audit):** Multiple engines draft competing plans in parallel, read each other's plans to attack blind spots and edge cases, pass to a Judge to synthesize or pick the best approach, and finish with an independent Auditor. Catching bad architecture during rebuttal saves far more time than reverting broken diffs later.\n- **Cross-engine XAgents & mid-chat handoff:** An agent on one CLI can spawn a subagent on a completely different engine via MCP for verification or parallel subtasks - or you can switch engines mid-conversation without losing context.\n- **Guardrails beyond chat:** Automatic Shadow-Git snapshots for instant diff/rollback, a built-in browser that streams DOM/console/network state straight to the agent, desktop control, automations, and a mobile PWA for approving runs from your phone.\n\nFor people here building multi-agent coding setups: how are you catching single-model blind spots? Do you get better reliability from single-model reflection loops, or cross-model adversarial review?\n\n*(Per Rule 3, I'll drop the MIT repo and 90s demo video in the comments below.)*",
+    "developer": "seeyasisyphus9",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

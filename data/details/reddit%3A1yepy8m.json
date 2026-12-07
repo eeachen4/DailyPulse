@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yepy8m",
+  "sourceItemId": "1yepy8m",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yepy8m/your_favorite_test_cases/",
+  "detail": {
+    "longDescription": "Hey everyone,\n\nWith the release of Qwen4-35B-A3B, I see the same few tests pop up again. I thought it would be fun to share one of the things I do to test for production.\n\nThe model runs inside VSCode with KiloCode, with access to the LSP and debugger. I've also set up Stryker Mutator (test fizzling) to prevent cheating on writing unit tests. The machine is unplugged from the network.\n\nOne of my favorite things to do for programming is to make it work inside a C# library project, which is tied to a MSTest v2 project in .NET 8 to validate implementation and a console app in .NET 8 which uses the library.\n\nThe tricky part is that the library project targets .NET Framework 2.0, .NET Standard 1.0 and .NET 8.0 all at the same time. It confuses most models because they have to know three different (outdated to ancient) API specs and figure out what is actually compatible.\n\nFor example:\n\n* .NET Standard 1.0 forbids `Console.WriteLine`, which is supported in .NET Framework 2.0 and .NET 6.0.\n* .NET Framework 2.0 can't use the `var` keyword because it wasn't introduced yet.\n* .NET 8.0 obsoleted some APIs available in the older versions (e.g. `BinaryFormatter`)\n\nMost models these days are trained on the newer specs (.NET Framework 4.8, .NET Standard 2.0+, .NET 8.0+). When they encounter these issues, they often run into trouble figuring it out on their own.\n\nFor example, the older Qwen3.5-27B got stuck wondering why `Console.WriteLine` didn't work in .NET 8.0, and recalled the .NET Standard 2.0 spec instead of 1.0.\n\nSo yeah, what do you do for testing your models for production?",
+    "developer": "Kahvana",
+    "comments": 10,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

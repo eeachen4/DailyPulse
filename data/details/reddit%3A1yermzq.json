@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yermzq",
+  "sourceItemId": "1yermzq",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yermzq/i_made_a_cli_that_finetunes_and_serves_an_llm_on/",
+  "detail": {
+    "longDescription": "Hi everyone, I'm the solo developer behind ThousandML. I posted before about GCMP, the adapter I built to replace LoRA, and CQ, my 4-bit quantizer that needs no calibration data. The question I got most was \"how do I try this without setting up a GPU machine\". So I built a small CLI called thousandml that does it for you on your own cloud account.\n\nYou run it from your laptop, no GPU needed. It rents a GPU on your account through SkyPilot, trains a GCMP adapter on your JSONL file inside a Docker image that has everything installed, and then serves it behind an OpenAI compatible endpoint. Your data and your adapter stay in your account. I never see any of it.\n\nSetup:\n\n```\npip install \"thousandml[runpod]\"    # or [aws], [gcp], [azure], [kubernetes]\nrunpod config                       # paste your RunPod API key once\nthousandml check\n```\n\nTrain on your data (one {\"messages\": [...]} or {\"text\": ...} per line):\n\n```\nthousandml train my-first --model Qwen/Qwen3-8B --data ./train.jsonl --output ./adapters \\\n  --max-steps 200 --cloud runpod --gpus A40:1 --disk 100\nrsync -Pavz my-first:/outputs/my-first ./adapters/\nthousandml down my-first\n```\n\nServe it and call it by the adapter's name:\n\n```\nthousandml serve my-api --model Qwen/Qwen3-8B --adapters ./adapters --cloud runpod --gpus A40:1 --disk 100 --single\ncurl $(sky status --endpoint 8000 my-api)/v1/chat/completions -H 'Content-Type: application/json' \\\n  -d '{\"model\": \"my-first\", \"messages\": [{\"role\": \"user\", \"content\": \"Hi\"}]}'\nthousandml down my-api\n```\n\nHere is what I got on RunPod this weekend, one A40 with Qwen3-8B on the CQ 4-bit base. 20 training steps took 58 seconds, the loss went from 4.73 to 0.83, peak GPU memory was 6.8 GB and the adapter file is 2.9 MB. At RunPod's A40 price of about $0.59 an hour the whole test costs well under a dollar. The first launch takes about 6 minutes because the machine has to pull the Docker image. After that it's quick.\n\nWhy GCMP and not LoRA: on Qwen3.8-27B, GCMP has 2.9M trainable parameters vs 159M for LoRA r=32, and the two are tied on all 9 benchmarks we ran, with no significant difference on any of them. The adapter file is 5.8 MB vs 319 MB. One A40 also serves 256 GCMP adapters at the same speed as one adapter (about 84 tok/s), while default multi-LoRA drops to about 60. The full results with significance tests are in the README.\n\nSome honest notes. I have only tested it end to end on RunPod so far. It's SkyPilot under the hood, so AWS, GCP, Azure, Lambda and Kubernetes should work the same way, but I haven't tried them myself yet. Getting RunPod working needed a few fixes this weekend (SkyPilot couldn't see the pod's ports with RunPod's new API, and the CLI now patches that automatically), so if something weird happens please tell me. GCMP training is about 2x slower per step than LoRA right now. The CLI itself is plain Python, but the training and serving image it runs has compiled kernels, so it's source available, not open source, and it's free during early access.\n\nWhat I would love to hear back: which cloud and GPU you ran it on, how long it took until training started, whether the adapter changed the answers on your own data, and anything that broke. Paste the error in the comments or open an issue and I'll fix it fast. I'm working on this every day.\n\nRepo: https://github.com/thousandml/training-factory (cloud docs are in docs/CLOUD.md)\n\nThanks for reading, feedback appreciated.",
+    "developer": "textclf",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

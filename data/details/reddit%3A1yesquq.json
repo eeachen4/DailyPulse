@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yesquq",
+  "sourceItemId": "1yesquq",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yesquq/devs_shipping_local_llms_in_consumer_apps_do/",
+  "detail": {
+    "longDescription": "Hey folks,\n\nI’m building a consumer-facing desktop app and really want to keep the AI features 100% local, private, and offline-capable rather than taking the easy route of wiring up a cloud API key.\n\nTechnologically, the path is clear, I bundle llama.cpp (or MLX on Apple Silicon) as the inference backend and give the user an option to download a quantized 2B–4B model (like Qwen) when the user enables AI features. For macOS I also offer Apple Intelligence (albeit the 4k context window is quite limiting, but it’s there and it works, so w/e) for Windows I’m stuck with offering a download option for the LLM, which can feel like a big ask for non-technical users because those suckers are large.\n\nMy biggest hesitation isn’t the code, it’s user psychology and UX friction. I’m worried that asking users to download several gigabytes of model data might be a dealbreaker for many, but the alternative is relying on a cloud services, which compromises privacy and offline capability, and those are core to my app’s value proposition. So what I’m trying to gauge is:\n\n* Will everyday users bounce at a 4–5GB download? Technical users in this sub wouldn’t blink at pulling a GGUF file, but regular consumers don’t know what “weights” “quantization” or “local inference” mean. To them, a random utility app suddenly asking to download 5GB of mysterious data can feel sketchy, bloated or even broken, especially on slower connections.\n* How are you framing it in the UI? For those of you who have shipped consumer apps with an in-app model downloader, how did you present it? Do you hide all the LLM jargon behind a single “Enable Offline AI (4.2 GB)” toggle, download it silently in the background, or offer a cloud fallback so users can try the app immediately before committing to the download?\n* And how about hardware & support headaches? How often do you run into users with older machines or low RAM complaining that their fans are spinning up or the app feels sluggish, even with a small 2B/4B model?\n\nI’m sort of hopeful that users will embrace the privacy and teh download friction isn’t a deal breaking for most. I guess you can't just bank on privacy and local alone.",
+    "developer": "filip_gl",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

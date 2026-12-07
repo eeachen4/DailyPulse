@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yesbzf",
+  "sourceItemId": "1yesbzf",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yesbzf/strata_is_quantizing_udq8_k_xl/",
+  "detail": {
+    "longDescription": "On Strata commit 209be8e612f987e3f1ccb76f74e2dd16368106eb\n\nRunning [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) UD-Q8\\_K\\_XL\n\nLooking at the engine logs it looks like there are no (or negative) benefits of using Q8\\_K\\_XL over Q8\\_0, as strata is quantizing the BF16 tensors. A few sample log lines below:\n\n    native dense: blk.12.ffn_gate_shexp.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)\n    native dense: blk.12.ffn_up_shexp.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)\n    native dense: blk.13.ffn_down_shexp.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)\n    native dense: blk.13.ffn_gate_shexp.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)\n\nLooks like another lovely case of Strata choosing speed over quality, and I (or ChatGPT) don't see any switches to turn this off.\n\nHopefully other strata-like engines aren't doing this, would love to see any projects looking at KLD compared to llama.cpp running the same quants.",
+    "developer": "geekyjackson",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

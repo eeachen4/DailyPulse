@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yet6wu",
+  "sourceItemId": "1yet6wu",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yet6wu/architecture_of_my_daily_newsletter_agent/",
+  "detail": {
+    "longDescription": "SS fetch → expand digest posts → dedupe (URL memory 30 days + embedding similarity 7 days) → cheap-model triage → parallel deep reads (LangGraph Send fan-out) → editor → content-safety check → send.\n\n**What I learned:**\n\n\\- D**edupe needs two layers.** URL matching misses the same story from different outlets, so embeddings catch those.\n\n\\- **Cheap-model** triage first keeps costs low. The strong model only reads the few articles that survive.\n\n\\- **\"Why it matters\"** was the hardest prompt to get right. Models love to paraphrase rather than explain.\n\nHappy to go deeper on any part of the graph design.\n\n**If you'd like to see the output**, it's a free daily email called AI Engineering Digest. Subscribe if it looks useful, and I'd really value feedback from people building agents. L**ink in the first comment.**",
+    "developer": "JustSpreadingPeace",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

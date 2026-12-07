@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yeqk58",
+  "sourceItemId": "1yeqk58",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yeqk58/moving_past_software_factories_running_a_company/",
+  "detail": {
+    "longDescription": "Software factories are starting to work: they remove the repetitive work of moving issues between columns and let agents close value loops (like a quality issue straight to a deployed fix). They are a step toward declarative work — describing your workflow instead of doing it manually.\n\nThe problem is that workflows are still too implementation-driven. The right workflow can change for every unit of work. What actually stays stable across a project's timeline aren't workflows or org charts — they're goals (\"make this profitable\") and constraints (\"write high-quality code\", \"don't break the law\").\n\nMost companies don't fail from a bug in a function. They fail because there's a bug in their value chain: nobody wants the product, nobody saw the page, or pricing is off. And unlike software specs, a company's spec is mostly guesses. Half the time the document itself has the bug.\n\nInstead of formalizing a business into strict schemas or a fixed CMO/CTO/QA agent org chart (which breaks as soon as a rule like \"we will never do enterprise sales\" quietly becomes negotiable), I'm testing a different setup called declare, with a coordinating agent named Claire running on prompt2bot:\n\n1. One version-controlled, plain-English doc as the single source of truth — living prose split into constraints and goals.\n2. Constraints compile into continuous checkup hooks. \"Write high-quality code\" runs on every commit; \"never pitch paid promos to regular users\" audits live chat logs. Violations open issues automatically.\n3. Goals trigger scientific, experiment-driven debugging rather than blind execution. Rejection matters as much as execution: write \"reach $10k MRR\" on a blank page, and Claire won't hallucinate a 40-ticket roadmap — she rejects it as too far and asks for a closer, testable stepping stone.\n4. Strict authority split: only the human edits the doc (Claire opens issues with proposed edits when she hits a spec bug or thinks a bet should die), and only the AI closes issues after verifying reality moved. Everything goes into an immutable event log.\n\nI'm piloting this on my own projects — live users, real chat logs, real revenue — not a toy repo.\n\nThe biggest problem I'm hitting isn't integrations or spawning sub-agents; it's the illusion of work. Coding agents have compilers and test suites to keep them honest. Business agents can open 12 smart-sounding issues and write polished memos while nothing changes outside. Right now most of the design work is about enforcing ground truth: refusing to let internal memos close issues, capping active issues to the single biggest blocker, and freezing when agents spin without external impact.\n\nHow are others handling the \"illusion of work\" / ground-truth problem for agents operating outside a codebase?",
+    "developer": "uriwa",
+    "comments": 10,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

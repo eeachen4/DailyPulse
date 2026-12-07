@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yefjxm",
+  "sourceItemId": "1yefjxm",
+  "sourceUrl": "https://www.reddit.com/r/LanguageTechnology/comments/1yefjxm/designing_an_evaluation_methodology_for_semantic/",
+  "detail": {
+    "longDescription": "Following some useful feedback I received here last week on NLI and specialized decision models, I'm refining my approach to evaluating user-defined rules.  \nThe objective is to determine whether an input violates an arbitrary written requirement, without training a classifier for every new rule.  \n  \nSome distinctions that have become particularly important:\n\n* Relevance ≠ violation. Removing prohibited code can be highly relevant to a rule while being perfectly compliant.\n* Paraphrase stability ≠ accuracy. A model can consistently make the wrong decision.\n* Generalization to unseen examples ≠ generalization to unseen rules.\n* Absence of evidence ≠ compliance.\n\nI'm considering an evaluation methodology that includes:\n\n* Held-out rule families.\n* Negated and paraphrased assertions.\n* Hard negatives and near-misses.\n* Cases with insufficient context.\n* Precision, recall and false-positive rates per rule.\n* Calibration and abstention, where supported by the model.\n\nMy conviction is that generative LLMs shouldn't be the default answer to verification problems.  \nMoving towards deterministic logic first, with Jev exclusively handling semantic decisions. The rules and evaluation datasets remain independent of the model.  \nThe longer-term vision is to make engineering and business rules independently executable and testable.  \nI'm looking for feedback on the evaluation methodology and whether there are existing NLP benchmarks addressing generalization across dynamically defined requirements.\n\nThank you!",
+    "developer": "Ok-Buyer-9421",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LanguageTechnology"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020441",
   "sourceItemId": "80020441",
+  "fetchedAt": "2026-12-07T04:37:10.967Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020441/why-does-python-3-7-treat-a-module-as-a-function-in-this-specific-case",
   "detail": {
     "longDescription": "This is the structure of my project: project/ |-- reports/ | |-- __init__.py | |-- render.py |-- main.py Contents of render.py : TEMPLATE = \"<h1>{}</h1>\" def render(title): return TEMPLATE.format(title) Contents of __init__.py : from .render import render main.py : import reports.render as render_module if __name__ == \"__main__\": print(render_module.TEMPLATE) Why does running main.py produce this error (at least starting from Python 3.7): Traceback (most recent call last): File \"[path_to_the_project]/main.py\", line 5, in <module> print(render_module.TEMPLATE) ^^^^^^^^^^^^^^^^^^^^^^ AttributeError: 'function' object has no attribute 'TEMPLATE'",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "3"
+        "value": "4"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "218"
+        "value": "350"
       },
       {
         "label": "状态",
