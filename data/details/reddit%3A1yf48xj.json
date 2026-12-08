@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yf48xj",
+  "sourceItemId": "1yf48xj",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1yf48xj/looking_for_feedback_a_zerodependency_python/",
+  "detail": {
+    "longDescription": "I wrote a walkthrough breaking down AI agent internals into minimal, framework-free Python 3.13 interfaces (zero external libraries), inspired by LangGraph, Pydantic AI, and Claude/OpenAI Agent SDKs.\n\n[https://frycz.github.io/blog/modular-agents-architecture/](https://frycz.github.io/blog/modular-agents-architecture/)\n\nWhat do you think - would that help anyone understand how agents work?\n\n**Core design:**\n\n* **Data-only boundaries:** Components pass plain dataclasses (`Prompt`, `Response`, `RunState`)—no stateful objects or callbacks.\n* **Model (**`ProtocolAdapter` **+** `Transport` **+** `Endpoint`**):** Separates API wire formats from HTTP/local transport and cost tracking.\n* **Harness (**`Loop`**,** `ContextPolicy`**,** `Budget`**,** `EventBus`**):** `ContextPolicy` transforms prompts without mutating `RunState`; `EventBus` intercepts tool calls (`Allow` / `Deny` / `Replace`) for guardrails outside the loop; `Budget` caps steps/tokens/cost.\n* **Composition (**`AgentTool`**):** Wraps an `Agent` as a standard `Tool` for sub-agents with isolated states and budgets.",
+    "developer": "fryczdev",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LangChain"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

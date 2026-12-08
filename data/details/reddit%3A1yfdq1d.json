@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfdq1d",
+  "sourceItemId": "1yfdq1d",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yfdq1d/how_well_does_a_general_multimodal_llm_estimate/",
+  "detail": {
+    "longDescription": "We're building a nutrition app and wanted to know how far a general multimodal model gets on the hardest part of photo meal logging: the portion size. We used no training data of our own. The model returns a list of foods with a weight in grams for each, and the app looks up the calories for each food in our own database.\n\nWhat we measured:\n\n* On all 652 plates, Claude Sonnet's mean error was 33% in weight (82 g) and 43% in calories (median 33%, 108 kcal).\n* Plate size matters a lot. Plates of 200–400 g are off by 19–21% in weight. Small plates get overestimated and big ones underestimated: the median estimate/truth ratio is 1.22 under 150 g and 0.62 over 500 g. The estimates cluster around a typical portion.\n* On 152 plates Sonnet was off by 28% in weight and Haiku by 51%. In a 10-plate pilot the largest model wasn't better overall and cost twice as much.\n* Weighted to the Nutrition5k plate mix, this setup is roughly halfway between a constant guess and the networks the Nutrition5k paper trained on the same cafeterias.\n* About half the calorie error comes from the weight estimate and half from matching a food to the wrong database entry.\n* We also ran 100 of the same overhead photos through a commercial food recognition API (LogMeal). Our estimate was closer on mass for 77/100 plates and on calories for 73/96. Their docs say they return a standard serving size from an ordinary photo, so this mostly compares portion estimation.\n\nLimitations: Nutrition5k is food from Google cafeterias shot by a fixed overhead camera, so home cooking and restaurant plates may behave differently. One photo from above can't show height or hidden oil.\n\nFull write-up with the method, tables and references: [https://zeroknotstech.com/muscletiger/blog/ai-meal-logging.html?utm\\_source=reddit&utm\\_medium=post&utm\\_campaign=ai\\_meal](https://zeroknotstech.com/muscletiger/blog/ai-meal-logging.html?utm_source=reddit&utm_medium=post&utm_campaign=ai_meal)\n\nI'll answer questions about the protocol in the comments.",
+    "developer": "eesuck0",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

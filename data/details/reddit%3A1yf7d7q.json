@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yf7d7q",
+  "sourceItemId": "1yf7d7q",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yf7d7q/interactive_embedding_map_of_all_9139_neurips/",
+  "detail": {
+    "longDescription": "I built a free interactive map of all 9,139 papers on the NeurIPS 2026 program (across Sydney, Atlanta, and Paris) so you can browse the schedule without scrolling through thousands of titles.  \n  \nLink: [https://mlepath.com/neurips/visualizer](https://mlepath.com/neurips/visualizer) (hosted on my site, MLE Path; free, no account needed)  \n  \nA few details on how it was built:  \n  \nI embedded each paper's title and abstract locally with Qwen3 Embedding 8B (9,054 from title and abstract, plus 85 from title and keywords where no abstract was extracted), using a task prompt focused on shared problems and methods. I started with Qwen3 Embedding 0.6B and checked pairs by hand, and it kept matching on surface vocabulary (hypernetworks next to hyperbolic geometry, randomized smoothing next to time series oversmoothing). Stepping up to 8B fixed most of those misses.  \n  \nThe 2D coordinates come from UMAP with cosine distance (n\\_neighbors=15, percentile clamped so a few outliers don't compress the rest of the map). You can filter by area, application, poster session, or institution, and color the map by area, application, or session.  \n  \nOne caveat: projecting high dimensional embeddings down to two dimensions squishes some subtleties and distorts distances between clusters. All 9,139 papers are plotted on the map, while the \"most similar papers\" list when you click a dot comes from cosine similarity in the full embedding space rather than 2D screen distance. I set a 0.75 cosine cutoff after reading sample pairs by hand, so 6,451 papers show at least one close match and the remaining papers stay on the map without a weak guess.  \n  \nI also cleaned up author affiliations from the program file, filled in blank ones from paper headers, split joint affiliations like \"MIT/Google\", and rolled labs under their parent company (so filtering for Google also includes Google DeepMind and Waymo) while keeping individual lab names searchable.  \n  \nIf you spot a weird neighborhood or an affiliation bug, let me know.  \n  \nHappy reading!",
+    "developer": "BigTechMentorMLE",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

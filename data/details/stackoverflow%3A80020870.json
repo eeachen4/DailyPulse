@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020870",
+  "sourceItemId": "80020870",
+  "sourceUrl": "https://stackoverflow.com/questions/80020870/tools-or-proxies-for-sub-second-live-webrtc-session-handoff-across-kubernetes-gp",
+  "detail": {
+    "longDescription": "I am running long-lived (15–30 minute), stateful real-time voice and video AI sessions over WebRTC (with WebSockets for signaling/control) on EKS GPU nodes managed by Karpenter. The bottleneck Scaling up for traffic spikes works as expected. Scaling down creates a straggler problem: after a short spike ends, several burst GPU nodes remain pinned by 1–2 active user sessions while steady-state base GPU nodes have free slots. Setting karpenter.sh/do-not-disrupt: \"true\" or relying on WhenEmpty consolidation leaves mostly-empty burst GPUs billing for 20+ minutes waiting for active calls to finish. Allowing eviction terminates live user sessions mid-conversation. The same constraint makes Spot GPU instances (2-minute interruption notice) difficult to use and stretches rolling deployment drain times. What I have already evaluated and ruled out Graceful draining ( terminationGracePeriodSeconds / application-level worker draining): Stops routing new sessions to draining pods, which helps with planned deploys, but does not empty burst nodes early or handle 2-minute Spot interruptions. CRIU / container live migration: Checkpointing and restoring CUDA VRAM alongside userspace DTLS/SRTP encryption state introduces multi-second pauses, which breaks interactive audio/video. Standard L4/L7 proxies (ALB/NLB, vanilla Envoy): Route new connections effectively, but do not keep an existing client WebRTC/WebSocket session alive while migrating lightweight application state and splicing media to a warm standby GPU pod. Question Are there existing open-source proxies, WebRTC routing/SFU layers, or commercial Kubernetes tools designed for sub-500ms, make-before-break live session handoff between warm GPU workers (transferring minimal userspace session context rather than GPU memory)? Looking for production-viable tools or established patterns before committing to building a custom L7 session proxy in Go/Rust.",
+    "developer": "Kshitz Ambast",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-6"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "51"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

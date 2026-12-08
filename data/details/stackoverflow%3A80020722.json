@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020722",
+  "sourceItemId": "80020722",
+  "sourceUrl": "https://stackoverflow.com/questions/80020722/how-to-access-an-itertool-grouper-inside-a-list-comprehension",
+  "detail": {
+    "longDescription": "I need to sum the values inside a group to find a total price by category. This is my dataset example: expenses = [ {\"item\": \"Groceries\", \"category\": \"Food\", \"amount\": 45.50}, {\"item\": \"Bus ticket\", \"category\": \"Transport\", \"amount\": 5.00}, {\"item\": \"Lunch\", \"category\": \"Food\", \"amount\": 18.00}, {\"item\": \"Book\", \"category\": \"Education\", \"amount\": 35.00}, {\"item\": \"Uber\", \"category\": \"Transport\", \"amount\": 12.50}, ] I sorted it by category and then grouped it also by category: sorted_expenses_by_cat = sorted(expenses, key = lambda expenses: expenses[\"category\"]) grouped_expenses_by_cat = groupby(sorted_expenses_by_cat, key = lambda expenses: expenses[\"category\"]) cat_amount = [{category, amount} for category, (amount) in grouped_expenses_by_cat] If I print cat_amount , the output is: [{'Education', <itertools._grouper object at 0x0000019AF0483370>}, {'Food', <itertools._grouper object at 0x0000019AF04833D0>}, {<itertools._grouper object at 0x0000019AF0483400>, 'Transport'}] How can I \"access\" itertools._grouper inside the list cat_amount so I can change its values without using a for loop? This is how I used a for loop: for category, amount in grouped_expenses_by_cat: print(category) acc = 0 for value in amount: acc += value[\"amount\"] print(acc)",
+    "developer": "daylor dev",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "4"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "228"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

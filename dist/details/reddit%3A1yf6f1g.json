@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yf6f1g",
+  "sourceItemId": "1yf6f1g",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yf6f1g/i_benchmarked_trivy_077_grype_0122_and_osvscanner/",
+  "detail": {
+    "longDescription": "We kept running into conflicting claims about container scanner false positives and scanner disagreement, so I put together a reproducible Apache-2.0 benchmark repo (https://github.com/osty-dev/sca-scanner-benchmark) with pinned `linux/amd64` digests, three identical runs per scanner, and all 6.6 MB of raw gzipped scanner outputs committed.\n\nImages tested: `debian:12` (12.15), `ubuntu:24.04`, `alpine:3.21` (3.21.10), and an older `app-debian-12.5` image. Every finding was verified against live official Debian Security Tracker, Ubuntu CVE Tracker, and Alpine secdb feeds.\n\nWhat surprised me from the runs:\n\n- **Distro backport false positives are basically gone in current versions.** Trivy 0.77.0, Grype 0.122.1, and OSV-Scanner 2.7.1 all had 0 backport false positives across all four images (one exception: `osv-scanner` online flagged 1 `NOT_AFFECTED` CVE, `CVE-2025-62813` on `lz4` in `ubuntu:24.04`).\n- **Scanners still disagree widely on the exact same pinned image.** On `ubuntu:24.04`, the runs reported 33 (Trivy), 44 (Grype), 51 (OSV-Scanner offline), and 52 (OSV-Scanner online) unique CVEs (33 / 44 / 53 / 54 findings). Only 27 of the 51 offline CVEs were reported by all three scanners.\n- **Most base-image alerts have no distro fix released yet.** On current base images: 104 of 109 Trivy CVEs on `debian:12`, 31 of 33 on `ubuntu:24.04`, and 2 of 2 on `alpine:3.21` are `Confirmed (no fix released)`. On the older `app-debian-12.5` image, the split was closer to half and half (191 fixable vs 195 unfixed on Trivy).\n- **Offline latency varies massively for CI pipelines.** Median wall-clock time on `ubuntu:24.04` was 0.44s for Trivy, 1.23s for Grype, 8.81s for OSV-Scanner online, and 124.1s for OSV-Scanner offline.\n- **Scope reminder on npm install hooks (Suite 2):** On 4 known-advisory npm positive controls (`lodash`, `minimist`, `event-stream`, `flatmap-stream`), `npm audit`, `trivy fs`, `grype dir`, and `osv-scanner` all caught them. On 3 synthetic inert `preinstall`/`install`/`postinstall` fixtures with no published CVE, all four advisory scanners naturally returned 0 (checking advisory DBs is their job, not static script inspection), while a static pre-install check (`osty verify --ai-artifact`) flagged 3/3 in 15-22ms with 0/3 false positives on 3 benign controls.\n\nFull disclosure: I work on Osty, which is why every command, pinned digest, and raw JSON output is committed so anyone can re-run or poke holes in the setup. If a scanner flag or image config looks unfair, PRs adding flags, fixtures, or other scanners (Docker Scout, Syft+VEX, Snyk CLI) are welcome.",
+    "developer": "ohigs",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

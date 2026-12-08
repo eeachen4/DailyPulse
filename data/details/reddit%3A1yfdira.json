@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfdira",
+  "sourceItemId": "1yfdira",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yfdira/the_hashicorp_compromise_is_wild/",
+  "detail": {
+    "longDescription": "On December 5, 2026, a HashiCorp automation account went rogue, opening pull requests across several repositories, including go-discover, the HCP Terraform provider, and Vault. Just from looking at the PR info, like routine CI maintenance. Following the commits revealed something interesting.\n\nThe first suspicious change appeared in go-discover, where a CI workflow was modified to collect runner information, including the repository, branch, job name, and every environment variable available to the process. It then attempted to send that information to an external service. Since environment variables can contain credentials and tokens, this was more than ordinary troubleshooting. The attacker also used || true to prevent a failed request from breaking the workflow.\n\nThe HCP Terraform provider saw a similar technique, but with a different execution method. Instead of relying on a CI step, the code used a Go init() function, which executes automatically when its package is initialized. This meant loading the package during a build or test could trigger the collection without explicitly calling the suspicious function.\n\nThings got more interesting when the activity shifted toward Vault. The workflow requested a GitHub OIDC token for the audience ci-vault.hashicorp.services, inspected the identity claims, and attempted to authenticate against Vault's GitHub JWT integration using several candidate roles. If authentication succeeded, the workflow was designed to explore what the resulting Vault token could access.\n\nWhat makes this attack interesting isn't just the individual techniques. It's how they were chained together. The attacker used legitimate development workflows to move from environment reconnaissance and potential credential exposure toward testing access to internal secrets, all while disguising the changes as routine CI maintenance.\n\nIf you're interested in this attack, I wrote a full write up at: https://rosesecurity.dev/2026/12/07/hiding-in-plain-sight.html",
+    "developer": "RoseSec_",
+    "comments": 24,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

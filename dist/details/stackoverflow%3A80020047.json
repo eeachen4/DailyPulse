@@ -7,7 +7,7 @@
   "detail": {
     "longDescription": "I am using standalone Milvus with the Docker image milvusdb/milvus:v2.4.13-gpu-hotfix and PyMilvus 2.4.8 . My collection stores text chunks alongside sparse and dense vectors for hybrid search. The text field is defined with max_length=1024 : from pymilvus import DataType, FieldSchema text_field = FieldSchema( name=\"text\", dtype=DataType.VARCHAR, max_length=1024, ) Before inserting the data, I split the text into chunks of at most 1000 characters. I also check the lengths using pandas: df[\"length\"] = df[\"chunk\"].str.len() print(df[\"length\"].describe()) The output confirms that the longest chunk contains 1000 characters: count 990.00000 mean 652.40303 std 265.60261 min 0.00000 25% 455.25000 50% 717.00000 75% 880.00000 max 1000.00000 However, inserting the prepared entities fails: col.insert(batched_entities) The error is: MilvusException: (code=1100, message=length of varchar field text exceeds max length, row number: 1, length: 1029, max length: 1024: invalid parameter) I initially used a chunk-size limit of 1024 and reduced it to 1000, but the insert still fails. I expected every chunk to fit because the maximum length reported by pandas is below the field’s configured limit. Why does Milvus report a length greater than the character count checked by pandas? How should I validate text chunks before inserting them into a VARCHAR field?",
     "developer": "Chloe Williams",
-    "comments": 0,
+    "comments": 1,
     "stats": [
       {
         "label": "分数",
@@ -15,11 +15,11 @@
       },
       {
         "label": "回答",
-        "value": "0"
+        "value": "1"
       },
       {
         "label": "浏览",
-        "value": "333"
+        "value": "361"
       },
       {
         "label": "状态",

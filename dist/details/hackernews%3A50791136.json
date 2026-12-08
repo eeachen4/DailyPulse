@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50791136",
+  "sourceItemId": "50791136",
+  "fetchedAt": "2026-12-08T08:33:12.399Z",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50791136",
+  "detail": {
+    "longDescription": "I posted about musql, which started as an experiment in JIT-compiling VDBE to machine code, in October ( https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=49988641 ). I recently added a self-hosted cloud which speaks the libSQL protocol, so basically a drop in replacement for Turso Cloud: - It runs on one node or as a cluster. - The console has SQL editor, EXPLAIN drawn as a flow, schema diagram, branching, point-in-time restore, vector search, and export as a SQLite file. To try it: docker run --rm -it -v musql-cloud:&#x2F;data ghcr.io&#x2F;samyfodil&#x2F;musql-cloud init --admin-email you@example.com docker run -p 8080:8080 -v musql-cloud:&#x2F;data ghcr.io&#x2F;samyfodil&#x2F;musql-cloud then open http:&#x2F;&#x2F;localhost:8080. Latest benchmarks: filtered count musql 20 µs C SQLite 6.22 ms Turso 18.7 ms grouped aggregate musql 440 µs C SQLite 39.9 ms Turso 104 ms rowid lookup musql 1 µs C SQLite 11.2 µs Turso 2.7 µs Code and benchmarks: https:&#x2F;&#x2F;github.com&#x2F;samyfodil&#x2F;musql",
+    "externalUrl": "https://github.com/samyfodil/musql",
+    "developer": "dsamy",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "12"
+      },
+      {
+        "label": "评论",
+        "value": "2"
+      }
+    ]
+  }
+}

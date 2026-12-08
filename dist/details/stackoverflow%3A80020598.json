@@ -2,27 +2,28 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020598",
   "sourceItemId": "80020598",
+  "fetchedAt": "2026-12-08T08:33:12.399Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020598/best-way-to-handle-to-catch-exception-not-defined-in-all-environments",
   "detail": {
-    "longDescription": "I have a module that ought to work on both CPython as well as CircuitPython. In the module there is a function parsing a JSON string. In CircuitPython the json.loads() raises ValueError , unlike in CPython where it raises json.JSONDecodeError (which is not defined in the CircuitPython's json ). How to handle this duality in an elegant way? So far I have this: import json JDE = None try: from json import JSONDecodeError as JDE # type: ignore except ImportError: pass def json_parse(msg): try: payload = json.loads(msg) except Exception as exc: if isinstance(exc, ValueError) or JDE is not None and isinstance(exc, JDE): print(f\"failed to parse JSON from payload data: {msg}: {exc}\") return raise",
+    "longDescription": "I have a module that ought to work on both CPython as well as CircuitPython . In the module there is a function parsing a JSON string. In CircuitPython the json.loads() raises ValueError , unlike in CPython where it raises json.JSONDecodeError (which is not defined in the CircuitPython's json ). How to handle this duality in an elegant way? So far I have this: import json JDE = None try: from json import JSONDecodeError as JDE # type: ignore except ImportError: pass def json_parse(msg): try: payload = json.loads(msg) except Exception as exc: if isinstance(exc, ValueError) or JDE is not None and isinstance(exc, JDE): print(f\"failed to parse JSON from payload data: {msg}: {exc}\") return raise",
     "developer": "Vlad",
-    "comments": 1,
+    "comments": 2,
     "stats": [
       {
         "label": "分数",
-        "value": "3"
+        "value": "6"
       },
       {
         "label": "回答",
-        "value": "1"
+        "value": "2"
       },
       {
         "label": "浏览",
-        "value": "70"
+        "value": "234"
       },
       {
         "label": "状态",
-        "value": "未回答"
+        "value": "已回答"
       }
     ]
   }

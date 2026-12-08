@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfrhki",
+  "sourceItemId": "1yfrhki",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yfrhki/should_app_secrets_live_inside_the_paas_at_all/",
+  "detail": {
+    "longDescription": "after railways breach last month a lot of people rotated their openai and anthropic keys and then couldnt ship them because builds and deploys were paused. so it was either leave a possibly leaked key live or take the app down \n\nthe ones who came out fine mostly had a spend cap on the key. some were at $5 or 50 and one found theirs set to $200k! \n\nI wonder where secrets should actually live if the host itself can be what gets breached. pulling them at runtime from infisical or vault means rotating doesnt need a redeploy on the broken platform, though the token the app logs in with still sits on the host. workload identity (spiffe, hush security) gets rid of that stored secret too. ai keys still need a hard cap on the provider side since billing alerts show up hours late \n\nanyone running a paas setup like that?",
+    "developer": "Capital_Spare_5490",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

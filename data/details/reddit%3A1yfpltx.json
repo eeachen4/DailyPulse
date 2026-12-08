@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfpltx",
+  "sourceItemId": "1yfpltx",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yfpltx/microsofts_freehand_paper_says_one_bash_tool_and/",
+  "detail": {
+    "longDescription": "Source: [https://agenticfeed.io/microsoft-freehand-agent-harness-beats-codex-claude-code](https://agenticfeed.io/microsoft-freehand-agent-harness-beats-codex-claude-code) (paper and code are linked from there, it's open source)\n\nthe setup is almost nothing: a \\~200 word system prompt, a single bash tool, and the model manages its own memory. across 11 scenarios on five benchmarks they report about +5 points on average over the Codex, Claude Code and Gemini CLI harnesses, at roughly half the cost\n\nthe catch they mention themselves: this only works for frontier models. weaker models still do better with more structure around them\n\nwhat makes it interesting is the thread going around X at the same time, about a paper that went through 11 coding agents' source code and found the good ones all share the same 7-part harness (loop, LLM layer, typed tools, memory, safety, sub-agents, extensions like [SKILL.md](http://SKILL.md) and MCP). haven't been able to find that paper itself so take it with salt, but it's the opposite conclusion\n\nmy guess is both are true, just for different models. the big harnesses were built when models needed hand-holding, and every few months the strongest models need less of it. so the scaffolding that helped last year might be what's slowing them down now\n\nfor people running agents in production: have you tried stripping your harness back? did it actually get better, or does it fall apart on long tasks?",
+    "developer": "MusicAndWineZ",
+    "comments": 4,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yf1tjt",
+  "sourceItemId": "1yf1tjt",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yf1tjt/my_small_ilm_training_seems_to_be_going_okay_p/",
+  "detail": {
+    "longDescription": "\\\\- **109M parameters, ternary weights**: BitNet b1.58 style, every linear layer is −1/0/+1, with 4-bit activations planned for the last 10% of training.\n\n\\\\- **No tokenizer**: it models raw UTF-8 bytes. Every 4 bytes are compressed into one patch for the main transformer.\n\n\\\\- **Masked diffusion, not autoregressive**: it fills in a canvas of masked bytes over several denoising steps.\n\n\\\\- **Recurrent-depth transformer**: a middle block loops 1–3 times, and the loop count can change at inference.\n\n\\\\- **Muon + AdamW, fp16,** trained mostly on free Kaggle 2×T4 and Colab T4 sessions that resume from checkpoints.\n\nTraining so far\n\n\\\\- **Steps**: 372,508 of 929,577 (40%).\n\n\\\\- **Data seen**: about 24B bytes, roughly 5.9B tokens' worth.\n\n\\\\- **Best validation loss**: 1.190 nats/byte, the masked-diffusion bound.\n\n\\\\- **Masked-byte prediction on held-out text**: with 15% of bytes hidden, 89.5% are recovered exactly; with 50% hidden, 68.9%.\n\n\\\\- **Ternary weight split**: 28% −1, 44% 0, 28% +1.\n\nBeing honest about it\n\n\\\\- **It can't write readable text yet**. Output is word-shaped but mostly misspelled. In blind judging by Claude Opus it scored 1.4/5 for fluency and 1/5 for coherence; the other models scored 3.8–4.9 for fluency \n\n\\\\- **Several task scores are near chance**: 25% for the 4-choice tasks and 50% for PIQA and WinoGrande. LAMBADA is about 0.\n\n\\\\- **Expect the gap**. It has seen far less data than the baselines, every weight is 1.58-bit, and it predicts bytes rather than tokens. WikiText bits/byte is the number to watch: it fell from 2.45 to 2.36 over the last 37k steps.\n\n\\\\- **Speed**: generation is slow in PyTorch, about 70 bytes/s at batch 1 on an H100. The C/ggml runtime with a 4-bit KV cache does about 350 bytes/s on a T4 through Vulkan.",
+    "developer": "Fury7425",
+    "comments": 17,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

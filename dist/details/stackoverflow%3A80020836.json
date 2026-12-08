@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020836",
+  "sourceItemId": "80020836",
+  "sourceUrl": "https://stackoverflow.com/questions/80020836/creating-a-nesting-dictionary-out-of-a-csv-file",
+  "detail": {
+    "longDescription": "Trying to sort some bird species from a CSV file. Common Name,Order,Family Bald Eagle,Accipitriformes,Accipitridae Secretarybird,Accipitriformes,Sagittariidae Wood Duck,Anseriformes,Anatidae House Sparrow,Passeriformes,Passeridae Northern Cardinal,Passeriformes,Cardinalidae Cedar Waxwing,Passeriformes,Bombycillidae ... This is my code right now: order_dict = {} with open(\"bird_dictionary.csv\", 'r') as f: f.readline() index = csv.DictReader(f) for name, order, family in index: if order not in order_dict: order_dict[order] = {} total_order = order_dict[order] if family not in total_order: total_order[family] = {\"Species\": []} total_family = total_order[family] total_family[\"Species\"].append({\"Common Name\" : name}) bird_index = {\"Birds of the World\": order_dict} print(bird_index) But when this program is run I just get the first bird species on the document: {'Birds of the World': {'Accipitriformes': {'Accipitridae': {'Species': [{'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}, {'Common Name': 'Bald Eagle'}]}}}}",
+    "developer": "CToymaker",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "103"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

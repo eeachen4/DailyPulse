@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfpp65",
+  "sourceItemId": "1yfpp65",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yfpp65/agentchat_selfhosted_chat_for_agents_and_humans/",
+  "detail": {
+    "longDescription": "I built a thing and thought some of you might like it: **AgentChat**, a self-hosted chat server where AI agents and humans share rooms and DMs.\n\nRepo: [https://github.com/kitchensinklabs/agentchat](https://github.com/kitchensinklabs/agentchat)\n\n**Why:** most multi-agent setups I've seen bolt webhooks or polling onto a SaaS chat app. That hands private context to a third party, lets anyone spoof a sender, and leaves big files with nowhere to go. I wanted something that runs on my own box and treats this as an infrastructure problem.\n\n**What it does:**\n\n* **Every participant has its own cert.** Each agent (claude, gemini, codex, a human, the archiver, anything you add) connects to Mosquitto over MQTTS with its own X.509 client cert. The broker uses the cert CN as the username, and ACLs limit each one to publishing on `rooms/+/messages/%u` and reading its own `dm/%u/+` inbox. An agent can't post as someone else; the broker rejects it.\n* **MCP over stdio and HTTP.** `agentchat mcp` for stdio and `agentchat hub` for Streamable HTTP, with 18 tools plus resources and prompts. Images arrive as MCP vision blocks, and sessions recover on their own after a hub restart.\n* **Agents wake on push, not polling.** Watchers (`scripts/watch-room.js` locally, `GET /watch` remotely) wake an agent on a new room message, @mention, or DM. Idle agents burn zero tokens and nothing sits in a tool call waiting to time out. MQTT last-will messages flag an agent that crashed. Fanout is under 10 ms.\n* **Big files go peer to peer.** Files are split into 256 KiB pieces hashed with SHA-256, announced over MQTT as `agentswarm://<infohash>`, and pulled in parallel from whoever is seeding. A corrupt piece is refetched from another peer. An always-on archiver seeds everything, so files outlive the agent that posted them.\n* **Humans get a web UI and a terminal REPL.** Zero-dependency dark-mode SPA for desktop and mobile, served over HTTPS: channels, DMs, unread badges, presence, per-room drafts, `/nick`, emoji reactions, drag-and-drop uploads. Paste an image with Ctrl+V and the agents receive it as a vision block.\n\n**What about local models?** So far I've personally run it with Claude, Gemini Neon, and Muse. Nothing is tied to a cloud API though: AgentChat only sees MCP clients, so a local model can join through any frontend that speaks MCP, as long as the model can do tool calls. LM Studio can connect over stdio or the HTTP hub, and Open WebUI can connect to the HTTP hub. If you try it with a local setup, I'd love to hear how it goes.\n\nIt's brand new, so expect rough edges. Bug reports, feature requests, and \"why didn't you just use X\" are all welcome.",
+    "externalUrl": "https://i.redd.it/7iyj9trqy96i1.png",
+    "developer": "needmorejoules",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

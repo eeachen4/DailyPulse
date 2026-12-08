@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfkja5",
+  "sourceItemId": "1yfkja5",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yfkja5/gating_web_search_site_reading_and_file_input_per/",
+  "detail": {
+    "longDescription": "Planport is a small local helper that lets a web page use the visitor's own Claude Code. A Mac app, or `npx planport` on Windows and Linux, listens on 127.0.0.1:47821. A site has to be approved once by the person, and then each `ask()` spawns `claude -p` with stream-json output.\n\nBy default every run gets `--tools \"\"`, `--strict-mcp-config`, `--safe-mode`, `--disable-slash-commands`, `--no-session-persistence` and `--permission-prompts none`. It runs in an empty sandbox folder, so a site gets text back and nothing else.\n\nThe latest release lets a site ask for more, and the person approves it as part of pairing:\n\n* **Web search:** the run gets `--tools WebSearch` with `--allowedTools=WebSearch` and `--max-turns 12`.\n* **Reading named sites:** `WebFetch` is allowed only as `WebFetch(domain:...)` rules for the domains the person approved. A third-party site can't widen that list later: a run asking for a tool or domain the pairing didn't grant gets a 403. (Localhost and Planport's own share pages can name domains per request; on the share pages, each app's manifest lists them and each person approves them.)\n* **Files:** images and PDFs go in over `--input-format stream-json`.\n* **Structured output:** a JSON Schema is passed as `--json-schema`, and `ask()` resolves with an object.\n\n**Limits:**\n\n* 2 runs at once across all sites, and 300 seconds per run.\n* Closing the page kills the run.\n* One open problem, raised in the r/ClaudeCode thread: script injected into an approved site can call `ask()` as that site. A per-site hourly cap is next on the list.\n\nI'm curious how others gate tools when the model runs on the user's machine but a website decides the prompt.",
+    "developer": "abebkl",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

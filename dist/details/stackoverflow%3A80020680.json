@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020680",
+  "sourceItemId": "80020680",
+  "sourceUrl": "https://stackoverflow.com/questions/80020680/can-a-lazy-import-be-resolved-without-being-replaced",
+  "detail": {
+    "longDescription": "The lazy import docs mention (emphasis mine): Python resolves a proxy when code reads the imported name or accesses that name as a module attribute. After resolution, Python replaces the proxy if the namespace permits writes and the entry still contains that proxy. Clearly, there exist (probably rare ) cases where the namespace doesn't permit writes. (Otherwise why would Pablo write that ?) In such cases, the lazy proxy is resolved without being replaced with the module. For example: <namespace is writable> lazy import math # add name 'math' to namespace <namespace is locked (made unwritable)> math.sqrt(4) # resolve the proxy into a module # here, 'math' still points to the proxy, because # the unwritable namespace prevented replacement Yet such a situation seems impossible. It requires us to execute the reifying line in an unwritable module namespace , which, as shown below, I haven't found any way of doing. Now, simply creating an unwritable module namespace is possible with a few hacks: # <insert module code here...> # finally, we lock the module: import types import sys class ReadOnlyModule(types.ModuleType): def __getattribute__(self, name): value = super().__getattribute__(name) if name == '__dict__': return types.MappingProxyType(value) return value def __setattr__(self, name, value): raise AttributeError(f\"Module '{self.__name__}' is read-only\") def __delattr__(self, name): raise AttributeError(f\"Module '{self.__name__}' is read-only\") sys.modules[__name__].__class__ = ReadOnlyModule Used thus: import locked_module locked_module.attr = 42 # AttributeError: Module 'n' is read-only del locked_module.attr # AttributeError: Module 'n' is read-only But notice that all of the module code (elided with <insert module code here...> ) runs before the module is locked , whereas the scenario we're investigating is when code runs while the module is locked. Next, I tried using exec() to execute the line in a locked global namespace: import types namespace = {} # setup exec( \"lazy import math\", globals=namespace ) # at this point, the namespace contains a lazy proxy # lock namespace = types.MappingProxyType(namespace) # reify exec( \"math.sqrt\", globals=namespace ) # at this point, the namespace still contains a lazy proxy # because the unwritable namespace prevents replacement # with the actual module But I got a TypeError , because according to the docs , the globals argument must be a dictionary, not a mapping proxy: If only globals is provided, it must be a dictionary (and not a subclass of dictionary) , which will be used for both the global and the local variables. Seeing that globals can't be immutable, I tried passing a locked local namespace (which would take precedence for toplevel assignments like our lazy import math ): import types namespace = {} # setup exec( \"lazy import math\", globals={}, locals=namespace ) # lock namespace = types.MappingProxyType(namespace) # reify exec( \"math.sqrt\", globals={}, locals=namespace ) But I received: SyntaxError: 'lazy import' is only allowed at module level Which is the exact issue described here . It happens because : Remember that at module level, globals and locals are the same dictionary. If exec gets two separate objects as globals and locals , the code will be executed as if it were embedded in a class definition . And since lazy imports are only valid at the toplevel of a module, not in a class body, it throws a SyntaxError . So: is it possible to reify a lazy reference while in an unwritable module namespace? Can a lazy import be resolved without being replaced? If not, then what did Pablo mean?",
+    "developer": "JadenV15",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "173"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

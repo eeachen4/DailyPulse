@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "hackernews:50787218",
   "sourceItemId": "50787218",
+  "fetchedAt": "2026-12-08T08:33:12.399Z",
   "sourceUrl": "https://news.ycombinator.com/item?id=50787218",
   "detail": {
     "longDescription": "Hey all, I just open sourced a TUI harness I&#x27;ve been using as a daily driver for the last few months named Brood Agent. It&#x27;s a code-mode RLM harness built on Elixir, in which agents use a single tool (`elixir_repl`) to do all of their work. The code is MIT licensed and available here: https:&#x2F;&#x2F;github.com&#x2F;dextermiguel&#x2F;brood I&#x27;ve been intrigued by the concept of RLM and I wanted a harness that could both prove out the idea and use a variety of different models to experiment with agentic workflows where agents claim dedicated lanes of expertise. So I built Brood Agent. All tool calls inside of the harness run inside of isolated Elixir REPLs, and those REPLs run inside of a long-running Elixir daemon (BEAM). This means that agents continue their work even though I&#x27;ve detached the TUI. I&#x27;ve wanted to experiment with a lot of different models, so over time Brood Agent has been built to support a diverse set of providers. Regular API usage, subscriptions (via headless CLI integrations), and local models (via Ollama, llama.cpp, vLLM, etc.), all work within Brood Agent. Using it has been a great experience and a glimpse into what happens when you give agents more control to both run code and manage their own conversations. For instance, having access to Elixir and its APIs allows agents to chain calls expressively and perform lots of work within a single tool call. I&#x27;ve also added conversation management APIs, so agents are able to prune noisy or erroneous tool calls in their own conversations, resulting in token savings and a cleaner context. Subagents are a first class citizen in Brood API, and agents claim lanes and message each other. This has made it straightforward to try out different agentic workflows and start swarms. There&#x27;s a lot more features, but this is already getting pretty long so if you have any questions just reply here. The TUI currently supports MacOS and Linux. At some point I plan to make a web and desktop app. You can run the daemon both natively and inside of a Docker container, in case you rather keep it isolated from the rest of your machine. If you want to try it out on your machine, quick start is available at https:&#x2F;&#x2F;broodagent.com .",
@@ -11,7 +12,7 @@
     "stats": [
       {
         "label": "积分",
-        "value": "5"
+        "value": "6"
       },
       {
         "label": "评论",

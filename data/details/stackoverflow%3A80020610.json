@@ -2,23 +2,24 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020610",
   "sourceItemId": "80020610",
+  "fetchedAt": "2026-12-08T08:33:12.399Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020610/how-to-fix-unstable-response-and-steady-state-error-in-a-python-rk4-state-space",
   "detail": {
     "longDescription": "I am simulating a second order system using a 4th-order Runge kutta integration in python with NumPy and matplotlib. the goal is for the position state 'z' to track a constant reference signal 'r = 1.0' over 60 seconds starting from rest ('[0,0]') the open loop plant dynamics are :$$\\ddot{z} = 4z + 3\\dot{z} - 4f$$ here is my current simulation code import numpy as np import matplotlib.pyplot as plt def calculations(block): Ts = 0.01 t = np.linspace(0, 60, 6001) r = 1.0 x = np.zeros((len(t), 2)) F = np.zeros(len(t)) def plant(x, F): z, zdot = x return np.array([zdot, 4*z + 3*zdot - 4*F]) def controller(x): z, zdot = x return r + 1.5*(z - r) + 1.5*zdot for i in range(len(t) - 1): F[i] = controller(x[i]) k1 = plant(x[i], F[i]) k2 = plant(x[i] + Ts*k1/2, F[i]) k3 = plant(x[i] + Ts*k2/2, F[i]) k4 = plant(x[i] + Ts*k3, F[i]) x[i+1] = x[i] + Ts*(k1 + 2*k2 + 2*k3 + k4)/6 F[-1] = controller(x[-1]) fig, ax = plt.subplots(3, 1, sharex=True) fig.suptitle('Corbin Penrod') ax[0].plot(t, x[:, 0], label='Position') ax[0].axhline(r, linestyle='--', label='Reference') ax[0].set_ylabel('Position') ax[0].legend() ax[1].plot(t, x[:, 1]) ax[1].set_ylabel('Velocity') ax[2].plot(t, F) ax[2].set_ylabel('Force') ax[2].set_xlabel('Time (s)') for a in ax: a.grid(True) fig.tight_layout() plt.show(block=block) if __name__ == '__main__': calculations(True) Problem When I run this script, the output does not converge to `r = 1.0`—instead, the state values diverge and blow up toward infinity (causing overflow warnings in `plant`). 1. Why is my feedback control law causing instability in the RK4 loop? 2. How should I properly structure the feedback controller (e.g., sign convention and adding integral action or feedforward compensation) so `z` cleanly stabilizes and settles at `r = 1.0`?",
-    "developer": "Corbin Penrod",
-    "comments": 0,
+    "developer": "Andrew Smith",
+    "comments": 1,
     "stats": [
       {
         "label": "分数",
-        "value": "2"
+        "value": "8"
       },
       {
         "label": "回答",
-        "value": "0"
+        "value": "1"
       },
       {
         "label": "浏览",
-        "value": "50"
+        "value": "164"
       },
       {
         "label": "状态",
