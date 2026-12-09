@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yg7dah",
+  "sourceItemId": "1yg7dah",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yg7dah/what_do_you_actually_check_before_letting_an_llm/",
+  "detail": {
+    "longDescription": "I run a small hosting platform for AI agents. Not pitching it - this is about the engineering around letting a model touch a failed deploy, which I'd guess a few of you have opinions on.\n\n\n\nThe product lets a user press one button to have a model patch a failed build or deploy. The model itself turned out to be the easy part. What took longer to get right:\n\n\n\n\\- Separating config from code. Most failures we saw weren't bugs - a missing env var, a wrong port. A missing credential just stops with \"set X\"; the model never gets to invent a value.\n\n\\- A cheap classifier sorts the failure into LOW/MEDIUM/HIGH before anything expensive runs, with hard-coded rules as a fallback when the classifier itself is unsure.\n\n\\- The patch has to parse - Python, Go, Java, JS/TS, Rust, JSON - before it's allowed anywhere near a build.\n\n\\- A security review runs on every patch and fails closed: if the review itself can't run, nothing ships.\n\n\\- Nothing counts until the patched copy comes up healthy. It deploys as a new version; the original repo is never touched.\n\n\\- Patches that already failed on a similar error are remembered and rejected, so the same fix doesn't get retried forever.\n\n\n\nCurious what people here would add. We've gone back and forth on running the test suite as a gate and haven't done it - most of the agents we see don't ship with one anyway.",
+    "developer": "Then-Mechanic7641",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

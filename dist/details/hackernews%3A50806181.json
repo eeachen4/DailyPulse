@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50806181",
+  "sourceItemId": "50806181",
+  "fetchedAt": "2026-12-09T07:58:10.469Z",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50806181",
+  "detail": {
+    "longDescription": "Following the NSA&#x27;s Dec 2nd advisory, the joint statement from major tech companies, Chrome&#x27;s plan to stop trusting P-256 non-leaf certificates in March 2027, and OpenSSH switching its default to P-384, it&#x27;s clear something has accelerated the timeline, even if the public details are murky and nobody is claiming an immediate, practical break today. Most of the guidance so far targets enterprises and CAs. Given that banks, governments, and telcos will move slowly, what actually makes sense for a security-conscious but non-NSA&#x2F;CIA&#x2F;... individual or self-hoster to do right now (without doing too much)? A few specific things I&#x27;m wondering about: 1. If stuck in classical, at least for a while: - If you&#x27;re stuck on classical algorithms for compatibility, which one of Curve448 vs P-521 vs RSA-4096 will last the longest against AI (before CRQCs arrive), and which one requires the most powerful quantum computer? 2. Reducing exposure to HNDL (harvest now, decrypt later): - How much does unilaterally frequent rekeying work if stuck in classical? (To make HNDL harvester&#x27;s life harder) - Does using a PQ-capable VPN actually help, or does it just trade ISP harvesting for VPN-exit harvesting (since the VPN-to-origin hop is still classical)? By how much? (Imagine living in a democracy vs dictatorship) - Similarly, how much should we worry about CDNs terminating PQ TLS at the edge while using classical TLS to the origin (PQ version of MUSCULAR)? - Emailing services holding your private info and asking them to upgrade? 3. Death of &quot;Cryptomania&quot; (&quot;Minicrypt&quot; fallbacks): Where is it practical to rely on pre-shared symmetric keys (e.g., WireGuard PSKs, symmetric backup encryption) rather than waiting on asymmetric PQC? Also, can AES-128 be insecure because of the number of rounds (10) vs AES-256&#x27;s 14? Worst case, if AES is done, what will happen to the AES-NI chip? 4. Reducing public key exposure, just in case: if Minicrypt fallbacks are impractical (you have to use asymmetric crypto), is generating per-service, per-device keys useful, or too much? How &quot;shy&quot; can your devices be, in terms of sending out public keys? (For both classical and PQ) What protocols can be designed to make even the public keys hidden&#x2F;hashed? To note: basic cybersecurity hygiene still applies. Nobody breaks crypto when it&#x27;s easier to steal keys. Curious what people here are actually changing in their personal setups this month, and what you&#x27;re intentionally ignoring as hype.",
+    "developer": "zzq1015",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "3"
+      },
+      {
+        "label": "评论",
+        "value": "2"
+      }
+    ]
+  }
+}

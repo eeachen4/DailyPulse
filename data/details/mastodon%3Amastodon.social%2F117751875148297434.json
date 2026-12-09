@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117751875148297434",
+  "sourceItemId": "mastodon.social/117751875148297434",
+  "fetchedAt": "2026-12-09T07:58:10.469Z",
+  "sourceUrl": "https://dragonscave.space/@fireborn/117751874615758446",
+  "detail": {
+    "longDescription": "LinDeck 0.2.0: more distributions, systemd, Docker, Flatpak and Snap, on an Android phone with a screen reader.\n\nLinDeck runs a Linux desktop with a screen reader on Android, without root. Every key of a hardware keyboard goes to Linux, and LINDA or Orca reads the desktop the way it does on a computer. Version 0.2.0 is out.\n\nDistributions: Debian 13, Ubuntu 26.04 LTS and Fedora 45 get the full setup: desktop, screen reader, Firefox and Fenrir. Arch Linux ARM and Gentoo stage 3 install as base systems with a root shell, for people who build their own system. On Arch, LinDeck can also install its own desktop. On both, a desktop you install yourself with pacman or emerge works too, and any other desktop through ~/.xsession. Each installation has its own home folder and settings, and you can have several at once.\n\nThree modes: each distribution can be installed in one of three modes, side by side.\n\nproot: the fastest desktop and screen reader. No systemd.\n\nHybrid: the desktop and screen reader run under proot, at proot speed, and systemd, the system services and Docker run in a gVisor sandbox. systemctl works from the desktop, and a systemd service can start programs in the desktop session.\n\ngVisor: everything runs in the sandbox, with systemd, Docker, Flatpak, Snap on Ubuntu, bubblewrap and real sudo. The screen reader responds more slowly: on my Galaxy Z Fold7, speech for a menu starts about 130 milliseconds after Alt+F1, against 85 with proot.\n\nWhat works where: systemd and the system services run in hybrid and gVisor installations. So does Docker; containers use the phone's network, and image layers take more storage than on a computer. Flatpak apps run in gVisor installations only, and take about twice the storage they take on a computer, because Android doesn't let apps make hard links. Snap packages run in gVisor installations only, on Ubuntu. x86_64 programs and AppImages run through box64 with proot and hybrid, on Debian, Ubuntu and Fedora. LINDA builds on Debian, Ubuntu, Fedora and Arch, but not Gentoo. KDE Plasma is on Debian and Ubuntu only; MATE, Xfce, LXQt, i3 and GNOME Flashback are everywhere.\n\ngVisor normally needs root and Linux namespaces, which Android apps don't have. LinDeck ships a patched gVisor that runs inside the app. The patch is in the repository.\n\nTerminal: a root shell in the chosen distribution, with or without a session. Your Android screen reader reads the output, and there's a command history. Use it to fix a distribution whose session doesn't start, or for the whole Gentoo install.\n\nFiles and clipboard: Android's Files app and file pickers show your Linux home folder. With All files access, Linux sees the phone's storage at /sdcard, plus SD cards and USB drives. Text copied in Linux goes to the Android clipboard, and the other way round.\n\nBraille: with SandFly, the braille display SandFly is connected to works in Linux through BRLTTY, with Orca and LINDA. This needs a SandFly version with braille display support for apps.\n\nSandFly keyboard: LinDeck now takes keys through SandFly's keyboard input API, so the old pass-through script is no longer needed.\n\nKeyboard: the capture shortcut is now Meta+Grave, the Windows key with the key left of 1, and you can record your own in the welcome guide. Holding Back still works. Phone keys like Home and Back can be held for combinations with other keys.\n\nThe main screen has tabs now, and long tasks show their steps and a progress bar on the main screen and in the notification.\n\nWhat you need: Android 12 or later on a phone with a 64-bit ARM processor, a hardware keyboard, about 2.5 GB of storage for each installation with a desktop, plus 2.6 GB while LINDA builds. You still need to turn off Android's child process limit; the welcome guide shows how. I tested the hybrid and gVisor modes on a Galaxy Z Fold7 with Android 17. Other phones should work, but I haven't tried them.\n\nThe user guide in the app covers all of it, including a table of what each mode supports. It's free and open source under the GPL.\n\nDownload and user guide: https://github.com/aaron-gh/LinDeck\n\n#Accessibility #Blind #ScreenReader #Linux #Android #NVDA #Debian #Ubuntu #Fedora #ArchLinux #Gentoo #Docker #Flatpak #Cyberdeck",
+    "developer": "@fireborn@dragonscave.space",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "7"
+      },
+      {
+        "label": "转发",
+        "value": "16"
+      },
+      {
+        "label": "网站",
+        "value": "The Dragon's Cave"
+      }
+    ]
+  }
+}

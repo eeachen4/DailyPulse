@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020882",
+  "sourceItemId": "80020882",
+  "sourceUrl": "https://stackoverflow.com/questions/80020882/how-do-i-get-calendar-data-from-google-apis",
+  "detail": {
+    "longDescription": "Tech stack: Next.js/TypeScript/Google node clients. I would like display a calendar on my site that is powered by a Google calendar. Things I have already tried: Embedding the calendar using <iframe> This prevents me from styling the calendar. I need to style the calendar to fit with the site's branding. Access data using an API key I enabled the Calendar API in my Cloud Console account. Authentication for the Calendar API requires either OAuth or a service account. Create a client in Cloud Console to use OAuth I assumed this would be a standard server-to-server OAuth setup. However, this is for allowing a user to grant an app access to their calendar. Even so, this is what I tried: const authClient = new google.auth.OAuth2({ client_id: process.env.GOOGLE_CLIENT_ID, client_secret: process.env.GOOGLE_CLIENT_SECRET, redirectUri: \"http://localhost:3000/oauth\" }); const scopes = [ \"https://www.googleapis.com/auth/calendar.readonly\" ]; const authorizationUrl = authClient.generateAuthUrl({ scope: scopes }); The URL I get back is https://accounts.google.com/o/oauth2/v2/auth?scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.readonly&response_type=code&client_id=[CLIENT_ID]&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Foauth . This URL opens the Google Authentication flow. I do not need to authenticate on behalf of a user, just the app itself. Set up a service account This is used for workflows. I do not need a workflow, I just need to fetch a calendar on page load.",
+    "developer": "Kelly Behr",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "131"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

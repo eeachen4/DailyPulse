@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117752514832440137",
+  "sourceItemId": "mastodon.social/117752514832440137",
+  "fetchedAt": "2026-12-09T07:58:10.469Z",
+  "sourceUrl": "https://pixelfed.social/p/sheepfreak/1036009748891393638",
+  "detail": {
+    "longDescription": "dflow_2b running locally on AMD ROCm!\n\nTime to try something different: dflow_2b, an indie text-to-image model developed by Data Archetype.\n\nWhat makes it interesting?\n\nIts 2-billion-parameter image denoiser was trained from scratch on a single GPU.\n\nSome interesting technical details:\n- 2B parameter image denoiser\n- Flow-matching architecture\n- T5Gemma 2 (270M) text encoder\n- Custom dinac3_96 autoencoder\n- Supports natural-language prompts and structured JSON layout prompts\n- BF16 inference, with INT8 inference also available\n- ComfyUI integration\n\nInstallation is straightforward: add the DFlow custom node to ComfyUI. The required model files are automatically downloaded from Hugging Face.\n\nThe official documentation lists NVIDIA CUDA and Apple Silicon (MPS) as supported platforms, but doesn't mention AMD ROCm.\n\nNevertheless, DFlow runs on my AMD setup with ROCm, using my existing PyTorch installation.\n\nI only had to adjust the installation slightly: I removed the PyTorch dependency from the requirements and installed the custom node with --no-deps to avoid replacing my working ROCm build.\n\nMy test system:\n- AMD Radeon RX 6700 XT (12 GB VRAM)\n- AMD ROCm 10.2\n- Debian Testing\n- ComfyUI\n- BF16 inference\n- 832 × 1216 resolution\n- 50 sampling steps\n- Render time: 356.49 seconds (5 min 56 sec)\n\nThe GPU was running at almost 100% utilization, using around 7.7 GB of VRAM.\n\nThe model is still in preview, but the first impression is surprisingly good!\n\nModel: https://huggingface.co/data-archetype/dflow_2b\n\n#dflow #localai #ai #generativeai #imagegeneration #comfyui #rocm #amd #radeon #rx6700xt #linux #debian #machinelearning #foss #opensource #opensourceai #openweights",
+    "developer": "@sheepfreak@pixelfed.social",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "Pixelfed"
+      }
+    ]
+  }
+}

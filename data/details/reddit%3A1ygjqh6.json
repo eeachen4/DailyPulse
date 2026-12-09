@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygjqh6",
+  "sourceItemId": "1ygjqh6",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ygjqh6/unsloth_qwen4_35b_findings_from_huge_quantities/",
+  "detail": {
+    "longDescription": "I have swarms of agents (16-32) coding all day which produce a huge amount of logs for real world complex coding jobs for different languages like assembly, rust, c, c++, python and others, so I feel like analyzing them gives more reliable indicators of quality than benchmarks which provide a simple number and that models are often optimized for. My harness also automatically tests different settings to find the best ones over time. I had Neon analyze my worker logs. This place treats models and even quants and settings like some kind of tribal religion, so try to be open minded. Also you might see different results in individual cases, but that is not really useful, you want average results over thousands of worker hours. Don't fall into that psychological trap.\n\nQuants: UD-Q4_K_XL practical difference with Q6 and Q8 is statistical margin of error. Choose Q4\n(unsloth. has the important bits in Q6 and Q8. It's not just Q4.)\n\nngram: Q4 NL, major degradation in output quality. Q8 vs BF16: statistical margin of error (Q8 slightly edges out BF16). Choose Q8.\n\nthinking levels & overthinking: people who want to think \"higher must be better\" will choose high and xhigh but these have severe issues with overthinking which actually causes degradation in quality of output. Yes you might even think that higher thinking levels give you more optimized code at the cost of overthinking but that is not true, the overthinking actually gives you worse code. The way to go here is clearly Low thinking. But even low thinking still has occasional issues with overthinking, so I tested reasoning budget limits which force the model out of reasoning when a certain amount is reached. 3072 is the sweet spot generally. 6144 performs better on harder tasks but still fails in some places (mostly overengineering simpler tasks) where 3072 doesn't, so it is not a clear choice. You can have your harness automatically escalate to 6144 when 3072 fails or have it automatically do it on more difficult tasks. Basic harnasses won't have the ability to do that out of the box.\n\nQwen3.8 27B vs Qwen4 35B. I have seen some people here say that 27B outperforms 35B but this is CLEARLY not the case. 35B has far fewer failed tool calls, and generally writes better quality code that passes quicker and is less buggy (which the model then has to spend extra time fixing).",
+    "developer": "Tiforma",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

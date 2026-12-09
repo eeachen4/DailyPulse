@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygaso4",
+  "sourceItemId": "1ygaso4",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ygaso4/i_tested_googles_cellgemma_gemma_4_based_is_it_as/",
+  "detail": {
+    "longDescription": "I've seen a lot of people sharing how well CellGemma (google/cellgemma-e4b) scores, so I wanted to check something more basic: what actually decides its answers. This is my own project.\n\nQuick context: you give the model a cell and a drug, and it writes a list of genes that go up or down. Then a small decoder turns that list into numbers. I went through 578 of its outputs (all checkable on a normal CPU, no GPU needed).\n\nWhat surprised me:\n\n\\- The number it gives for a gene depends mostly on where that gene shows up in the list, not on your cell. Like, about 20 times more. Even how long the list is can flip a gene from \"up\" to \"down\".\n\n\\- The prompt format really matters. If you don't use the exact format from the model card, a lot of answers come out broken and two runs of the same drug barely agree.\n\n\\- For \"does this gene go up or down\", a simple average file that comes with the model does about as well as the model itself.\n\n\\- Some of the datasets people use to test it are mostly noise, so a bad score isn't always the model's fault.\n\nIn summary, it doesn't seem to predict whether a gene goes up or down for a specific drug any better than the average does, and that's the key part. The good part: the model is \"coherent with itself\". If you give it a drug, you can tell which drug it was just from its answer, almost every time. We just don't know if those answers match what the real cell would do.\n\nRepo: [https://github.com/alex00010/cellgemma-measured](https://github.com/alex00010/cellgemma-measured)\n\nPreprint: [https://doi.org/10.5281/zenodo.24943842](https://doi.org/10.5281/zenodo.24943842)\n\nI'd like to hear your opinion about it!",
+    "developer": "Choice_Wheel_2",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

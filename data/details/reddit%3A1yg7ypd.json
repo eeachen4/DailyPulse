@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yg7ypd",
+  "sourceItemId": "1yg7ypd",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yg7ypd/updates_to_r2_pricing_in_2027/",
+  "detail": {
+    "longDescription": "Cloudflare's Dec. 8 changelog entry says R2 Standard storage is moving from $0.015 to $0.0185 per GB-month in 2027. That's a 23.3% increase to the storage rate, but there are three different dates:\n\n- New or restarted pay-as-you-go subscriptions on or after Jan. 1 pay the new rate right away.\n- Existing pay-as-you-go subscriptions keep $0.015 through Mar. 14, then move to $0.0185 on Mar. 15.\n- Contract customers keep their current price until renewal.\n\nCloudflare says egress stays free and the other R2 rates stay the same. The company says hardware costs are rising; the announcement doesn't include a cost breakdown.\n\nTo estimate the storage part of your own bill, multiply billed Standard GB-months by $0.0035. At 1,000 GB-months, that's $3.50 more; at 100,000, it's $350. A GB-month is one gigabyte stored for one month. That is just the storage line, not the whole bill.\n\nMy take: the 23% headline sounds big, but I don't think it settles the R2 question by itself. Free egress can be valuable when files are served often; a large archive that rarely moves will feel the higher storage rate more directly. Before comparing providers, I'd look at the actual storage line, requests, delivery costs elsewhere, and the work and risk of migrating. Cloudflare's hardware-cost explanation is its stated reason, not something this announcement independently demonstrates.\n\nIf you run R2, does free egress still outweigh the storage increase for your workload? Would you change retention, compare another provider, or stay put because migration and operations matter more?\n\nSource: [https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/)",
+    "developer": "Motor-Cat-6853",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

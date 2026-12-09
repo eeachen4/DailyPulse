@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygif87",
+  "sourceItemId": "1ygif87",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ygif87/opensource_context_engine_with_zero_context_rot/",
+  "detail": {
+    "longDescription": "Instead of stuffing everything into the prompt, summarizing past turns, or relying on fuzzy RAG chunks, everything the task needs (docs, tool schemas, prompts, memory) lives in an immutable store, hashed with SHA-256. The engine rebuilds a clean working prompt from scratch on every step (capped at 24,576 tokens) , and nothing gets truncated or summarized.\n\n**How it works:** \n\n1. **OTel Hook:** Listens to the OpenTelemetry spans your agent already emits (LangGraph, LlamaIndex, CrewAI, AutoGen, OpenAI Agents SDK, or custom loops) to trigger on step boundaries—no agent rewrite needed. \n2. **Wipe & Swap-in:** Clears the step context completely so nothing stale carries over. If the previous step's model call pre-predicted the needed IDs for this step (and the task didn't change or error out), it swaps them in immediately with zero extra LLM calls. \n3. **Select:** Otherwise, a selector model (or a deterministic policy-only path with no model) looks at a lightweight menu of item IDs and 1-line descriptions (top 25 pre-ranked if >30 items exist) and outputs strict JSON of the IDs needed for this step + a guess for the next. \n4. **Enforce & Fetch:** Hard policy rules override the model (`always_keep`, `never_include`, phase rules). Picked items are pulled from the store and SHA-256 verified. Items >1 page (2,048 tokens) load as a 1 line ledger entry + page 1. \n5. **Assemble & Mid-Step Recall:** Assembles in fixed order (`header -> ledger -> pages -> small items -> drop notice -> current turn`) to avoid lost-in-the-middle degradation. If anything gets dropped for budget, the prompt explicitly names the dropped IDs so the agent can pull the exact bytes midstep via `fetch_hidden_context(id)` or `fetch_pages(id, [n])`. \n\nWorks with no model at all, any OpenAI-compatible endpoint, or your own selector\n\nI fine-tuned Qwen3 8B with QLoRA for this and included the full training pipeline and dataset in the repo. ",
+    "developer": "line9779",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

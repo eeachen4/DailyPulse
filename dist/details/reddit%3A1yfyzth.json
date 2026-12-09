@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfyzth",
+  "sourceItemId": "1yfyzth",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yfyzth/stacking_two_copies_of_nemotron_3_diarization/",
+  "detail": {
+    "longDescription": "NVIDIA's Nemotron 3 Diarization (99M, streaming Sortformer) is the strongest open real-time diarization model (who speaks when). But Sortformer predicts a fixed set of output channels, one per speaker in order of arrival, so it is capped at 8 speakers by construction. I got it to 14 by running two copies on the same audio and editing what each one remembers.\n\n**1. Why the memory can be edited**\n\nStreaming Sortformer re-reads, at every step, a speaker cache (\\~21 s of past audio, one section per speaker, in order of arrival) and a FIFO of the last 21 s. It stores no speaker identity: a label is only the position of a voice in that cache. Edit the cache and you edit the labels.\n\n**2. Two copies with complementary memories**\n\n* Until an 8th speaker appears, one model runs as usual. Then its state (cache + FIFO) is copied.\n* Copy A keeps speakers 1-7. After every step it erases the frames it gave to channel 8, so channel 8 stays free and acts as a \"not one of mine\" outlet.\n* Copy B erases speakers 1-7 and keeps 8-14. Starting B from a copy matters: it already remembers the newcomer's first second.\n* When a channel of A and one of B fire together, the channel with the higher average probability keeps the speech, the other copy forgets those frames.\n* With 7 speakers or fewer, the second copy never starts: output identical to the plain model.\n\n**3. Results (DER, collar 0, overlap scored, 4.64 s latency)**\n\nOn clean audio, the two copies match DiariZen (10.0%), which waits for the whole recording.\n\n|Nemotron alone|Two copies|eDIAR|\n|:-|:-|:-|\n|Synthetic clean, 10-14 spk|31.5%|**10.0%**|32.1%|\n|Real meetings joined in pairs (NOTSOFAR-1), 9-10 spk|26.5%|**22.7%**|28.0%|\n|Synthetic noisy room, 10-14 spk|44.2%|**42.4%**|52.3%|\n|Real earnings calls (Earnings-21), 9-20 spk|21.4%|**20.6%**|21.9%|\n\n[eDIAR](https://arxiv.org/abs/2611.18529) is another training-free way past 8 speakers with Nemotron: it adds a voice-embedding model (WeSpeaker) and splits a channel into several speakers by clustering, with labels final about 11 s after the speech.\n\n**4. The base model is the limiting factor**\n\nThe scheme stands on whether copy A puts a new voice in its free 8th channel or gives it to someone it already holds. Share of late speakers' speech wrongly taken by copy A: 1-5% on clean audio, 7-14% on real meetings, 25-53% in the noisy room. The gains follow that order. In the noisy room, Nemotron alone with exactly 8 people already opens only 6.7 of its 8 channels and gives 10.7% of the speech to the wrong person. Therefore a second copy with 7 more channels can't fix that.\n\nFull write-up with other methods compared (eviction, decoding twice, eDIAR on its own VoxConverse protocol): [https://bruno-hays.github.io/posts/more-than-8-speakers-realtime/](https://bruno-hays.github.io/posts/more-than-8-speakers-realtime/)\n\nCode: [bruno-hays/nemotron-diar-stack](https://github.com/bruno-hays/nemotron-diar-stack)",
+    "developer": "JeanMichelRanu",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

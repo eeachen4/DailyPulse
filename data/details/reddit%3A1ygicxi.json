@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygicxi",
+  "sourceItemId": "1ygicxi",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ygicxi/how_are_you_preventing_runtorun_variance_and/",
+  "detail": {
+    "longDescription": "I'm building a pipeline that parses messy, multi-hundred-page PDFs and pulls out specific entities plus verbatim quotes into structured JSON. The documents are a mix of normal text layers, scanned pages, and pages where the tables and diagrams are vector drawings, so pdf-to-text only returns the headers and footers.\n\nWe already check every extracted quote word for word against the stored page text, so the LLM can't make things up. We also cache the OCR and vision transcriptions per page. Even with the page text frozen and temperature at 0, running the exact same prompt three times gives me different item counts. One document gave 20 items, then 19, then 13. It also sometimes drops obvious entities that our regex scanner picks up without any trouble.\n\nIf you've built high-recall document extraction in production, I'd love to hear what worked for you on a few things.\n\nFor run-to-run variance, past temperature 0 and caching OCR text, what actually made results consistent? Did smaller page chunks per call help? What about feeding the regex hits into the prompt as anchors, or running a second pass that only looks at what the regex caught and the LLM skipped?\n\nFor vector and non-text tables, how do you detect pages where pdf-to-text only grabs boilerplate while the real tables and notes are strokes or images? And what resolution and tiling setup keeps dense multi-column tables from losing small text or misaligning rows?\n\nFor silent omissions, how do you notice when a vision or extraction pass quietly skips half a dense page or cuts a table off without throwing any error?\n\nAny patterns that held up in practice would be a big help. Thanks.",
+    "developer": "MentalMentalino",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

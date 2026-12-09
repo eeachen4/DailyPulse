@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygdas1",
+  "sourceItemId": "1ygdas1",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ygdas1/one_finetune_per_customer_used_to_mean_one_gpu/",
+  "detail": {
+    "longDescription": "If you build an AI product where every customer, team or task gets its own fine-tuned model, you know the problem. Either each fine-tune gets its own GPU that sits idle most of the day, or you use multi-LoRA and things slow down as you add customers, and you end up tuning max_loras and fighting latency spikes for your rare customers.\n\nI built an adapter called GCMP to fix that. It replaces LoRA, same quality, but each fine-tune is a few MB, so hundreds of them stay on one GPU at once.\n\nOn one 80 GB GPU with Qwen3.8-27B, 256 fine-tunes served at 665 tokens/s, the same as 16 fine-tunes (668). vLLM multi-LoRA dropped from 680 at 16 to 329 at 256 with default settings, and 441 when tuned. So at 256 customers GCMP is 2x to 1.5x faster, with 44% more KV cache left for long requests.\n\nThe part that matters most for multi-tenant products is fairness. In a 45 minute test with 256 tenants where a few are busy and most are rare, every GCMP tenant got its first token within about 1.2 s at p99, busy or rare. With LoRA the p99 was 91 s. Swapping one customer's fine-tune for another took 0.43 s vs 5.4 s, and a new customer's first request came back in 1.2 s vs 41 s.\n\nQuality matches LoRA. On a 27B model GCMP trains 2.9M parameters instead of 159M for LoRA r=32 and tied on all 9 benchmarks I ran.\n\nThe same adapter works for image models through ComfyUI: (See attached image).\n\nWhat it doesn't do yet: with only one fine-tune LoRA is still faster, training is about 2x slower per step, adding a brand new adapter name needs a restart, and there's no tensor parallel or MoE support yet.\n\nEverything runs in your own cloud with one command to train and one to serve, and your data never leaves your account. Free during early access, and I'm happy to run a free 2 week pilot on your GPUs with your data.\n\ngithub.com/thousandml/training-factory\n\nThanks, feedback appreciated. I'd especially like to hear from anyone running per-customer fine-tunes in production.\n\n\n",
+    "externalUrl": "https://i.redd.it/u2xtm265mf6i1.jpeg",
+    "developer": "textclf",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

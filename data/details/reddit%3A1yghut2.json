@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yghut2",
+  "sourceItemId": "1yghut2",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yghut2/r_orthogonal_scaling_in_agentic_ai_testing_a_08b/",
+  "detail": {
+    "longDescription": "Paper: [https://arxiv.org/abs/2612.11826](https://arxiv.org/abs/2612.11826)\n\nDisclosure: I am one of the authors / sharing on behalf of the authors at iunera \\[adjust to match your actual role\\].\n\nIn agentic tool-calling and MCP workflows, there is a common assumption that scaling model parameters or test-time reasoning compute (CoT models like o1, o3, DeepSeek-R1) naturally improves precondition safety and abstention when tools shouldn't be called or parameters are missing.\n\nWe put together a working preprint testing this assumption across 11 suites (3,829 test cases) of the Berkeley Function Calling Leaderboard (BFCL V4), comparing local CPU runs of a neuro-symbolic setup (YPipe running Qwen3.5-0.8B) against published BFCL V4 leaderboard scores across 109 external models.\n\nKey empirical takeaways:\n\n1. Looking at official BFCL V4 numbers, scaling Llama-3 by 70x (1B to 70B) lifts Python AST accuracy from 75.0% to 96.2%, yet degrades Live Irrelevance abstention from 67.3% down to 40.38%. Larger models get better at formatting valid calls, not necessarily at refusing invalid ones.\n\n2. We outline a 5-criterion taxonomy separating partial wrappers (JSON/CFG grammar masks like Outlines, Vector/GraphRAG, prompt filters) from pairing a System 1 small language model with System 2 symbolic precondition checks.\n\n3. Running Qwen3.5-0.8B locally on CPU across 3,639 executed cases (out of 3,829 total):\n\n\\-> 62.97% on Live Irrelevance (ahead of published scores for Llama-3.3-70B at p = 2.8e-21 and DeepSeek-V3.2 671B), 14.00% on Missing-Parameter Abstention (Rank 58/110, vs. 0% across several 1B–253B baselines), 87.50% on Live Relevance (Rank 27/110), and 0.0% missing-parameter fabrication.\n\n\\-> Raw executed accuracy at the 0.8B floor is 38.22% (36.33% across all 3,829 cases). A 0.8B model on CPU obviously does not match frontier models on broad semantic task completion, which is why we isolate the guardrail/abstention axis here.\n\nLimitations worth noting upfront:\n\n\\- External model comparisons use officially published UC Berkeley BFCL V4 leaderboard scores rather than local re-runs by us.\n\n\\- These are preliminary working-preprint results focused specifically on the 0.8B CPU floor; testing larger System 1 backbones under the same symbolic verifier is an obvious next question.\n\nCompanion report / docs: \\[insert links if helpful, or keep solely on the arXiv link to avoid looking promotional\\]\n\nHappy to answer questions on the BFCL V4 evaluation breakdown, failure modes on the non-executed/failed cases, or how the symbolic verification layer handles missing parameters.",
+    "externalUrl": "https://arxiv.org/abs/2612.11826",
+    "developer": "schmichri",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "arxiv.org"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

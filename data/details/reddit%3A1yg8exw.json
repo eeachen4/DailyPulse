@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yg8exw",
+  "sourceItemId": "1yg8exw",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yg8exw/i_priced_2_months_of_my_claude_code_logs_at_api/",
+  "detail": {
+    "longDescription": "I priced 2 months of my Claude Code logs at API list price: $28,268. Repeated read-only checks were $26. Here's where the rest went.\n\nI wanted to know where my Claude Code usage actually goes, so I wrote a script that reads the local session logs and prices every turn at Anthropic's list prices.\n\n**2 months, 215,472 turns, 13,267 tasks: $28,268 at API list price**\n\n* Re-reading the chat from the prompt cache: $14,412 (51%)\n* Writing the chat to the cache: $9,674 (34%)\n* Output: $4,170 (15%)\n\n**Repeats were tiny**\n\n* Repeated read-only checks (same call, same result, nothing changed in between): $26\n* Any repeated call at all, edits and failed calls included: $504\n\n**What mattered**\n\n* Half the total came from 6% of tasks. The priciest single task: $257 over 1,500 turns.\n* 2,225 turns came 5+ minutes after the previous turn and wrote the chat to the cache again: $4,686 more than reading the same tokens from the cache.\n\nScript (one Python file; it never changes your logs and works offline): [https://github.com/AstrowareAI/taskreceipt](https://github.com/AstrowareAI/taskreceipt)\n\n    python3 taskreceipt.py --image\n\nRun it on your logs and post your receipt in the comments. I'm curious how other setups compare.",
+    "developer": "mage_dj",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

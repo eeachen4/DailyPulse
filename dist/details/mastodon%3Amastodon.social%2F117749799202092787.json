@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117749799202092787",
+  "sourceItemId": "mastodon.social/117749799202092787",
+  "fetchedAt": "2026-12-09T07:58:10.469Z",
+  "sourceUrl": "https://mastodon.com.pl/@sikorski/117749798871145559",
+  "detail": {
+    "longDescription": "Simon Koeck opisuje krytyczną podatność RCE w Google Formbox, czyli usłudze hostującej formularze (services.google.com/fb/ ). Zgłosił ją 31.08.2026. **Poprawkę wdrożono 26.11.2026, a nagroda wyniosła 75000 USD (~ 305692,50zł ).** Łańcuch ataku: SSTI w Django. Strona błędu walidacji (nieprawidłowy token o poprawnym kształcie) kompilowała odpowiedzi użytkownika jako szablon Django. Wyrażenie {{ 6|add:7 }} zwracało 13. Escapowanie HTML nie pomagało. Własny tag csp_render (render_csp) renderował drugi parametr POST jako świeży szablon, bez escapowania i z pełnym kontekstem. Odczyt plików i danych. W kontekście był obiekt pathlib.Path (form.renderer.engine.engine.dirs.0). Django wywoływało na nim bezargumentowe metody (iterdir, read_text, parents). Dzięki temu autor odczytał m.in. /proc/self/environ i kod źródłowy z danymi produkcyjnymi. Obiekt form_meta pozwalał odpytać Datastore o wszystkie formularze. Dojście do sys.modules. Django blokuje tylko nazwy zaczynające się od _. Dlatego łańcuch iterdir → generator → gi_frame → f_globals → sys → modules dawał dostęp do wszystkich załadowanych modułów. Token Datastore. Szablon uruchomił transakcję klienta Datastore, a potem rollback. To wymusiło odświeżenie poświadczeń. Następnie gc.get_objects() posłużyło do znalezienia tokenu, który autor zweryfikował lokalnie. Wykonanie kodu. Gdy form_definition_raw jest puste, form_definition trafia do eval(). Autor wstawił do Datastore własny formularz z wyrażeniem Pythona. Wyrażenie usuwało swój wpis, więc działało tylko raz. Zwróciło uid=99 gid=99 pid=4. Konto google-formbox@appspot.gserviceaccount.com miało zakres cloud-platform i 58 uprawnień (#Datastore, # GCS , # CloudSQL , sekrety # Kubernetes , Artifact Registry). Autor zaznacza, że kod uruchomiony w wewnętrznym wdrożeniu Google mógłby potencjalnie wywoływać Stubby. Tego nie sprawdzał... ➡️[How I Found RCE in Google's Formbox on www.google.com]( https:// simonkoeck.com/writeups/google -formbox-django-template-rce )",
+    "developer": "@sikorski@mastodon.com.pl",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "6"
+      },
+      {
+        "label": "网站",
+        "value": "Mastodon Poland"
+      }
+    ]
+  }
+}

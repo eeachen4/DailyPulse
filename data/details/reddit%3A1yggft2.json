@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yggft2",
+  "sourceItemId": "1yggft2",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yggft2/higurashiaiharu122ba10bpreview_hugging_face/",
+  "detail": {
+    "longDescription": "# Haru-122B-A10B-Preview\n\n[Code](https://github.com/higurashi-ai/Haru) · [Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) · [NVFP4](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-NVFP4) · [GGUF](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-GGUF)\n\nHaru-122B-A10B-Preview is a full-duplex spoken dialogue model: it listens and speaks at the same time, the way people do on a phone call. It is **continually pretrained from** [**Qwen/Qwen3.5-122B-A10B**](https://huggingface.co/Qwen/Qwen3.5-122B-A10B), a mixture-of-experts language model with 122B parameters of which 10B are active per token, and works the same way as [Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B): every 133 ms it takes one frame of the user's audio and produces one frame of its own audio and text.\n\nThis is a **preview**, released for research. Weights are in bfloat16 (about 247 GB). For one Blackwell GPU (RTX PRO 6000, B200, B300, DGX Spark (GB10)), see the [NVFP4 version](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-NVFP4); for a GPU with less memory, the [GGUF](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-GGUF).\n\nHow the 122B weights were made:\n\n1. **Base:** [Qwen/Qwen3.5-122B-A10B](https://huggingface.co/Qwen/Qwen3.5-122B-A10B), a mixture-of-experts language model (122B parameters, 10B active per token).\n2. **Continued pretraining:** the Haru audio parts (audio projections, MeanFlow head, audio codec) are added and the model is further pretrained on spoken dialogue, with the same frame layout and training as Haru-4B. See the [Haru-4B blog post](https://blog.higurashi.ai/melte/haru4b/) ([Japanese](https://blog.higurashi.ai/melte/haru4b-ja/)) for the architecture and the training.\n3. **Supervised fine-tuning for stability:** a short fine-tuning that makes conversations more stable, on 300 hours of synthetic full-duplex dialogue, together with real two-channel conversation recordings. The synthetic dialogue comes from our in-house full-duplex LLM, which writes the script, and our in-house full-duplex TTS model, which voices it. Details will be published later.\n4. **Quantization:** quantization-aware training with the MoE experts in NVFP4 and, for the smaller GGUF build, in IQ2\\_S + IQ4\\_XS.\n5. **GGUF:** the language model for llama.cpp, in both formats.\n\n# [](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview#usage)",
+    "externalUrl": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview",
+    "developer": "pmttyji",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "huggingface.co"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

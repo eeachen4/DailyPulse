@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yfwhn4",
+  "sourceItemId": "1yfwhn4",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1yfwhn4/i_built_bareloop_instead_of_a_software_factory/",
+  "detail": {
+    "longDescription": "Software factories are rigid. They run flows someone decided in advance, mostly for software engineering, and they only fit jobs that are deterministic and easy to verify.\n\n\n\nbareloop goes the other way. It runs on localhost, works with any LLM, and builds the workflow for each job on the fly, around four things:\n\n\n\n\\- Intent. You write the job as plain steps, with your rules under each. You sign the plan before a cent is spent.\n\n\\- Guide rails and guardrails. Guardrails keep the agent off the wrong road: a money cap, a time cap, and a read/write fence it can't move. Guide rails keep it on the road: each new try hears what earlier tries read and changed; two misses redraw the plan; an unclear job gets up to 3 questions, not a guess.\n\n\\- Code verification. Code decides if the result passes. Anything code can't check is listed as \"Not checked\", and you judge it when you Accept.\n\n\\- Evidence. Every call, every read and write, every check and every cent is recorded. You can replay a run for $0.\n\n\n\nThe harness and the arbiter sit outside the agent. No LLM judge and no agent can change the outcome or fit the work to pass.\n\n\n\nTwo kinds of jobs:\n\n\\- Deterministic, for repos: change code (tests pass, the linter is quiet, the build is clean), or review a branch against main.\n\n\\- Rubric, for pages, files and sheets: verify, cite and summarize under your rules. Every fact is quoted from its saved source, and each list item is checked against a shape, like a Pydantic model (the right fields and types).\n\n\n\nHow you write a job: a numbered line is a step. A \\~ line under it is your rule for that step: what counts as success, or what it must never do.\n\n\n\nJob\n\n1 Find flights LAX to SFO on the page\n\n\\~ under $400\n\n\\~ nonstop only\n\n2 Write a short report of the best three\n\n\\~ at most 3 flights\n\n\n\nInputs\n\n1 flights: [https://www.example.com/flights?from=LAX&to=SFO](https://www.example.com/flights?from=LAX&to=SFO)\n\n\n\nEvery \\~ rule gets a code check, or an honest \"Not checked\" for you to judge. Here code checks the price and the count against the saved page.\n\n\n\nA repo job looks the same:\n\n\n\nJob\n\n1 Fix the lint errors in src/\n\n\\~ npm run lint exits clean\n\n\\~ every test still passes\n\n2 Add a doc comment to every exported function\n\n\\~ never change what a function does\n\n\n\nInputs\n\n1 repo: /home/you/projects/my-app\n\nDestination: src/\n\n\n\nHere the linter and the tests decide, and the agent can only write inside src/. \"Never change what a function does\" has no code check, so it's listed as Not checked for you.\n\n\n\nYour code stays safe: on a repo it works in its own git worktree, on a new branch, and never commits to main. You merge when you're happy. Plain files are copied first, so your originals are never touched.\n\n\n\nHonest limits: it's pre-1.0 and still changing. Words like \"short\" or \"best\" stay Not checked; you judge those.\n\n\n\nRuns on localhost: a panel on your own machine (127.0.0.1), with your files, caps and records kept there. Only the model calls leave it.\n\nLLM-agnostic: any Anthropic-style or OpenAI-compatible API. You pick the provider and model in Settings, with your own key and price (I mostly run it on DeepSeek).\n\n\n\nFree and open source (Apache-2.0).\n\nnpm install -g bareloop\n\n[https://github.com/hamr0/bareloop](https://github.com/hamr0/bareloop)",
+    "externalUrl": "https://i.redd.it/x4l3joag0c6i1.gif",
+    "developer": "Tight_Heron1730",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

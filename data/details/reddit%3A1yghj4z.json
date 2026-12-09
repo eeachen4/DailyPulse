@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yghj4z",
+  "sourceItemId": "1yghj4z",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yghj4z/i_made_my_coding_agents_state_merged_deployed/",
+  "detail": {
+    "longDescription": "Follow-up to my earlier posts about agents saying \"done\" when it isn't.\n\nSince Dec 4 every hand-in that touched code is supposed to end with a small claim block: tests, merged, deployed, live, each yes / no / n/a. A hook reads it and checks the claimed commit against main and the deploy log. Right now it only logs, it doesn't block.\n\nNumbers so far, 178 hand-ins after code edits:\n- 53 filled it completely\n- 24 filled it partly\n- 101 (57%) didn't write it at all\n- 6 contradicted themselves: 5 said \"live: yes\" on something not merged, 1 said \"live: yes\" with \"deployed: no\"\n\nThe plan was to switch the hook to blocking once fewer than 15% of hand-ins skip the block. At 57%, blocking now would stop more than half of all hand-ins, so that's not happening yet.\n\nWhat I'm unsure about: the format lives in the hand-in skill the session is supposed to load before it says done, and it still gets skipped more often than followed. My options are to block anyway and eat the friction, to make the hook print the empty template so the session only fills it in, or to have a second model fill the fields from the diff and the deploy log instead of trusting the agent.\n\nIf you've got agents filling a structured hand-off, which of these actually worked for you?",
+    "developer": "IndiBestEngineer",
+    "comments": 10,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

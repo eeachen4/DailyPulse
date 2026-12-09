@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygk9ty",
+  "sourceItemId": "1ygk9ty",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ygk9ty/a_4week_honeypot_of_misconfigured/",
+  "detail": {
+    "longDescription": "Vectoral published results from a network of decoy LLM servers made to look like open, unauthenticated LiteLLM, vLLM and Ollama endpoints. Over four weeks from late October they logged 426,832 requests from 11,312 IPs. The first malicious request showed up within about 5 hours.\n\nWhat stood out to me is how little of it was about the model itself. Roughly 76% was inventory and recon: model lists, version checks, health checks. 7.5% was hunting for .env files, .git/config and cloud credentials. Only about 6% of addresses ever asked a model to generate anything, and jailbreak attempts came from around 33 IPs.\n\nThe parts that seem more relevant for anyone self-hosting: about 2,161 requests probed for internal MCP or agent tool servers, some callers used Ollama's unauthenticated management routes to try to create a model from files like /etc/shadow, and a few tried to swap out the model being served. The writeup points out that if someone controls the responses, they can change tool calls that reach client or developer machines.\n\nSo the realistic threat to an exposed box looks less like prompt injection and more like credential theft plus a poisoned model behind an endpoint people already trust.\n\nFor those running local or team inference servers, do you put auth in front of the management routes separately from inference, and do you verify which model is actually answering (hash, version pin, canary prompt), or do you trust whatever the endpoint reports?",
+    "developer": "Dedap85",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

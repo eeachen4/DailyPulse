@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80020904",
+  "sourceItemId": "80020904",
+  "sourceUrl": "https://stackoverflow.com/questions/80020904/how-to-apply-a-fade-animation-line-by-line-inside-a-div",
+  "detail": {
+    "longDescription": "My idea is to have the text fade out line by line, but as an animation (there is limited time to read the text). I saw you could do that by separating each line manually in the HTML page, but I'm trying to get a way to apply this to a whole div, because I plan on having a long piece of text (like an article). I am trying currently to have each line of the div fade one by one (with the \"stagger\" attribute?). However, when I run the code, the text fades on the whole div. Is there a way to write it so that it recognizes different lines of text in a div? I'm not sure whether it is possible only using CSS or if I should use JavaScript (in which case I have no idea where to begin). .fade-text { font-size: 18px; font-weight: bold; font-family: Arial, Helvetica, sans-serif; width: 150px; height:auto; } @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } } .fadeOut { --duration: 10s; --stagger: 3s; --i: 0; will-change: opacity; /*pour rendre l'animation plus fluide*/ animation: fadeOut var(--duration) ease-in; animation-delay: calc(var(--i) * var(--stagger)); /* calculer l'écart entre chaque ligne*/ animation-fill-mode: forwards; /* garde l'opacité à 0 une fois terminé */ } .fadeLine { display:block; } .fadeWord { display: inline-block; } <body> <div class=\"fade-text fadeOut\">This is just text as a way to test out the code.</div> </body>",
+    "developer": "Isidore Ducasse",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "277"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

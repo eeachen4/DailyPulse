@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yg75a2",
+  "sourceItemId": "1yg75a2",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yg75a2/launched_naati_apache20_dropin_memorysafe_nginx/",
+  "detail": {
+    "longDescription": "*(Disclosure: We built naati as Apache-2.0 open source, alongside naati Enterprise 1.0 with an in-process Sentinel AI WAF, FIPS 140-3 mode, strict multi-tenant isolation, and 624 bytes of app RAM per live TLS 1.3 connection.)*\n\nIf you run NGINX across Kubernetes clusters or high-density edge nodes, keeping `nginx.conf` while dropping C memory-safety CVEs and cutting memory overhead usually means a multi-month migration to Envoy or Caddy.\n\nWe just released **naati** (Apache-2.0), a clean-room, memory-safe drop-in replacement for NGINX 1.x that reads your existing `nginx.conf`, supports `nginx -t` / `nginx -s reload` / `SIGHUP`, and ships standard + non-root (`:unprivileged`, UID 101, port 8080) container images:\n\n```diff\n- FROM nginx:1.26\n+ FROM ghcr.io/malotho/naati:latest\n```\n\n**Why ops teams might care:**\n- **Memory density:** On independent 64-core HttpArena stress tests, naati holds **197 to 586 MiB** across all 11 shared workloads vs NGINX 1.31.4's **3.5 to 3.8 GiB** (6x to 18x lower RAM), letting you pack pods tighter.\n- **Throughput and tail latency:** Beats NGINX 1.31.4 on all 11 shared tests (65.6% higher overall score; 4.35x faster on HTTP/2 baseline; 3.35x faster on HTTP/3 static) with lower p99 latency on 10 of 11 tests.\n- **Safe cert/config reloads:** `SIGHUP` validates the full config before touching live traffic and rolls back cleanly without leaking memory or dropping active connections if a cert or config is broken.\n- **Streaming & caching built in:** Unbuffered HTTP/2, gRPC, and SSE/LLM streaming (`proxy_request_buffering off`), built-in `brotli_static` across H1/H2/H3, and crash-resilient `proxy_cache`.\n\n**Honest limitations today:** Linux only (x86-64/ARM64), no OpenResty/Lua or dynamic C `load_module`, IPv4-only backend upstreams/QUIC listeners for now, and no live in-place binary swap yet.\n\n- Launch post & full benchmark tables: https://naati.hashnode.dev/naati-product-launch\n- GitHub (Apache-2.0): https://github.com/malotho/naati\n- Independent HttpArena results: https://http-arena.com/frameworks/naati/\n\nCurious what NGINX features your clusters rely on most (Lua, specific dynamic modules, Ingress annotations, etc.) that we should prioritize.",
+    "developer": "malotho",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

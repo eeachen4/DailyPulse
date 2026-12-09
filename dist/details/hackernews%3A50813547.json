@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50813547",
+  "sourceItemId": "50813547",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50813547",
+  "detail": {
+    "longDescription": "I&#x27;ve been using a combination of agents to try different ideas and flows. This game entirely written by an Agent but it wasn&#x27;t either one-shotted nor untested, it was quite a bit of usual feature mapping and development in independent phases, and then playing both desktop and mobile to try to get to a fun, usable quick game to fill 2&#x2F;3 min gaps. Currently it&#x27;s a standalone podman quadlet running on a vps, behind caddy, with subdomain routing. The process, was a sequence of me doing: - explaining the game idea, requesting a standalone index.html to test it, the agent was free to choose whatever frameworks&#x2F;libraries, with the notion that we might want to convert to godot later on and that it had to ultimately support multiplayer, he picked three.js. Built a simulator, with basic AI, basic commands and a basic track to solve for the game idea. - The brass track and first prototype - Then the first iteration on the track, objects, obstacles, boosts, etc - I validated the game play then asked to move to a sturdier distribution&#x2F;production system to allow leaderboards and multiplayer, he chose Nodejs, I let it choose it because I wanted to continue testing&#x2F;iterating more than a deployment ready solution - Prepared a possible docker image to use in a podman deployment (on a server already ready to run it) - Create the second track type, neon - Iterations, allow the player to cycle through the 2 tracks - Create the third track, the steam punk forest like - Iterations, designs, and discuss moving the code to erlang - it suggested gleam for the engine because it supports targeting js when I asked it if he could write an abstract intermediate format for the tracks layout that the server and clients could use - Benchmarks - 200 active &quot;tracks&quot; running in parallel&#x2F;concurrently, nodejs 40% cpu usage, 250mb memory , dropped frames, erlang 60% cpu usage, 100mb memory footprint, 0 dropped frames - since as the core count increases erlang further get better comparatively we moved the code to erlang, much smaller images, podman&#x2F;dockerfiles built in less than 10secs once cached for updates, zip, unzip, build, restart the quadlet. - It then wrote a byte by byte comparison for the engine resolution between plain js&#x2F;nodejs and gleam, until they agreed, 0 variance on the existing tracks - Leaderboards and cycle tracks, iterations on the game play modes - Mobile first attempt - Iterations on mobile and other details, shorts cuts, menus, final polishing of the UI for desktop - Random daily track generation - you can play it under the daily track - creates a slightly bigger track than the 3 existing static ones, with randomised sections and placements then plays hundreds of laps on it with ai bots, figures sections that cause crashes too often, finishing times, etc compares it against the 3 static tracks plus the seven last tracks so it&#x27;s different enough in layout and generates a playable track for the next day. - Mobile version with different movement controls after trying it out in real smartphones - Translation into a 2nd language, all handled by it. - Finishing touches. On the roadmap, client proactive predictions since the game is quite linear, the client can optimistically draw ahead. Final change websockets to binary protocol. It all plays through the server except the solo mode. To play against other humans you need to wait until at least another player is online. This was not a single shot, nor am I claiming it&#x27;s amazing as a game, but I&#x27;m quite impressed by what Opus cooked with a relatively short time frame (2 days) and how it solve my requests. If you like incrementals I also did https:&#x2F;&#x2F;rift.aethersummon.com a couple weeks ago, much like this process. Ignoring the grave security matters of building software like this, it seems to me that such a flow (if kept either open&#x2F;cheap enough and guaranteed to be kept that way) is quite empowering to bringing ideas to &quot;life&quot;. What do you think?",
+    "externalUrl": "https://flyrun.aethersummon.com/",
+    "developer": "hnedeotes",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}
