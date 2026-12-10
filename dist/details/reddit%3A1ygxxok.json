@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygxxok",
+  "sourceItemId": "1ygxxok",
+  "sourceUrl": "https://www.reddit.com/r/software/comments/1ygxxok/i_created_bwtidy_to_tidy_up_my_bitwarden_vault/",
+  "detail": {
+    "longDescription": "Hi!\n\nThe official Bitwarden software is all right. But I do find it lacking in helping me to use consistent item shapes and detecting duplicates. I wanted a view which is more like a spreadsheet with all fields as columns. It resulted in [bwtidy](https://github.com/tnek213/bwtidy) which is free software meant to run in a Docker container.\n\nWhile I work as a developer this was an experiment in letting AI agents do the coding. I mostly use Anthropic's models but also OpenAI's. It's something I am open with as it might turn off a lot of users. I've shifted my stance a bit during the project and I'd argue that it's secure. I can confidently say that the insight into weird edge cases that the agents provided was out of my reach as a single developer. It's currently in beta and I'll move it out of beta when I've split up the code more and deep dived into the critical security related parts.\n\nThe experiment includes trying to make the best software I can where agents do most of the work. It has meant that I have developed it over hundreds of prompts and guided it related to the parts I think are most crucial. For the [docs](https://tnek213.github.io/bwtidy/) it means I directed it to use the [Diátaxis framework](https://diataxis.fr/) and that I gave as much feedback for the documentation as for the code.\n\nHere are some security guard rails I actively pursued:\n\n* The software is meant to run in a Docker container. It means that I could utilize Linux security and that each worker runs with its own real Linux user. Requests go through a thin gateway which must run as root, but then the actual worker, which is the main application, runs and writes as its own Linux user. It means that one worker can't access the files of another worker.\n* The software uses the bw cli command (with serve as argument) from Bitwarden, to make sure its security and ability to follow the protocols are preserved. It runs as the worker user id as well.\n* As the software runs in a container it can be prohibited from making any other network calls than to your server (self hosted or Bitwardens). It relies on Docker security so it's not something that can be circumvented from inside the software.\n* All commits are signed and the software is open source. The image on Docker Hub is guaranteed to be based on the actual commit present in GitHub. It's impossible to inject something bad in it which is not public in the repository.\n* A lot of external code scanning is done to both the GitHub repository and the Docker Hub image.\n* Your master password is needed. It's never stored anywhere except in volatile memory, so it's never writte to disk at all.\n* Before each operation a backup is made of your vault. The backup is a normal zip file encrypted with [age](https://github.com/FiloSottile/age) using your master password. The zip contains a restore script which can be run using Python without requiring bwtidy.\n\nMore:\n\n* It's appreciated if someone wants to help out. The help can be looking through the code for any problems and raising them, or fixing any bugs or adding features. I don't plan to add a lot of more features and instead improve and fix any bugs. But of course, if there are features a lot of people would benefit from we'll add those. Your help could also just be to use it and let me know that [it works for you](https://github.com/tnek213/bwtidy/discussions/16).\n* There is a [demo available where you can try it out](https://79.76.52.30/demo). It can't connect to any other vault than the demo vault, so it's just for testing it. As the software runs these separate processes for isolation it doesn't scale well to many concurrent users. On my limited home server that means I put a max of 6 concurrent users of the demo. If you want to try it out and it's full, please revisit in an hour or so.",
+    "externalUrl": "https://github.com/tnek213/bwtidy",
+    "developer": "gofikadags",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "github.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

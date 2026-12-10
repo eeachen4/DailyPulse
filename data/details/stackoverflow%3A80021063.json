@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80021063",
+  "sourceItemId": "80021063",
+  "sourceUrl": "https://stackoverflow.com/questions/80021063/why-does-pd-coldate-max-pd-coldate-return-notimplemented-in-dat",
+  "detail": {
+    "longDescription": "In pandas 3.x, I am using the new pd.col() expression syntax inside DataFrame.assign() to calculate the time difference between the latest date in a column and each row's date. Minimal Reproducible Example import pandas as pd df = pd.DataFrame( {\"date\": pd.to_datetime([\"2013-01-01\", \"2013-01-02\", \"2013-01-03\"])} ) # Produces `NotImplemented` in every row out = df.assign(time_since_last_date=pd.col(\"date\").max() - pd.col(\"date\")) print(out) Actual output: date time_since_last_date 0 2013-01-01 NotImplemented 1 2013-01-02 NotImplemented 2 2013-01-03 NotImplemented Expected output (which I get if I switch to lambda or .rsub() ): df.assign(time_since_last_date=lambda x: x[\"date\"].max() - x[\"date\"]) # or: df.assign(time_since_last_date=pd.col(\"date\").rsub(pd.col(\"date\").max())) date time_since_last_date 0 2013-01-01 2 days 1 2013-01-02 1 days 2 2013-01-03 0 days Question Why does pd.col(\"date\").max() - pd.col(\"date\") populate the column with NotImplemented instead of delegating to Series.__rsub__ , while the equivalent lambda works? Is this an intentional limitation of pd.col() expressions or a bug in pandas? (Environment: Python 3.12.11)",
+    "developer": "Rishav Dhariwal",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "5"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "218"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

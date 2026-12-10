@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygxdmt",
+  "sourceItemId": "1ygxdmt",
+  "sourceUrl": "https://www.reddit.com/r/LangChain/comments/1ygxdmt/stopping_a_looping_agent_before_its_next_tool/",
+  "detail": {
+    "longDescription": "We kept hitting agents that called the same search tool over and over, or ran up a big bill on one task. Tracing showed us afterwards, but by then it had already happened.  \nSo we built a check that runs before each call. You wrap the run in @`govern`, set a policy like “max 3 tool calls per run” in the app, and the 4th call raises `AgentBlockedError` before the tool is called. Other policies cap spend in USD, block a named tool, or hold a refund for a person to approve. You can change limits without redeploying.  \nTracing is OpenTelemetry, so spans can go to Jaeger, Tempo or SigNoz instead of our app. There’s a LangChain integration guide: [https://traccia.ai/docs/integrations/langchain/](https://traccia.ai/docs/integrations/langchain/)  \nThe SDK is Apache 2.0 and tracing needs no account. Policies need a free account.  \n[https://github.com/traccia-ai/traccia-py](https://github.com/traccia-ai/traccia-py)  \n\n\nHappy to answer questions. We’d really like to know which limits you’ve had to hand-code into your own agents.",
+    "developer": "EstablishmentAgile19",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LangChain"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

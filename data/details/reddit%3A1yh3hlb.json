@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yh3hlb",
+  "sourceItemId": "1yh3hlb",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yh3hlb/why_we_stopped_thinking_about_agent_pricing_per/",
+  "detail": {
+    "longDescription": "Most AI agent platforms pass provider token billing through to users with a markup. It is easy to meter, but it puts a quiet conflict of interest right at the center of the harness.\n\nTo be clear on the two units:\n\n- A **token** is a small chunk of text the model reads or writes (roughly three-quarters of a word, or pieces of JSON and code). Because LLMs are stateless across calls, every turn re-sends the entire active context—system prompt, tool schemas, prior messages, and raw tool outputs—and re-bills all of it as the conversation grows.\n- An **LLM run** is one model invocation step inside the agent harness loop: pass active context to the model, let it choose a reply or tool call, execute the tool, append the output, and call the model again until the task completes (plus occasional background passes like compaction or memory consolidation).\n\nWhen a platform bills per token, context bloat grows revenue. If an API tool dumps 40 KB of raw JSON into history, or forty unused tool schemas sit in the system prompt, the user pays more and the platform makes more. There is no financial pull to build history compaction, scratchpad spilling, lazy skill loading, or prompt caching. Worse, tokens are a broken abstraction for normal users—context management should be the harness's job, not the customer's.\n\nThe obvious pushback to per-run pricing is: doesn't that just swap one bad incentive for another, encouraging the harness to take more tool-call steps?\n\nIn practice, latency closes that loophole. Token bloat is invisible while you chat; a thread carrying 120,000 tokens of stale history answers normally until the bill hits. Extra LLM runs immediately add seconds of wait time. An agent that takes six steps for a two-step task feels slow and broken right away, so UX naturally pushes run count down.\n\nThe catch is unit economics: if the platform eats the token cost inside every run, you cannot allow unbounded sessions. We had to engineer the harness around one rule—there is no long conversation:\n\n1. **Automated compaction** continuously compresses settled turns into short summaries so context stays bounded.\n2. **Background memory consolidation (\"dreaming\")** trades an occasional background run during compaction to distill durable facts into a small learned memory block while letting raw logs roll off.\n3. **Scratchpad spilling** offloads oversized tool outputs out of active context so the model reads only the slices it needs.\n4. **Lazy skill loading** hydrates skills and tool schemas on demand (using lightweight Safescript `@uri/safescript` tools—a sandboxed functional language with statically verified host and secret capability signatures and zero VM overhead) and drops them when the topic shifts.\n5. **Prompt caching** keeps prefixes stable so repeated runs hit provider caches.\n6. **Cheap and zero-run triage** handles noisy inbound webhooks outside the main loop: deterministic Safescript webhooks run at 0 runs, and lightweight decision models handle classification and routing at 20 checks per run.\n\nCurious how other teams building agent harnesses are handling pricing—are you passing raw tokens through, capping context per seat, or pricing per step/task?",
+    "developer": "uriwa",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

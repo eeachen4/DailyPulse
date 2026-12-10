@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80021122",
+  "sourceItemId": "80021122",
+  "sourceUrl": "https://stackoverflow.com/questions/80021122/how-to-mark-individual-prompt-messages-as-system",
+  "detail": {
+    "longDescription": "I'm building both an MCP server (Python, FastMCP ) and the client that consumes it, so I control both ends. The server exposes prompts via prompts/list / prompts/get . A single prompt needs to return a mix of messages: some that my client should promote into the system prompt, and some that should stay as normal conversation turns. In the 2025-06-18 spec, PromptMessage.role is limited to \"user\" | \"assistant\" , and PromptMessage has no _meta field, only role and content . So there's no standard way to say \"this message is system-level\". Here is my current server: from fastmcp import FastMCP from fastmcp.prompts.prompt import Message mcp = FastMCP(\"review-server\") @mcp.prompt def code_review(diff: str) -> list[Message]: \"\"\"Code review prompt\"\"\" return [ Message(\"You are a strict code reviewer. Only reply in JSON.\", role=\"user\"), Message(f\"Review this diff:\\n{diff}\", role=\"user\"), ] if __name__ == \"__main__\": mcp.run() And my client: import asyncio from fastmcp import Client async def main(): async with Client(\"server.py\") as client: result = await client.get_prompt(\"code_review\", {\"diff\": \"...\"}) for m in result.messages: print(m.role, m.content.text) asyncio.run(main()) The first message should end up in the system prompt on the client side; the second should be a regular user turn. Right now both arrive as role=\"user\" and there is nothing to distinguish them. What I've considered Option A: _meta at the prompt level (message indices), using FastMCP's meta argument on the decorator: @mcp.prompt(meta={\"myapp/systemMessageIndices\": [0]}) def code_review(diff: str) -> list[Message]: ... The drawback is that this ends up on the prompt definition in prompts/list , not in the prompts/get result, and it breaks if the number or order of messages varies with the arguments. Option B: _meta on the content block: from mcp.types import PromptMessage, TextContent @mcp.prompt def code_review(diff: str) -> list[PromptMessage]: return [ PromptMessage( role=\"user\", content=TextContent( type=\"text\", text=\"You are a strict code reviewer. Only reply in JSON.\", _meta={\"myapp/role\": \"system\"}, ), ), PromptMessage( role=\"user\", content=TextContent(type=\"text\", text=f\"Review this diff:\\n{diff}\"), ), ] Client side: result = await client.get_prompt(\"code_review\", {\"diff\": diff}) def is_system(m) -> bool: return (m.content.meta or {}).get(\"myapp/role\") == \"system\" system = [m.content.text for m in result.messages if is_system(m)] turns = [m for m in result.messages if not is_system(m)]",
+    "developer": "invalid syntax",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "3"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "145"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

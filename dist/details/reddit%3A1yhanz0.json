@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhanz0",
+  "sourceItemId": "1yhanz0",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yhanz0/when_coding_agents_tune_an_llm_serving_stack_the/",
+  "detail": {
+    "longDescription": "Disclosure up front: I work at a2sys, the team that wrote this. Sharing it as an engineering writeup and paper.\n\n**Setup**\n\nAn orchestrator agent and up to eight coder agents optimize a vLLM deployment: serving config (parallelism, batching limits, KV cache capacity), the engine's scheduler, and model-specific GPU kernels. A change that helps at one load can hurt at another, so every change has to be benchmarked end to end across concurrency levels.\n\n**Where the time went in the original loop (GLM-5.3-Flash, 8×H100, 24 h)**\n\n* One candidate's benchmark over five concurrency levels took 1.3 h. 59% of that was starting the engine, warming it up and starting the load client. Only 34% was measurement.\n* Per candidate, a coder agent wrote code for 36 min, checked correctness for 21 min, then sat idle for 449 min. That is 89% of its time, because every candidate waits for the same GPUs.\n* 11 of the 17 candidates that reached the GPUs were rejected or failed, and those 11 took up 11.3 h of GPU time.\n\n**What changed**\n\n* A serving simulator (A2Sim) running on CPUs scores each candidate at every concurrency level in about 1.5 min. The candidate is kept or dropped on that prediction.\n* The GPUs only run the kept candidates, applied together as a batch, to check that the predicted gains hold on real hardware. The gap between prediction and measurement is used to recalibrate the simulator.\n* What makes this workable: the agent that changes the real system also changes the simulator. A config change is just a new simulator input, a new kernel adds its profiled latencies to a kernel latency database, and an engine change (scheduling or KV cache policy) is ported into the simulator's engine model. Without that, the simulator would keep modeling a system that no longer exists.\n* The simulator also produces the diagnosis the orchestrator needs to pick the next candidates (per-kernel latency breakdown, KV cache usage, preemptions), so a coder gets its next task right away instead of waiting on a GPU run.\n\n**Results (self-reported, 24 h per run, AgentX agentic-coding workload)**\n\n* Time to reach the best per-GPU throughput the original loop got in 24 h, at concurrency 32: 1.7x to 15.1x shorter depending on the model, 4.3x geometric mean. Models: GLM-5.3-Flash, DeepSeek-V4.1-Flash, Qwen3.8-Flash-Next, MiniMax-M3.1-Flash.\n* GLM-5.3-Flash, same 24 h: 79 candidates judged instead of 17, 41 accepted instead of 6. GPU time per candidate was 0.23 h instead of 1.2 h.\n* After 24 h at concurrency 32: gains of 1.12x to 1.52x in per-GPU throughput and 1.26x to 1.77x in interactivity.\n* No accuracy drop on GSM8K and MMLU for the optimized deployments.\n\n**Limits**\n\n* The simulator does not model host-side overhead (CPU time spent on request scheduling and kernel launches). Candidates of that kind bypass it and go straight to the GPUs. On GLM-5.3-Flash, 6 candidates went that route, 4 were accepted, and together they made up 42% of that run's throughput gain. So the simulator is not the whole story.\n* All of this is on one server type (8×H100), one engine (vLLM) and one workload. The comparison is against the team's own loop with the same agents, not a third-party system.\n* No code or simulator release is linked from the post. It is a method writeup plus a paper.\n\nThe part that probably carries over to other agent setups: if your loop has an expensive evaluation step, time every stage before assuming the code generation is what is slow.\n\nBlog: [a2sys.ai/blog/a2optimizer-accelerating-time-to-efficiency](https://a2sys.ai/blog/a2optimizer-accelerating-time-to-efficiency/)\n\nPaper: [arxiv.org/abs/2611.36831](https://arxiv.org/abs/2611.36831)",
+    "externalUrl": "https://a2sys.ai/blog/a2optimizer-accelerating-time-to-efficiency/",
+    "developer": "Traditional-Lab-288",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "a2sys.ai"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

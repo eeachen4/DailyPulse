@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50823351",
+  "sourceItemId": "50823351",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50823351",
+  "detail": {
+    "longDescription": "Hi HN, I built Decypher Hunt because existing SAST tools (like CodeQL and Semgrep) either drown Java teams in false positives or completely miss cross-module architectural bugs—like servlet filter bypasses and framework-wiring flaws—while throwing raw LLMs at large codebases gets expensive and noisy fast. Instead of regex rules or unconstrained LLM grep loops, Decypher Hunt compiles JVM projects into a bytecode-level Code Property Graph (CPG) to deterministically map entrypoints, framework wiring, and cross-module dataflow paths first. It then runs a multi-stage neuro-symbolic pipeline over pruned subgraphs—filtering out unreachable paths and verifying high-confidence candidates with isolated PoC tests before surfacing a report. Everything runs locally&#x2F;BYOK so source code never leaves your environment. To test it on real-world production Java codebases rather than toy benchmarks, I ran it across ~10 established open-source repositories. Our first vendor-confirmed CVE out of embargo is now live on NVD (CVSS 7.5 High, pre-auth WEB-INF disclosure in Apache OFBiz): https:&#x2F;&#x2F;nvd.nist.gov&#x2F;vuln&#x2F;detail&#x2F;CVE-2026-134928 — with several additional High&#x2F;Critical advisories currently in coordinated disclosure. Interactive demo of the report&#x2F;graph experience: https:&#x2F;&#x2F;neuvem.io&#x2F;demo&#x2F; I&#x27;d love brutally honest feedback on the architecture, the report signal, or where SAST breaks down in your own Java&#x2F;Spring stacks. If anyone wants to test it locally on a private repo, happy to connect.",
+    "externalUrl": "https://neuvem.io/demo/",
+    "developer": "decancode",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "1"
+      }
+    ]
+  }
+}

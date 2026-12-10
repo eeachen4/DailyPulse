@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhfsli",
+  "sourceItemId": "1yhfsli",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yhfsli/qwen_4_inconsistency/",
+  "detail": {
+    "longDescription": "Just gave Qwen4 the following prompt:\n\n“Build a photorealistic voxel-based deep-ocean submarine exploration simulator that runs in the browser, played from a first-person perspective inside the submarine.\n\nYou control a small exploration submarine in a vast voxel ocean, looking out through the cockpit canopy and portholes as you descend. The world must feel alive, dense, and believable: procedurally generated seascapes (abyssal plains, ridges, trenches, hydrothermal vents, shipwrecks, kelp forests), volumetric light shafts piercing from the surface, bioluminescent drift, particulate matter in the water, fog that scales with depth, caustics, and sound.\n\nInclude a camera toggle: press a key to switch between first-person (inside the cockpit, looking out) and third-person (seeing the submarine from outside). Both views must feel complete and polished.\n\nPopulate the ocean with original high-quality voxel creatures — from delicate drifting jellies to enormous leviathans — each with distinct silhouettes, animation, behavior, and glow. The creatures are the soul of this simulation: give them real personality.\n\nThe submarine should feel physical and tactile: sonar pings, floodlights that cut through darkness, pressure, bubbles, thrusters stirring up sediment, a HUD that fits the mood.\n\nPrioritize atmosphere above all: lighting, texture richness, and creature quality are what make this world convincing. Every visual decision should serve the feeling of exploring a beautiful, alien, dangerous ocean from within the vessel.\n\nHow you build it, what the world looks like, and what lives in the depths is up to you. Surprise us.”\n\nThe initial idea was to ask the same to 3.8 FN and DSv4.1 once done, but as I started noticing some issues I decided to make more runs.    \nSame prompt, same effort level and same harness. \n\nThe inconsistency is really something else. Feels like totally different models from run to run, providing totally different results achieved by totally different approaches.   \n\nFirst time it finished in 1.30h with a very nice and simple result.    \n\nThen second run lasted 6 hours, took incredible care of all the creatures yet past 300k context started screwing over the hull of the submarine, and added some terrible distortion effect that would deform everything inside and outside the hull.  \nTried again a third run, this time it took just 50 minutes and it decided to make a 4k lines HTML file and some js support scripts relatively small. Literally the opposite of the previous runs, where it was instead working on a clean and well structured code base. The hull in this run was amazing, all glass, and the controls of the submarine much smoother (felt like the seamoth of Subnautica). Yet it forgot completely to render the ground terrain.  \nNow I am running one very last attempt and will provide the results.\n\nI am running Q8 at 100t/s decode speed and 1M context, it genuinely feels like hit or miss even with the same exact setup and prompt.  \nStill a huge step forward compared to 3.6 35BA3B, but there is something off with the inconsistency.\n\nI will share screenshots of only the very last run once it finishes as it’s just way too chaotic to start adding over and over results that are so differents from run to run.\n\nDid anyone else experience this inconsistency, both in methodology as well as results?   \n\nWhat’s going on here?",
+    "developer": "Numerous-Ad6217",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

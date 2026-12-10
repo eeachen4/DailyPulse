@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhf4x5",
+  "sourceItemId": "1yhf4x5",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yhf4x5/researchtooling_automating_ml_experiments_across/",
+  "detail": {
+    "longDescription": "\n\nI'm wrapping up my PhD in deep RL and want to share the setup a colleague and I used to run our experiments. We've tinkered with this since the start of the year. Since the summer, we've gotten it to work robustly. Our goal was to use AI tools to automate the annoying parts of research and still do the important parts ourselves. We used Claude Code, but the design should be portable to other agent setups without much work\n\nAs a PhD student in Europe, I had access to enough compute, but I struggled to manage it. My compute was distributed over several SLURM clusters, each set up differently. For example, some billed node-hours, others GPU-hours, and some had strict time limits. I often made mistakes submitting jobs by hand.\n\nCore design decisions:\n\n\\- Nothing runs on the login node. Admins are rightfully strict about that.\n\n\\- No `/loop` because it’s too context- and usage-inefficient. A Python process on a local machine checks the clusters over SSH, resubmits preempted jobs, and applies scripted fixes. It never changes a hyperparameter.  \nExamples: Preempted jobs get resubmitted automatically. Once, some nodes in a cluster were unexpectedly slow. The process escalated this to the supervisor agent, which resubmitted the jobs excluding those nodes.\n\n\\- The agent plans sweeps and diagnoses crashes that need reasoning. Every launch and cancellation requires manual approval. \n\nThere is also an `htop`\\-like CLI that shows jobs, free GPUs, and remaining budget across clusters.\n\nSince June, I've run about 15,000 GPU jobs on eight clusters with it. The longest sweep took 21 days.\n\nCode (MIT): [https://github.com/research-tooling](https://github.com/research-tooling)\n\nHope it helps some people out. Feel free to ask questions in the comments.",
+    "developer": "timo_kk",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

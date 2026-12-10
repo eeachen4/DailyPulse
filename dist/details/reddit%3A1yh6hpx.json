@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yh6hpx",
+  "sourceItemId": "1yh6hpx",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yh6hpx/packed_openais_math_repo_into_4_clean_parquet/",
+  "detail": {
+    "longDescription": "I packed OpenAI's Apache-2.0 `openai/math` repo (commit `231fff3d`) into a 4-config Parquet dataset on HF so you don't have to scrape the raw directory tree or manually strip out the withdrawn papers. I run Omega Factory and we built this with GotContext.\n\n* HF repo: https://huggingface.co/datasets/Omega-Factory/openai-math-dec2026-verified\n* QA report (0/16 defects): https://huggingface.co/datasets/Omega-Factory/openai-math-dec2026-verified/blob/main/QA_REPORT.json\n\n| Config | Rows | Shards | Size | Notes |\n|---|---:|---:|---:|---|\n| `sft_pairs` (default) | 1,239 | 2 | 36.8 MiB | 689 LaTeX, 424 Lean 4 (2 over 400k chars dropped), 126 Python |\n| `manuscripts` | 764 | 3 | 91.0 MiB | 3 withdrawn removed; 28 superseded kept with `is_superseded=True` |\n| `lean_challenges` | 426 | 1 | 2.2 MiB | Standalone ComparatorChallenges targets + solutions |\n| `lean_modules` | 191,168 | 25 | 364.0 MiB | Lean 4.34.1 + Mathlib `d13f23b7` corpus |\n\n    from datasets import load_dataset\n\n    sft = load_dataset(\"Omega-Factory/openai-math-dec2026-verified\", \"sft_pairs\", split=\"train\")\n    modules = load_dataset(\"Omega-Factory/openai-math-dec2026-verified\", \"lean_modules\", split=\"train\", streaming=True)\n\nJust a heads up on scope. The Lean filtering on `sft_pairs` is lexical only (checks for sorry, admit, custom axiom, native_decide, unsafe), so if you're using this for RLVR you still need to run `lake build` on `leanprover/lean4:v4.34.1` for real kernel checks. Also same caveat OpenAI had on the source repo, the unformalized LaTeX drafts are raw research data, not peer reviewed papers.\n\nSHA256SUMS, BUILD_MANIFEST, and `QA_REPORT.json` are all in the repo if you want to audit what got excluded. Let me know if anything looks off or if another split format would be more useful.",
+    "developer": "jhollingsworth4137",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

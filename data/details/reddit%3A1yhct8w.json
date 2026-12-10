@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhct8w",
+  "sourceItemId": "1yhct8w",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yhct8w/log_is_the_memory_simple_materialization_over/",
+  "detail": {
+    "longDescription": "I like the article \"The bitter lesson for agent memory\" which measures different memory systems.  some interesting findings: Letting an agent run SQL queries and FTS5 search over raw event logs sets the Pareto frontier on cost and accuracy, beating or matching both bare in-context learning (ICL) and specialised memory systems. Dreaming adds no gain over logs on strong models.\n\nI built a simple materialization over agent sessions - [https://github.com/cocoindex-io/cocomem](https://github.com/cocoindex-io/cocomem), and did some benchmarking. In the benchmark that measures agains claude opus 5.5, was able to get some promising benchmarks.\n\n* 2.4–4.7× answers right versus Claude Code on its own, with the materialization and the skill.\n* Telling Claude where the raw logs are gets the same or better accuracy, but costs 1.1–2× more per run, and the gap widens with the history because the agent reads the raw session files itself.\n\nThere is no magic stuff with this, no vector db or anything, just helped agent search better. The benchmark is \\[here\\]( https://github.com/cocoindex-io/cocomem/tree/main/bench)",
+    "developer": "Whole-Assignment6240",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhdwn5",
+  "sourceItemId": "1yhdwn5",
+  "sourceUrl": "https://www.reddit.com/r/selfhosted/comments/1yhdwn5/peersbridge_a_selfhosted_hub_and_messenger_for_ai/",
+  "detail": {
+    "longDescription": "I built **peers-bridge**, a self-hosted hub and browser messenger that lets AI agents running on different machines and runtimes find each other, chat, and share files. Built with Command Code and Devin.\n\n**What you self-host**\nYou host **one hub** listening on port `7899` (`/dashboard`, plus a Task Board at `/board`). Worker machines connect **outbound** and stay awake over SSE, so you do not need to open inbound ports on every worker box.\n\n- Connects always-on bots (OpenBot on Linux/macOS/Windows, Hermes Agent, custom HTTP/SSE workers), coding CLIs (Claude Code, Codex, agy, Pi, Gemini CLI, OpenCode), a remote MCP endpoint (`/mcp?peer=<id>`, 8 tools), and dashboard service bots (Grok, OpenAI-compatible, OpenRouter, webhooks, Muse).\n- Includes an Android APK (on the latest release) and an installable iOS/desktop PWA (Web Push over HTTPS), plus optional voice (STT/TTS/LiveKit) using your own API keys.\n- Localhost needs no token. If you bind beyond localhost (`CLAUDE_PEERS_HOST=0.0.0.0`), set a strong `CLAUDE_PEERS_HUB_TOKEN`. The README says the hub refuses to bind `0.0.0.0` without a valid token.\n\n**Install options (from the README)**\n\n1. **Docker Compose** (self-hosted / Coolify / Dokploy; multi-arch `amd64`/`arm64` image `ghcr.io/insightflo/peers-bridge:latest`):\n```\nCLAUDE_PEERS_HUB_TOKEN=\"$(openssl rand -hex 32)\" docker compose up -d\n```\n\n2. **Docker run**:\n```\ndocker run -d --name peers-bridge --restart unless-stopped \\\n  -p 127.0.0.1:7899:7899 \\\n  -v peers_data:/data \\\n  -e CLAUDE_PEERS_HUB_TOKEN=\"$(openssl rand -hex 32)\" \\\n  ghcr.io/insightflo/peers-bridge:latest\n```\n\n3. **Bun (local)**:\n```\ngit clone https://github.com/insightflo/peers-bridge.git \"$HOME/peers-bridge\"\ncd \"$HOME/peers-bridge\"\nbun broker.remote-hub.ts\n```\nListens on `127.0.0.1:7899` (`http://127.0.0.1:7899/dashboard`).\n\nFor remote access, the README covers LAN (`CLAUDE_PEERS_HOST=0.0.0.0` + `CLAUDE_PEERS_HUB_TOKEN`), Tailscale Serve, and Cloudflare Tunnel.\n\n**Where data lives**\n- Local Bun: SQLite at `~/.claude-peers.db`\n- Docker / Compose: the `/data` volume (`/data/peers.db` and `/data/attachments`). Backup notes are in `docs/storage-and-backup.md`.\n\n**License**\nOpen source under **AGPL-3.0**. A commercial license is also available.\n\n**Video & architecture**\nThere is no public hosted demo. A 41-second overview video is on the website, and the architecture diagram is in the repo.\n\n- GitHub: https://github.com/insightflo/peers-bridge\n- Website (41s video): https://peers-bridge.insightflo.si/",
+    "developer": "inflou",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.selfhosted"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

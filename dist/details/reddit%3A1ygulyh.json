@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ygulyh",
+  "sourceItemId": "1ygulyh",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ygulyh/ditched_llm_for_a_classification_model_p/",
+  "detail": {
+    "longDescription": "**This is a reminder that LLMs can be overkill for simple classification tasks.**\n\nAt my startup, we were using an LLM to extract car features like brand, model, and version from JSONs and match them to a known set of car versions. The JSONs lacked a standard and kept changing: for some vehicles, the version name was in one key, and for others in another. A deterministic parser needed constant maintenance and bloated our codebase.\n\nWe followed the zeitgeist and decided to use LLMs to extract and match. However, we couldn't get above \\~82% precision.\n\nAfter a few days tweaking prompts, as a last resort I decided to train a TF-IDF vector with a multilayer perceptron, and the result was \\~95%, plus all the gains from a tiny model, like speed and cost.\n\nLLMs took over the field and made me almost wired to use them for every problem. Next time, climb up the complexity ladder: start simple and increment as needed, not the opposite.",
+    "developer": "KMarcio",
+    "comments": 19,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

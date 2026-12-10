@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yh6exu",
+  "sourceItemId": "1yh6exu",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yh6exu/which_of_your_requests_would_ultrafast_on_gpt61/",
+  "detail": {
+    "longDescription": "OpenAI's wording for the Ultrafast tier on GPT-6.1 Sol is that it reduces the time between generated output tokens. That's not the same as \"your request finishes faster\", and I think the gap is bigger than the name suggests.  \nA typical agent turn spends its time in a few places: waiting for the first token (queueing, prompt processing, reasoning before anything visible), token-to-token speed while it writes, tool calls where the model is just sitting on your code or some external API, and connection overhead between turns. Ultrafast is aimed at the second one only.  \nSo my guess is long outputs, like a big diff or a long report, are where it shows up. A classification call that returns ten tokens probably barely moves, and an agent loop that spends most of its wall-clock on a slow tool won't get faster either.  \nFrom the docs: you set it with service\\\\\\_tier: \"ultrafast\" in the Responses API, it has separate rate limits from Standard, it costs more, and OpenAI recommends WebSocket mode for tool-heavy agents since per-request network overhead can eat the gain. Data residency support differs between Sol and Astra too.  \nIf I were deciding, I'd log a week of real requests, split each into first-token time, generation time and tool wait, and only flip it on where generation is the big slice. Then compare cost per completed task, not cost per token. And if you reach Sol through a gateway instead of OpenAI directly, say OpenRouter, LiteLLM or gptprotoit's worth checking the docs on whether the tier gets passed through at all.  \nAnyone who's turned it on actually notice it outside long outputs?",
+    "developer": "Suresh935",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhg4af",
+  "sourceItemId": "1yhg4af",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yhg4af/one_agent_session_34m_input_tokens_87k_output_and/",
+  "detail": {
+    "longDescription": "We run a service in front of model calls, so this is our own traffic.\n\nOne agent session came out at 3.4M input tokens and 8.7k output. The output was 0.26% of the tokens and about 30% of the bill.\n\nIt stops being strange once you look at how the two lines price. Input was almost all cache reads, and those bill at the cheap tier. Output has no cache tier. It's billed once at the higher rate and never gets cheaper on the way back.\n\nAnd in a loop most of that output isn't prose. It's tool-call JSON and short reasoning hops, paid for on every turn.",
+    "developer": "MichelleZhao91",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

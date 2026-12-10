@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yh9fik",
+  "sourceItemId": "1yh9fik",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yh9fik/opensource_cli_that_finds_wasted_tokens_in_your/",
+  "detail": {
+    "longDescription": "Disclosure: I built this, it's free and MIT. It started as a joke (a Spotify Wrapped for coding agents) and the most useful part turned out to be the cut list.\n\nAgent Wrapped reads the local logs of Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Grok CLI, pi and oh-my-pi, then runs 6 spend checks priced at API list rates:\n- stale sessions that keep re-reading 100k+ tokens\n- cache cliffs, where you come back after the 5 min / 1 h TTL and pay to resend everything\n- small turns on your priciest model\n- setup context re-read every turn\n- polling subagents that already finished\n- skills and MCP servers you load but never use\n\nEach line comes with a dollar figure and one concrete action. Prices come from the LiteLLM price list, and unknown models are priced at $0 and listed rather than guessed. Cursor is the gap: it keeps no token counts on disk, so it only shows conversations and models.\n\nIt also does the fun stuff: a terminal story, a rule-based roast (no LLM call), 12 archetypes and 15 share cards.\n\n`npx ai-agent-wrapped` (Node 22+), `--demo` for fake data. Zero network requests, no account, no API key, `--redact` for prompts.\n\nBuilt with Fable as main orchestrator plus Claude, Codex, Gemini and Grok. TypeScript Bun monorepo, Ink, @napi-rs/canvas.\n\nRepo: https://github.com/luci-efe/agentwrapped\n\nWhich check would you add? I'm looking for the next waste pattern to detect.",
+    "developer": "fernandorramos",
+    "comments": 3,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

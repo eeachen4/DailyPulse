@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhdzwd",
+  "sourceItemId": "1yhdzwd",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yhdzwd/my_agent_took_a_different_path_this_run_worse_or/",
+  "detail": {
+    "longDescription": "Disclosure first, digline is my project (open source regression gate for LLM apps).\n\nThe question I kept hitting with agents: same input, one run the agent goes lookup → refund and the next lookup → ask → refund. Is that a regression or just the model being the model? Scoring the final answer doesn't tell you, and running each case once definitely doesn't.\n\nWhat I ended up doing in 1.6:\n\n* record a real multi-turn run once, then replay it at zero cost while you work on the checks\n* checks on the path itself, not only the answer. does it still wait for approval before refunding, does it still follow the declared order\n* each case runs K times, the noise floor comes from the suite's own samples, and the gate goes red only past that floor\n\nAlso fixed something that bit me: if the judge errored on every case, the run used to pass. Now it fails. A gate that can't judge anything shouldn't say green.\n\nNo hosted service, no telemetry, Apache 2.0. There's a full support-agent example in the repo if you want to poke at it, link in a comment.\n\n\n\nCurious how others draw the line here. When your agent takes a different but valid route, do you accept any route that ends right, or do you pin the order of the steps that matter?",
+    "developer": "alexpran",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

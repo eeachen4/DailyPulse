@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.13752",
+  "sourceItemId": "2612.13752",
+  "fetchedAt": "2026-12-10T11:33:01.568Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.13752",
+  "detail": {
+    "longDescription": "arXiv:2612.13752v1 Announce Type: new Abstract: Every quantized mixture-of-experts ships around one instinct: protect the router. Production checkpoints exempt the gate from quantization; calibration methods align quantized routing to the reference; quantizers are ranked by flip rate. We price this instinct with pre-registered verdicts across nine MoE families (485k tokens of production capture) and four models with full replay accounting (16B-48B, two gate mechanisms, two quantizers including a from-scratch GPTQ verified per-matrix). It fails everywhere. The certificate guarding routing invariance binds on 94-100% of production traffic and stays unusable after every sound tightening we construct. The flips it would prevent anti-predict damage (risk ratios 0.71-0.84). And preservation itself is mispriced in both directions: replaying full-precision routing recovers a constant 8-17% of quantization damage -- an invariant we cannot move with bit depth, group size, quantizer, perturbation scope, gate mechanism, or evaluation domain -- worth 0.75% of base perplexity at the four-bit depth that ships, while past a model-dependent damage cliff its sign reverses and alignment becomes harmful (-42% under GPTQ at two bits), where retraining the gate away from the reference recovers a third of the loss. A per-token decomposition explains both: the net share is the residue of two nearly cancelling flows, so consistency objectives harm nearly half the tokens they touch at every point; and an oracle picking the better routing per token removes 98.6-99.9% of shipped-depth damage but only 14-22% past the cliff -- at the depth everyone ships, expert-quantization damage is a per-token routing choice made wrong, not capacity lost. Each negative carries a prescription: spend the protection budget on uniform expert precision, report the routing-change rate, and leave the router alone until the cliff, where the right move is adaptation, not alignment.",
+    "developer": "Fanzhe Wei, Li Liu",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.NI"
+      },
+      {
+        "label": "第一作者",
+        "value": "Fanzhe Wei, Li Liu"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

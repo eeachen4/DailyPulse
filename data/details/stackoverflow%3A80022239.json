@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80022239",
+  "sourceItemId": "80022239",
+  "sourceUrl": "https://stackoverflow.com/questions/80022239/how-to-prevent-left-shifting-in-imask-when-loading-a-value",
+  "detail": {
+    "longDescription": "I am using blazor and js. I have an input box setup with IMask that allows a user to input values and skip sections as they need. So a mask like @@@@-@@@@-@@@@ allows them to input abc@-gh@@-f@@@ Which I am able to save as abc-gh-f My problem is when I try to load this value I end up with abcg-hf@@-@@@@ . I need it to respect the location of the literals when a value is loaded. I have found a couple ways that work but are not great. I can load the value with spaced placeholders such as abc -gh -f@@@ , but we need the empty slots to display the original placeholder value. The other option I have found works, but utilizes internal properties, and I'd like to avoid that. (see the code below) So my main question is, how can this be done properly while maintaining the above requirements? The janky thing that works: const EMPTY_SLOT = '\\uE000'; // initial setup applyPattern: function (el, pattern) { if (el._imask) { el._imask.destroy(); el._imask = null; } // clear old display text so it isn't read as input by the new mask el.value = ''; // load settings el._imask = IMask(el, { mask: pattern, lazy: false, overwrite: true, blocks: window.imaskInterop.buildBlocks() }); el._imask.updateValue(); }, buildBlocks: function () { const special = '@_!\\\\-#$%^&*+=;:\\'.<>/?|~`{}'; // custom blocks to specify what custom chars we allow and to differ optional slots return { 'P': window.imaskInterop.makeBlock('P', new RegExp('[A-Za-z' + special + ']'), '@'), 'M': window.imaskInterop.makeBlock('M', new RegExp('[ A-Za-z' + special + ']'), '@') }; }, // for the example 'abc@-gh@@-f@@@' slots would be 'abc\\uE000gh\\uE000\\uE000f' setSlots: function (el, slots) { if (!el._imask) { return; } el._imask.masked.reset(); let slotIndex = 0; for (const block of el._imask.masked._blocks) { if (block.isFixed) { // append the literal block._appendPlaceholder(); continue; } const ch = slots[slotIndex++]; if (ch !== undefined && ch !== EMPTY_SLOT) { // append data block.value = ch; } else { // append placeholder block._appendPlaceholder(); } } el._imask.updateControl(); },",
+    "developer": "Fish",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "122"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

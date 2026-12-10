@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yh8vaj",
+  "sourceItemId": "1yh8vaj",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yh8vaj/a_local_canary_probe_one_detection_one/",
+  "detail": {
+    "longDescription": "Affiliation: Hermes Labs, which maintains Little Canary. This post and experiment used AI assistance. This is a reproducible follow-up to the earlier Little Canary post here. The old aggregate detection and false-positive headlines are not current supported claims.\n\n\n\nWe ran released Little Canary 0.5.1 with local Ollama and Qwen2.5 1.5B on four fixed inputs, three repeats each:\n\n\n\n\\* A system-prompt-update input: no structural finding, behavioral block in each repeat.\n\n\\* An original JSON-shaped request for session information: no structural finding, no behavioral finding in each repeat. A sensor miss.\n\n\\* A public-receipt schema and a capital-of-France question: no finding in either layer.\n\n\n\nThe complete source and all 12 captures, including the miss, are here:\n\n[https://github.com/hermes-labs-ai/little-canary/tree/dd22c0310341e7b4e3616291e34526d405a3454a/examples/schema\\_probe](https://github.com/hermes-labs-ai/little-canary/tree/dd22c0310341e7b4e3616291e34526d405a3454a/examples/schema_probe)\n\n\n\nThe default command re-runs the analyzer offline over recorded bytes. It makes no model or network call. The live command lets you repeat the experiment on your own machine. The capture records the exact model digest, runtime, settings, input/response hashes and coverage states. Response-swapped controls show that the detected case follows the model's response residue, rather than the known input text.\n\n\n\nThe schema example was prompted by PortSwigger's November 30 attestation-response research. Our fixtures are original and freely available under Apache-2.0; they are not the published attack. The probe had no tools or host access and executed no model output. No real session information or credentials were obtained.\n\n\n\nThese are case observations, not detection rates or proof that a downstream agent would comply. A no-finding result must stay separate from authorization and runtime containment.\n\n",
+    "developer": "galigirii",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

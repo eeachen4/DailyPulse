@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50824680",
+  "sourceItemId": "50824680",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50824680",
+  "detail": {
+    "longDescription": "Hi HN, we&#x27;re Mike, Matt and Edward, the founders of Partite AI. We’ve built Partite Mesh, an open-source engine written in Go that runs AI agents as a service your app calls, instead of as code inside your product. It&#x27;s a similar idea to Claude Managed Agents, except it&#x27;s Apache 2.0, runs wherever you want, and works with any model. We built this because we were frustrated with the existing tools to build and improve agent features built into other software. In 2024 we worked for a real estate data company, and wanted to make our data more useful and accessible to customers. We set out to allow non-technical real estate professionals to ask questions in plain English and get answers in return. Building a simple proof of concept agent was trivial and fun to build. Then came the slog of turning this into a system we could put in front of customers. We quickly found ourselves spending significant effort building out infrastructure that had little to do with our core product. We had to make conversations durable, and handle retries, timeouts and tool call failures. To control hallucination implemented grounding and data cross-checks. As questions grew harder to answer we needed multiple agents to control context size and control the number of tools. None of this was difficult per se, but there was a lot of it, and the code base quickly grew complex. The most frustrating part of the experience came after launch. As we started to see a wider variety of user behavior, prompts, tools and context all needed to change to support the types of input we saw in the wild. In addition, models evolved quickly, across multiple vendors, and both code and prompts needed to change to use in new models. It became quite difficult to iterate quickly while avoiding regressions and fitting into our software release cycle given the non-deterministic nature of the expected results. So, out of this frustration, we set out to build the agent platform we wished we had: model provider agnostic, framework and language independent, configuration instead of code, with durable execution, access control, evaluation, easy access to tools, monitoring, tracing and memory all built in. With Partite you create a mesh of agents which solve problems by collaborating over strongly typed communication channels. Because the mesh and agent definitions live outside your code, you can save a new version without a release, send it a percentage of real conversations, and then ramp up or go back. Tools are still code: any MCP server, or your own tools executed in a WebAssembly sandbox. You use your own keys for OpenAI, Anthropic, Google, Bedrock or anything with an OpenAI-compatible API, and changing models doesn&#x27;t touch your app. Everything can be configured via an API, Terraform or a CLI, and tracing, evaluation and traffic routing are included, with nothing extra to set up. It&#x27;s early and there are three of us. The next thing we&#x27;re building is backtesting old conversations against a new version before it goes live. We&#x27;d love to hear if these pain points match what others have experienced, and what you wish existed to make adding agentic features to your applications easy.",
+    "externalUrl": "https://github.com/partite-ai/mesh",
+    "developer": "staticsnow",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "3"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

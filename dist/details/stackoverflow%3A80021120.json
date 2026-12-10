@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80021120",
+  "sourceItemId": "80021120",
+  "sourceUrl": "https://stackoverflow.com/questions/80021120/how-to-get-the-fully-qualified-target-name-of-a-lazy-import-proxy",
+  "detail": {
+    "longDescription": "Python 3.15 introduced lazy imports . Lazily imported modules and module attributes are represented by proxies of type types.LazyImportType . Since proxies are placeholders for the actual objects, I wanted to know if there was a way to get the target name of a proxy. I tried __name__ , but that doesn't exist: >>> lazy from json import loads >>> globals()['loads'].__name__ Traceback (most recent call last): File \"<python-input-1>\", line 1, in <module> globals()['loads'].__name__ AttributeError: cannot access attribute '__name__' on unresolved lazy import 'json.loads'. Did you mean '.__ne__' instead of '.__name__'? The only documented attribute seems to be resolve() . Is there a way to get the fully qualified module or module attribute name that a proxy resolves to? There is a way to get a set of fully qualified module or module attribute names that have been lazily imported: sys.lazy_modules . Demo: >>> import sys >>> lazy from json import loads >>> sys.lazy_modules {'json.loads', 'heapq.nlargest', 'locale', 'glob._no_recurse_symlinks', 'copy.copy', 'shutil', 'glob._StringGlobber', 'copy', 'sysconfig', 'glob', 'json', 'heapq'} However, I have not found a way to get the target name of an individual lazy proxy.",
+    "developer": "JadenV15",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "110"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

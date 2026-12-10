@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhfhsq",
+  "sourceItemId": "1yhfhsq",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yhfhsq/qwen_4_35b_а3b_the_effects_of_power_modes_on_m5/",
+  "detail": {
+    "longDescription": "**TLDR:**  \nOn low power, Qwen4-35B-A3B through Splash 1.8.0 and DFlash2 stays usable, stays quiet, and does about **2.6–2.9×** more of this work on one charge.\n\nVersus v1, I’ve added auto mode measurements and tightened up the timing measurements to only measure energy consumption and duration when inferencing is happening. \n\nOn Splash 1.8.0 with UD-Q4\\_K\\_M and DFlash2, automatic used **7.54 kJ** and high power used **6.80 kJ** for the two tasks, against **2.64 kJ** on low power. Automatic drew **26.5 W** and high drew **25.6 W**, about **5.6×** and **5.5×** low power’s **4.7 W**. Prefill was **2.1×** faster on automatic and **1.9×** faster on high. Decode was about **1.9×** faster on both. Mean busy time for both tasks was **9.4 min** on low, **4.7 min** on automatic, and **4.4 min** on high.\n\n**Setup:**  \nMacBook Pro 16-inch, M5 Pro, 20-core GPU, 64 GB. Splash 1.8.0. Cursor was used to write the benchmark, the measurement script, and the charts.\n\n>splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4\\_K\\_M \\\\  \n>  \n>\\--offline --kv-format int8 --max-context 480K \\\\  \n>  \n>\\--verify-rows all --default-reasoning-effort high --port 8002\n\n**Methodology:**\n\n1. The script runs two Terminal-Bench 4.1 tasks, \\`html-js-filter\\` and \\`bun-sourcemap-leak\\`, against Splash on port 8002. The agent gets a \\`bash\\` tool and a \\`finish\\` tool. Temperature is 0, reasoning effort is high, each task is capped at 5 total completions, and each reply is capped at 16,384 tokens.\n2. Splash is started cold. A discarded warmup completion runs first so weight load and Metal setup sit outside the timed tasks.\n3. macOS power mode is set with \\`pmset\\`: high is powermode 2, automatic is 0, low is 1.\n4. Splash is stopped and started again with the same flags between modes, so the prefix cache is empty.\n5. Each task is repeated, with a fresh workspace each time. Reported rates and energy are averages across those repeats.\n6. \\`powermetrics\\` samples CPU, GPU, and ANE once a second. A side poll of Splash \\`/status\\` marks when the engine is prefilling or decoding. Joules and mean watts count only that busy window, so bash and test time between tool calls is left out. Peak watts is the highest busy sample. Duration is Splash’s own prefill time plus decode time.\n\nHope this helps anybody who’s been thinking about inferencing on the go. ",
+    "externalUrl": "https://i.redd.it/5fndwy2rkp6i1.jpeg",
+    "developer": "abhishek_satish96",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
