@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022501",
   "sourceItemId": "80022501",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022501/using-old-weights-on-a-new-model-in-pytorch",
   "detail": {
     "longDescription": "I have a pretrained model (.pt file) for my current model, and I want to add more input parameters in it (without replacing old ones): class V1(nn.Module): def __init__(self, table_side: int): super().__init__() self.net = nn.Sequential( nn.Linear(table_side * table_side + table_side * (table_side - 1) * 4 + 1, 256), nn.ReLU(), nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, 4) ) def forward(self, table: torch.Tensor, valid): logits = self.net(table) logits = logits.masked_fill(valid == False, -1000000000000000000) probability = torch.nn.functional.softmax(logits, dim=-1) return probability I want to change replace this nn.Linear(table_side * table_side + table_side * (table_side - 1) * 4 + 1, 256) with this (4 -> 6) nn.Linear(table_side * table_side + table_side * (table_side - 1) * 6 + 1, 256) However, changing it will make me to train the model from the very beginning. How can I avoid this?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "40"
+        "value": "68"
       },
       {
         "label": "状态",

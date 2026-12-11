@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "reddit:1yi7i35",
   "sourceItemId": "1yi7i35",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://www.reddit.com/r/devops/comments/1yi7i35/critical_unpatched_vulnerabilities_in_pythons/",
   "detail": {
     "longDescription": "Critical unpatched vulnerabilities in orjson – RCE and persistent JSON cache poisoning\n\nTrail of Bits and OpenAI yesterday disclosed multiple critical vulnerabilities in \"orjson\", a widely used Python JSON library with approximately 8 million daily downloads and 17,000 indirect package dependencies.\n\n\\- Arbitrary code execution when serialising untrusted data.\n\n\\- Persistent deserialisation cache poisoning, enabling privilege escalation and cross-request data manipulation.\n\n\\- Affected versions include the latest release (3.13.0).\n\n\\- No upstream patch available at the time of disclosure, despite several months of attempted coordination with the maintainer.\n\nTrail of Bits recommends migrating to \"json\" or \"pydantic\\_core\" and has released a temporary patched fork, \"meteorjson\", supported until 31 May 2027.\n\nWorth checking your environments for transitive dependencies as well as direct usage.\n\nAlso worth noting the maintainer seems to have ignored this since July and it's falling on orgs now to figure out a solution, good thing we're not overwhelmed or anything.\n\n\n[https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)",
     "developer": "CarrionCall",
-    "comments": 3,
+    "comments": 4,
     "stats": [
       {
         "label": "域名",

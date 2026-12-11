@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yie08y",
+  "sourceItemId": "1yie08y",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yie08y/a_robot_agent_became_more_reliable_but_much/",
+  "detail": {
+    "longDescription": "An agent can mark a task as done even though the last step didn’t work. Adding a check sounds sensible. The harder call is what to do after the check fails: retry, switch tools, or stop spending time on the run.\n\nThere’s a nice example in the Motubrain 2.0 report. Motubrain-Harness uses a vision-language model to plan the steps and can call either a world action model or other tools to carry them out. In one run, the robot had to put food on a plate and toys in a basket. Its arm came up short twice trying to reach the apple with the geometric tools. The agent switched to the action model, checked a fresh camera image to see whether the apple was on the plate, then moved on to the toys. [Paper, figure 23](https://www.motubrain.com/assets/motubrain-2-tech-report.pdf#page=50)\n\nThe timing numbers made me pause. On the same ten tasks, V1 finished 31 of 71 runs (44%). V6 finished 45 of 71 (63%). That’s 14 more completed runs. Median time per run went from 2 minutes 24 seconds to 8 minutes 7 seconds, counting failures too. Median tool calls went from 14 to 62, and token use rose as well. [Paper, table 31](https://www.motubrain.com/assets/motubrain-2-tech-report.pdf#page=51)\n\nThe planner and action-model weights stayed fixed. The team changed tools, skills and instructions together, so those timings tell us what the whole revision cost. How much time went into checking camera images alone is still an open question.\n\nFor people building agents: what makes you give a failed step another try? I’d give the apple run more time once the agent switched tools. I’d be much less keen to pay for a third identical reach.\n\n",
+    "developer": "SadCulture3404",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

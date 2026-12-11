@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022396",
   "sourceItemId": "80022396",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022396/importing-mtex-object-from-mat-file-with-scipy-does-not-load-data",
   "detail": {
     "longDescription": "I am currently working on translating MATLAB code using MTEX into Python (mainly for personal reasons), and I am importing segmentedData.mat to use in the translated code. In the mat file, grains is an MTEX grain2d object, and it can be manipulated as such in the MATLAB code to be translated. However, when I use scipy.io.loadmat , grains is converted to some sort of metadata object, and I can't find any of the actual data. Python MWE: import numpy as np import scipy.io from mtex import * mat = scipy.io.loadmat(\"segmentedData.mat\") print(mat[\"grains\"]) This outputs the following: [('MCOS', 'grain2d', array([[3707764736], [ 2], [ 1], [ 1], [ 51], [ 12]], dtype=uint32)) ] It seems like the code recognizes a grain2d , but I don't know how to actually extract the data. mat[\"grains\"].dtype is [('_TypeSystem', 'O'), ('_Class', 'O'), ('_ObjectMetadata', 'O')] , so this seems to be all the data I get. I even checked the array to see if the 3-billion-ish number was actually a length, but it's a plain old number. I can translate the original MATLAB code that originally generated segmentedData.mat , but this would be a major hassle and I would prefer not to. Is there some other solution I'm missing?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "85"
+        "value": "93"
       },
       {
         "label": "状态",

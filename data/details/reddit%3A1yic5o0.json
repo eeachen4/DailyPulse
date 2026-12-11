@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yic5o0",
+  "sourceItemId": "1yic5o0",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yic5o0/splitting_agent_tasks_big_llm_for_planning_small/",
+  "detail": {
+    "longDescription": "So, if you've messed with Claude Code or Codex for browser use, you know the drill. The agent looks at the page, thinks, clicks something, and repeats. Every single click goes through the big model. \n\nIt works, but honestly,  a typical web task can be like 20+ steps. That's a ton of calls to a huge model, with screenshots and page text just piling up in the context window. From what I've seen, browser interaction is usually the slowest and most token-hungry part of an agent run. And let's be real, most of those steps are super basic: click a search box, pick a date, scroll down. \n\n**The idea that sparked this**\n\nWhen jev dropped in September, it got me wondering: could we offload the browser- clicking part? ( the slowest, most expensive bit)  to a smaller, dedicated model?While LLMS would just plan and check if things are done. \n\nJust saw  someone on X open sourced  this harness, called Karpo Browser\n\nThey divided the whole workflow into two parts: \n\n• System 2 is pretty much any general LLM  (or your own agent). It does the planning, decides what to type, and confirms the job's finished.\n\n• System 1 is a decision model like jev ( they released Karpo Decision 27B Act, specifically trained for web actions) it gets a numbered list of page elements plus a screenshot and picks one action in a single forward pass, without generating text.\n\n   • If System 1 hits something it probably shouldn't decide on its own ( like logins, verification codes, payments), it stops and hands it back to System 2 with a reason. \n\nThe team behind it is building personal agents, so it's kinda geared towards everyday stuff like grabbing tickets or booking things. I wouldn't assume  it'll work perfectly for every random enterprise web app. \n\n**What I actually want to talk about**\n\n1.  **Is this 'planner+small action model' a general pattern? The browser has a pretty small, structured action space (click, type, scroll, select), which might be why this works so well. Where else could this apply?** \n\n2. **What other areas fit this? I can think of a few, but I'd love to hear from people who've actually tried:** \n\n1. **Desktop/ GUI automation**\n\n2. **Mobile app control** \n\n3. **Terminal app DevOps stuff** \n\n4. **Spreadsheet and database operations** \n\n5. **Game or simulation agents** \n\nHas anyone else tried a similar split in their own agent setup? just totally fell apart? ",
+    "developer": "Aislamae1025",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

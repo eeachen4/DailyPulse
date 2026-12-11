@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020794",
   "sourceItemId": "80020794",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020794/getting-a-cell-value-and-setting-another-cell-to-that-value",
   "detail": {
     "longDescription": "I've been trying to figure out Apps Script for a few days and just can't figure out to move data around. Picture of the table: The table in plain text: Person Rank Joe 1 Johan 2 Sandra 3 New rank 4 I want to get the value from cell N4 and put it in N5, from N3 and put it in N4, and from N7 and put it in N3. So the end result of the table would be: Person Ranking Joe 4 Johan 1 Sandra 2 The code I'm using for this is: function myFunction() { } let ss2 = SpreadsheetApp.getActiveSpreadsheet(); let sheet2 = ss.getSheets(); let joe = SpreadsheetApp.getActive().getRange(\"Sheet1!N3\").getValue(); let johan = SpreadsheetApp.getActive().getRange(\"Sheet1!N4\").getValue(); let sandra = SpreadsheetApp.getActive().getRange(\"Sheet1!N5\").getValue(); let newNumber = SpreadsheetApp.getActive().getRange(\"Sheet1!N7\").getValue(); johan.setValue(joe); sandra.setValue(johan); joe.setValue(newNumber); And instead of the expected output, it's just putting the word \"Range\" in each cell: I have tried using \"getValue\" in conjuction with getRange: let johan = SpreadsheetApp.getActive().getRange(\"Sheet1!N4\").getValue(); This lets me collect a number from a cell and paste it into another (big win!). But, when I use \"getValue\" for all four of my relevant lines of code it it returns an error message: TypeError: johan.setValue is not a function",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "153"
+        "value": "154"
       },
       {
         "label": "状态",

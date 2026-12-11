@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022476",
   "sourceItemId": "80022476",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022476/why-does-an-array-default-value-cause-unsupported-data-type-999-in-pymilvus",
   "detail": {
     "longDescription": "I am defining a Milvus collection with an integer array field. I want the field to default to [100, 100] when an inserted record does not provide a value. The environment is a Milvus development build labeled master-latest , with the corresponding pymilvus-latest package. Here is the schema: from pymilvus import ( Collection, CollectionSchema, DataType, FieldSchema, connections, ) connections.connect( alias=\"default\", host=\"localhost\", port=\"19530\", ) schema = CollectionSchema( fields=[ FieldSchema( name=\"id\", dtype=DataType.INT64, is_primary=True, auto_id=False, ), FieldSchema( name=\"vector\", dtype=DataType.FLOAT_VECTOR, dim=3, ), FieldSchema( name=\"flat\", dtype=DataType.INT64, default_value=100, ), FieldSchema( name=\"array\", dtype=DataType.ARRAY, element_type=DataType.INT64, max_capacity=100, default_value=[100, 100], ), ] ) collection = Collection( name=\"array_default_repro\", schema=schema, ) This fails with: Default value unsupported data type: 999 The array elements and the values in the default list are both integers, so I expected the default value to match the field definition. I also tried replacing the list with a single integer: FieldSchema( name=\"array\", dtype=DataType.ARRAY, element_type=DataType.INT64, max_capacity=100, default_value=100, ) That produces a different error: code=1100, message=default value type mismatches field schema type: invalid parameter[expected=DataType_Int64][actual=not match] The second message mentions DataType_Int64 , even though the field itself is an array, which makes it unclear whether the problem is the default value’s representation or support for defaults on this field type. What does data type: 999 mean here? Can an ARRAY field have a list as its default value in this build, or should the application supply the fallback array explicitly when inserting records?",
     "developer": "Chloe Williams",
-    "comments": 0,
+    "comments": 1,
     "stats": [
       {
         "label": "分数",
@@ -14,11 +15,11 @@
       },
       {
         "label": "回答",
-        "value": "0"
+        "value": "1"
       },
       {
         "label": "浏览",
-        "value": "40"
+        "value": "64"
       },
       {
         "label": "状态",

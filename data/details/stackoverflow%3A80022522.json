@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022522",
   "sourceItemId": "80022522",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022522/migrating-mariadb-to-postgresql-from-a-mariadb-only-host-are-disposable-contai",
   "detail": {
     "longDescription": "I am planning a one-time migration of a database from MariaDB to PostgreSQL using pgloader in Docker. My current setup is as follows: Source host: Linux server running only MariaDB. PostgreSQL is not installed on this machine. Target server: A PostgreSQL server (v18) that will host the database permanently after migration. Tooling: pgloader running via Docker Compose Because pgloader requires a running PostgreSQL instance as its destination, I am evaluating two approaches: Run pgloader on the MariaDB host and point PG_URI directly at the remote PostgreSQL server over the network: MariaDB (host) --> pgloader (Docker) --> PostgreSQL (remote target) Use a disposable PostgreSQL staging container Spin up a temporary postgres:18 container on the MariaDB host, migrate into it, and use it to inspect and validate the resulting schema and data before exporting with pg_dump and restoring to the permanent target. MariaDB (source) --> pgloader --> Temporary PostgreSQL container | pg_dump | sftp to new target | PostgreSQL (remote target) My preference for the second approach is that it provides an isolated environment in which I can inspect the converted database, check row counts and validate the schema before touching the permanent server. Once satisfied, I can transfer the resulting database and tear down the temporary container without leaving PostgreSQL installed on the MariaDB host. However, I'm conscious that this introduces additional moving parts and another database transfer. My questions are: Is there any meaningful benefit to staging the conversion in a temporary PostgreSQL instance, or would it be better to migrate directly to the remote target and validate everything there? Does exporting and restoring a database that has already been converted by pgloader introduce any additional risks around data integrity, sequences, ownership, permissions or constraints? Would you consider the disposable staging approach unnecessarily complicated compared with simply using a dedicated test database on the remote PostgreSQL server? I'm interested in hearing from anyone who has used pgloader for a MariaDB to PostgreSQL migration, particularly how you approached validating the conversion before putting the resulting database into production.",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "23"
+        "value": "29"
       },
       {
         "label": "状态",

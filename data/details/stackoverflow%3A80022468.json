@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022468",
   "sourceItemId": "80022468",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022468/why-does-milvus-report-an-empty-expected-metric-when-i-set-ip-for-both-collectio",
   "detail": {
     "longDescription": "I am using standalone Milvus 2.4.4 with PyMilvus 2.4.4 on Ubuntu. I create a collection with a custom schema containing a string primary key, a vector field, and a text field. I pass metric_type=\"IP\" to both create_collection() and search() . However, the search fails with a metric mismatch error, and the expected metric is empty. Here is a simplified version of the collection setup and search, using a fixed vector instead of an embedding model: import uuid from pymilvus import DataType, MilvusClient client = MilvusClient(uri=\"http://localhost:19530\") name = \"metric_repro_\" + uuid.uuid4().hex[:8] schema = client.create_schema( auto_id=False, enable_dynamic_field=False, ) schema.add_field( field_name=\"id\", datatype=DataType.VARCHAR, is_primary=True, max_length=60000, ) schema.add_field( field_name=\"vector\", datatype=DataType.FLOAT_VECTOR, dim=1024, ) schema.add_field( field_name=\"text\", datatype=DataType.VARCHAR, max_length=60000, ) client.create_collection( collection_name=name, schema=schema, metric_type=\"IP\", ) vector = [1.0] + [0.0] * 1023 client.insert( collection_name=name, data=[{ \"id\": \"doc-1\", \"vector\": vector, \"text\": \"Example document\", }], ) results = client.search( collection_name=name, data=[vector], limit=5, search_params={ \"metric_type\": \"IP\", \"params\": {}, }, output_fields=[\"text\"], ) The error reported by the original workflow is: MilvusException: (code=1100, message=fail to search: metric type not match: invalid [expected=][actual=IP]: invalid parameter) I expected the collection to use inner product because I specified IP during creation. I have not made separate calls to create_index() or load_collection() . Does passing a custom schema change how create_collection() handles metric_type and index creation? What setup is required before I can search this collection using IP ?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "46"
+        "value": "64"
       },
       {
         "label": "状态",

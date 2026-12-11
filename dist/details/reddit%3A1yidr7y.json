@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yidr7y",
+  "sourceItemId": "1yidr7y",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yidr7y/building_ai_agents_for_healthcare_where_should/",
+  "detail": {
+    "longDescription": "Prior authorization in US healthcare is an interesting use case for AI agents, particularly with the upcoming CMS API requirements in 2027.\n\nThe challenge is not just submitting a request. It is finding the required clinical evidence across FHIR records and scanned documents, mapping it against payer requirements, and identifying what is missing.\n\nHere's how I would approach it:\n\n* Use AWS Step Functions to orchestrate the workflow.\n* Retrieve clinical records through FHIR and extract supporting documents using OCR.\n* Use an LLM to map evidence against payer requirements, returning a source reference for every match.\n* Use deterministic code to validate required fields, source references and workflow rules.\n* Route missing or ambiguous evidence back for human review.\n* Require human approval before submitting anything to the payer.\n\nFrom my experience working on AI-powered healthcare applications, traceability becomes particularly important when model-generated outputs enter clinical workflows.\n\nChecking whether a source exists is relatively straightforward. Checking whether that source actually supports the model's claim is a much harder problem.\n\nFor those building agents in regulated industries, how are you handling semantic validation?\n\nAre you using a separate verification model, deterministic rules, human review, or a combination of all three?",
+    "developer": "Background_Lie8036",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

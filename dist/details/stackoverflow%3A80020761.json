@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80020761",
   "sourceItemId": "80020761",
+  "fetchedAt": "2026-12-11T16:20:29.402Z",
   "sourceUrl": "https://stackoverflow.com/questions/80020761/does-calling-getanalytics-initialize-the-analytics-system-what-other-side-effe",
   "detail": {
     "longDescription": "I'm working with the @firebase/analytics API for JavaScript, and I'm trying to determine whether a call to getAnalytics is dead code. The function's return value is not used anywhere, and is in fact not assigned to a variable at all. However, I can't tell from the documentation alone whether getAnalytics has side effects that other code might rely on; the only description is \"Returns an Analytics instance for the given app.\" That sounds like a (mostly) pure function, but I'm not familiar enough with the API to be sure. My best guess as to a possible side effect is that getAnalytics might start the analytics system if it's not already running. I'm aware of the initializeAnalytics function, which seems like it should perform that role, but the documentation for that function is also \"Returns an Analytics instance for the given app.\" As such, I'm not any clearer on what getAnalytics does: Maybe initializeAnalytics always restarts the system, even if it's up, whereas getAnalytics starts the system if it's down but not if it's already up? Maybe initializeAnalytics always needs to get called at some point, whereas getAnalytics is (effectively) pure and just fails if the system is down? Maybe Firebase always runs analytics, and initializeAnalytics does something unintuitive, but getAnalytics is still pure? The documentation doesn't help me distinguish between those cases, and I'm not familiar enough with the Firebase codebase for reading the source code to be useful. Can getAnalytics have the side effect of initializing the analytics system? (Are there any other side effects I might want to be worried about?)",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "127"
+        "value": "129"
       },
       {
         "label": "状态",
