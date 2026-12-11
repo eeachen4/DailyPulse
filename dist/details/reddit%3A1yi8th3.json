@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yi8th3",
+  "sourceItemId": "1yi8th3",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yi8th3/cheapvram_opensource_gb_tb_trackeror_used_gpus/",
+  "detail": {
+    "longDescription": "Hi Mateys! I know I am new but wanted to share something that was birthed cause there was nothing else like it i could find ATM! \n\nLive demo: [https://cheapvram.pages.dev](https://cheapvram.pages.dev) \\- updated as people tell me, i am a farily sub-optimal dev and need your help to add things or be better ha ha ha. \n\nI mostly built CheapVRAM to find good deals for myself on local LLM gear and make something useful. It pulls eBay Developer Portal / Browse API snapshots across US, AU, DE and UK and sorts used GPUs, ECC server RAM, enterprise storage and homelab nodes by $/GB VRAM (plus $/100 GB/s memory bandwidth), $/GB RAM, $/TB, or $/Node with estimated domestic shipping included where available.\n\nMIT source (self-hostable): [https://github.com/captbean21/cheapvram](https://github.com/captbean21/cheapvram)\n\n\n\nHow it compares to existing options:\n\n\\- Generic price trackers mostly cover new retail consumer cards, not used Tesla P40/P100/V100, Instinct MI50, ECC RDIMMs, or 1L/server nodes.\n\n\\- Manual eBay searches are full of traps: heatsink-only shells, SXM2 mezzanines mixed into PCIe results, parts-only cards, empty drive caddies, US/UK shipping traps on AU search, and multi-variant RAM dropdowns where the cheap price is just for a 4GB stick.\n\n\\- CheapVRAM separates PCIe vs SXM2, splits ECC UDIMM vs RDIMM (and per-stick GB), locks domestic stock per region, and runs as plain static HTML with no display ads (affiliate-supported).\n\n\n\nTesting & validation:\n\n\\- Running continuously on a 512MB Debian LXC (Python + SQLite, zero LLM tokens in the loop) tracking 69 hardware targets across 4 marketplaces with 23,700+ listings indexed and 170+ daily price-snapshot buckets.\n\n\\- Uses an atomic SQLite quota guard (3,588/5,000 calls/day via tiered 1h/2h/3h polling, zero 429s) and unit-tested deterministic trap rules (e.g. catching empty drive caddies without dropping \"HDD w/ caddy\", and German phrasing like \"ohne Funktion\" without false-positiving on \"ohne Funktionseinschränkung\").\n\n\\- 30-day medians are labeled as observed asking prices per model (across n unique listings), not sold prices, and unpriced shipping is flagged TBD instead of free.\n\n\\- Fully self-hostable: clone the MIT repo, drop in your eBay Developer Portal API keys, and build static HTML locally (leave EPN\\_CAMPID blank for plain links).\n\n\n\nDisclosure: listings are pulled via the eBay Developer Portal Browse API, so outbound eBay links on the hosted demo carry eBay Partner Network affiliate tags by default.\n\n\n\nIf you spot a bad listing getting through or a GPU/unified-memory box worth adding, drop it here and I'll tighten the rules. Thanks for reading to this point, any comments pos/neg will be seen as valuable feedback and actioned on asap if possible! Thanks again for reading and helping me tune! ",
+    "externalUrl": "https://i.redd.it/pzc8gtbdvw6i1.png",
+    "developer": "SignificantProduce48",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

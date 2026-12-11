@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhxx1r",
+  "sourceItemId": "1yhxx1r",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yhxx1r/how_to_manage_databases_such_as_redis_clickhouse/",
+  "detail": {
+    "longDescription": "I am an infrastructure engineer curious on the idea of migrating our AWS Kafka MSK, Aurora RDS Postgres, and Elasticache Valkey clusters to K8s. (I'm the only infra engineer for this startup and my CTO told me to migrate to k8s. I told him no since maintenance and keeping this up to date would kill me from my soul. He listened shockingly but he has insisted he wants to be cloud-agnostic. I know it will come up down the road but I can hold off 😄.) I setup and manage our Clickhouse db in k8s and it has performed extremely well for our data team when utilizing the [k8s operator of Clickhouse](https://github.com/ClickHouse/clickhouse-operator). I used Karpenter to create a dedicated node group for Clickhouse to have it's own EBS volume.\n\n  \nHowever, I'm curious on the setups that would need to be done in regards to Redis, Kafka, and Postgres? \n\n* Redis: Friends have spoken to me that you can have Redis be setup on a shared node with sentinel mode where data is shared in-between each Redis cluster.\n* Postgres: Would I assume doing the same concept in Redis be to Postgres or is it better to create StatefulSets for each Postgres db? I know you can only have so many EBS volumes attached to an EC2 instance which depends on the instance type and how big it is.\n* Kafka: I would assume the same thing when it comes to the Clickhouse setup but unsure.\n\n  \nI'm curious on how you all setup databases in k8s. Would greatly appreciate any insight on this.",
+    "developer": "Consistent-Emu-1255",
+    "comments": 9,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

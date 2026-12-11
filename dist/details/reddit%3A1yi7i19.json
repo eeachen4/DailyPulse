@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yi7i19",
+  "sourceItemId": "1yi7i19",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yi7i19/mtmd_model_support_coheretranscribe20_by_ngxson/",
+  "detail": {
+    "longDescription": "[https://huggingface.co/ggml-org/cohere-transcribe-2.0-GGUF](https://huggingface.co/ggml-org/cohere-transcribe-2.0-GGUF)\n\n[https://huggingface.co/ggml-org/cohere-transcribe-2.0-nano-GGUF](https://huggingface.co/ggml-org/cohere-transcribe-2.0-nano-GGUF)\n\nCohere Transcribe 2 is an open-weight 2B-parameter speech recognition (ASR) model for 14 languages, and the successor to [`cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026). It adds word-level timestamps, detects the spoken language, and can produce either verbatim (as spoken) or clean transcripts. It is also a forced aligner.\n\nIts smaller sibling, [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), has 450M parameters and the same features.\n\nDeveloped by: [Cohere](https://cohere.com) and [Cohere Labs](https://cohere.com/research).\n\n|Name|**cohere-transcribe-2.0**|\n|:-|:-|\n|Architecture|Conformer-based encoder-decoder|\n|Input|audio waveform → log-Mel spectrogram. Files and URLs are resampled to 16 kHz when loaded, and multi-channel audio is averaged to mono.|\n|Output|transcribed text, with optional word-level timestamps|\n|Model size|2B|\n|Model|a FastConformer encoder (with rotary position embeddings, QK normalization, SwiGLU and RMSNorm) extracts acoustic representations, and a lightweight Transformer decoder with grouped-query attention generates the tokens. Two small heads on the encoder time the words.|\n|Training objective|supervised cross-entropy on output tokens, trained from scratch; Bayes-risk CTC and binary cross-entropy for the two timestamp heads|\n|Languages|Trained on 14 languages: **European:** English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish **APAC:** Chinese (Mandarin), Japanese, Korean, Vietnamese **MENA:** Arabic|\n|Language detection|automatic, or set the language|\n|Transcript modes|verbatim (keeps fillers and repetitions) or clean|\n|License|Apache 2.0|",
+    "externalUrl": "https://github.com/ggml-org/llama.cpp/pull/34034",
+    "developer": "jacek2023",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "github.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

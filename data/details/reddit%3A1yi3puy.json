@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yi3puy",
+  "sourceItemId": "1yi3puy",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yi3puy/i_kept_thinking_about_what_happens_when_an_ai/",
+  "detail": {
+    "longDescription": "'ve been spending quite some time experimenting with Python-based AI agents, especially multi-step workflows that interact with external tools.\n\nOne thing that kept bothering me was what happens when an agent crashes halfway through execution.\n\nImagine an agent processing invoices. It completes several steps, sends an email, and then the process crashes before recording that the operation finished.\n\nWhen it starts again, how does it know what actually happened?\n\nBlindly retrying isn't always safe. It could send the same email twice or repeat another external action.\n\nAnother problem I started thinking about was how untrusted content from documents, websites, or emails could influence the arguments passed to sensitive tools.\n\nI started exploring these problems separately, but eventually decided to work on a small Python library that could handle both at the tool-call level.\n\nThat became BrapAI.\n\nThe current implementation uses SQLite WAL for execution logging, records intent before executing guarded operations, handles uncertain interrupted operations through `needs_review`, and uses deterministic rules with taint tracking for sensitive tool calls.\n\nIt's still an early alpha, and there are plenty of limitations. The guard is heuristic, and it isn't a replacement for OS-level sandboxing.\n\nWorking on this made me think about something:\n\nWe spend a lot of time discussing how capable AI agents can become, but perhaps we should spend just as much time thinking about what happens when they fail.\n\nI'm curious how other people here approach crash recovery and tool-call safety in their agent architectures.",
+    "developer": "sadityaA",
+    "comments": 18,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

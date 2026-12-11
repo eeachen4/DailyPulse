@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhlgjj",
+  "sourceItemId": "1yhlgjj",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yhlgjj/tested_ingress2gateway_12_on_8_ingress_setups_the/",
+  "detail": {
+    "longDescription": "Before trusting ingress2gateway on anything real, I wanted to see what it actually gets right. So I put ingress-nginx and Envoy Gateway side by side on a kind cluster, converted 8 typical Ingress setups with default flags, and sent the same 23 requests to both. I compared the status, the Location header, the CORS header, which app answered, and the path the app actually saw.\n\n17 matched. The other 6:\n\nRegex rewrites (rewrite-target: /$2). ingress-nginx sends /users to the app. The converted route sends /api/users. The tool does warn about this one (\"Path rewrites with capture group references are not supported\"), so read its output.\n\nRedirects keep the query string now. permanent-redirect: /anything?ref=mail went to https://example.com/new on nginx and https://example.com/new?ref=mail on Gateway. Same with app-root: /?a=1 goes to /app vs /app?a=1. No warning for either.\n\nCORS preflight returns 200 instead of 204. Same Access-Control-Allow-Origin header though.\n\nThe rewrite fix is one rule: swap the regex for a PathPrefix match on /api plus a URLRewrite filter with ReplacePrefixMatch: /. After that, all 4 rewrite requests matched, including the 404 on /apix.\n\nRan it twice and got the same results both times. ingress-nginx v1.15.1, Envoy Gateway v1.10.0, ingress2gateway v1.2.0. Lab scripts if you want to run it yourself: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/ingress-nginx-to-gateway-api-with-ingress2gateway\n\nHas anyone had something downstream break because the query string suddenly shows up on redirects?",
+    "developer": "Abi9988",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

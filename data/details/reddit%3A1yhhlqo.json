@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhhlqo",
+  "sourceItemId": "1yhhlqo",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yhhlqo/why_predicting_oomkills_from_container_memory/",
+  "detail": {
+    "longDescription": "I run OpenShift/Kubernetes platforms in a regulated environment (HyperShift, ACM, observability stacks). For the past months I've been trying to answer one question: can you reliably predict that a pod is going to be OOMKilled, minutes before it happens?\n\nHere's what I learned along the way.\n\n1. predict\\_linear fails on most real workloads.\n\nMemory rarely grows in a straight line. JVM and Go heaps follow a sawtooth pattern because of GC, and page cache inflates working\\_set\\_bytes, then gets reclaimed. A linear extrapolation either fires constantly or fires when it's already too late.\n\n2. Container memory alone is not enough signal.\n\nI iterated on several prediction models that used only container memory metrics. They all hit the same ceiling: the curve just before an OOM often looks identical to a harmless GC cycle. The signal that separates the two lives elsewhere.\n\n3. Silence is a feature.\n\nOn a healthy cluster, a good predictor should say almost nothing. People expect a dashboard full of warnings, but a tool that cries wolf gets muted within a week.\n\nAll of this went into Ruptura, an open-source (Apache 2.0) failure predictor for Kubernetes:\n\n• Go, with embedded storage (BadgerDB): no external database\n\n• Runs fully in-cluster, so no data leaves your infra\n\n• Web UI plus a CLI (ruptura-ctl)\n\nRepo: https://github.com/benfradjselim/ruptura",
+    "developer": "Low-Pomelo-3167",
+    "comments": 13,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

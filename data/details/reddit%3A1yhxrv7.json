@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhxrv7",
+  "sourceItemId": "1yhxrv7",
+  "sourceUrl": "https://www.reddit.com/r/github/comments/1yhxrv7/github_has_closed_out_its_may_breach_about_4300/",
+  "detail": {
+    "longDescription": "GitHub published the closing update today on the breach it first reported in May. A third-party firm has finished reading everything the attacker copied, the count of copied internal repositories is up from about 3,800 to about 4,300, and GitHub has now notified the enterprise customers whose information turned up in the copied material.\n\nA short version of May, for anyone who missed it: a malicious Nx Console release (v18.95.0) auto-updated onto a GitHub employee's laptop and took their GitHub CLI token. The attacker used it to run secret-printing Actions workflows in 11 internal repos, then copied about 4,300 internal repos in bulk. GitHub says the investigation found no evidence that customer repos or organizations were accessed, and that most customers need to do nothing.\n\nThe December news is what was inside some of those internal repos: a limited amount of customer-provided information, mostly operational and admin material such as account setup and support details, in some cases names and business contact details. If your organization's designated security contact has not heard from the GitHub Security team, GitHub says the review found nothing tied to your account.\n\nTwo leftover checks from May are still worth doing. Nx counted about 6,000 activations of v18.95.0 through automatic updates, so it is worth confirming that version was never installed on your machines. If it was, the Nx advisory, GHSA-c9j4-9m59-847w, carries the cleanup and the credential rotation. And GitHub Enterprise Server admins who skipped GitHub's May 26 guidance still need to rotate their GPG public keys, because one copied repo held the private key behind the update-package signing key.\n\nFull write-up with the timeline and the sources: https://hol.org/blog/github-may-2026-incident-update\n\nI lead HOL, which makes Guard, a free open-source firewall for AI agents. We write these incidents up when they close, not only when they open.",
+    "developer": "kantorcodes1",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.github"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

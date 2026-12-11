@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yi7u0y",
+  "sourceItemId": "1yi7u0y",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yi7u0y/5_openai_api_production_pitfalls_that_keep_coming/",
+  "detail": {
+    "longDescription": "**Curious how other teams are handling the less obvious failure modes when wrapping the OpenAI API in production.** \n\n**A few things that have tripped up our code (and a lot of wrappers I have reviewed recently):**\n\n* Prompt caching silently missing: prefix caching only kicks in at >= 1,024 tokens in 128-token increments. Putting dynamic fields like timestamps, user IDs, or per-request RAG context near the top of the system/developer prompt quietly busts the cache every call. Moving all static instructions and tool schemas to the very front fixed it immediately.\n* Retrying every 429: insufficient\\_quota comes back as a 429 just like transient RPM/TPM limits, so a blind retry loop just hammers the endpoint forever. Checking the error code first, honoring Retry-After, and using exponential backoff with full jitter only on transient 429/5xx saved a ton of noisy alerts.\n* Unbounded tool loops: a plain while loop over tool calls without a hard max\\_steps cap (we use 6-8), per-tool timeouts, and explicit handling of refusal and incomplete responses will eventually burn budget or hang a worker.\n* Pre-flight token math missing tool schemas: counting only system + user messages with tiktoken still blows up context limits once you have verbose JSON tool definitions plus max\\_output\\_tokens reserved.\n* Running offline evals and backfills on real-time endpoints instead of the Batch API (50% cheaper with a 24h SLA, and keeps real-time RPM/TPM quota clean).\n\n**What other subtle LLM API edge cases have bitten you in production?**\n\n",
+    "developer": "newbieLeaders",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

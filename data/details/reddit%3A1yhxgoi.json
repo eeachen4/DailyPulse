@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yhxgoi",
+  "sourceItemId": "1yhxgoi",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yhxgoi/fitting_8200k_qwen38flashnext_on_43090_96_gb_vram/",
+  "detail": {
+    "longDescription": "Posted this a while back here and for what it's worth, this is 100% vibecoded. Therefore you also most likely need an agent to install this on your host. Also, this only works if you have 256GB of RAM or more.\n\nvLLM already has a function to offload KVCache to host ram. The problem however is that with the current version there are stalls which put decode to a halt when prefill runs. Until upstream vLLM fixes this, this patch might be useful to the ones who run a 4x3090 rig. The patch has a few interesting features. For example it caches up to 20 conversations in RAM to reduce prefill to a minimum, making agent turns even faster. On my testing it got up to 2k agent turns in 1h.\n\nCheck it out here: [https://github.com/Mr-Moonsilver/crazydiamond-on-ampere](https://github.com/Mr-Moonsilver/crazydiamond-on-ampere)\n\nOh, and one more note. While the first version was almost 300k LoC, this one now does it with only 11k. The trick was to not use claude code but gemini 4 neon instead. I found that claude seemed to actively sabotage the work on this project, while neon was much more clear and straightforward and produced actual results at much higher cadence. Also shoutout to ponytail for this, made abig difference too.",
+    "developer": "Mr_Moonsilver",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

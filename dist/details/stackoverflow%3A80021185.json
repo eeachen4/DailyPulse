@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80021185",
   "sourceItemId": "80021185",
+  "fetchedAt": "2026-12-11T12:22:19.024Z",
   "sourceUrl": "https://stackoverflow.com/questions/80021185/why-is-none-special-cased-in-type-hints-but-not-ellipsis-or-notimplemented",
   "detail": {
     "longDescription": "In Python's typing model, None is given special treatment to be used instead of NoneType in annotations: def get_text(valid: bool) -> str | None: return 'hello' if valid else None From the docs : When used in a type hint, the expression None is considered equivalent to type(None) . The reasons behind this design choice, from this answer , are: Writing def func(x: None) -> None is more concise than def func(x: NoneType) -> NoneType Since NoneType has exactly one instance None , using None as a type shorthand is unambiguous. It's consistent with other short type hints like Any , Self , Never ; none of which have an explicit -Type suffix. Note that these reasons are equally valid for Python's other builtin singletons (aside from True and False ), which are: Ellipsis , of type types.EllipsisType NotImplemented , of type types.NotImplementedType However, these are not special-cased, meaning they cannot be used in annotations. Instead, their respective types must be used: from types import EllipsisType, NotImplementedType def foo(x: int | EllipsisType = ...): pass def bar() -> int | NotImplementedType: pass Why does the typing system special-case None , but not Ellipsis or NotImplemented ?",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "-1"
+        "value": "0"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "170"
+        "value": "234"
       },
       {
         "label": "状态",

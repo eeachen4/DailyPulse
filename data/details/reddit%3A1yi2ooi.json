@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yi2ooi",
+  "sourceItemId": "1yi2ooi",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yi2ooi/my_3node_kubernetes_homelab/",
+  "detail": {
+    "longDescription": "I built a 3-node bare-metal cluster at home to practise what a single-node setup never shows you: HA control planes, real networking, storage that survives a node failure, GitOps and secrets.\n\n**Repo:** [https://github.com/prateekjaindev/homelab](https://github.com/prateekjaindev/homelab)\n\n**Cluster**\n\n* 3x refurbished mini PCs (i5 8th gen, 8 GB RAM, one 256 GB SSD each), wired Ethernet\n* Talos Linux 1.14, Kubernetes 1.37\n* All three nodes are control planes and run workloads. etcd runs on all three, so quorum is two and the cluster survives one node down.\n* The API sits on a virtual IP that moves to a healthy control plane. No SSH: nodes are managed with `talosctl`\n\n**Networking**\n\n* Cilium replaced Flannel and kube-proxy on the running cluster, without a rebuild. NetworkPolicy is enforced, Hubble shows the flows.\n* Gateway API with separate public and internal gateways, and cert-manager for certificates\n* Public apps go out through a Cloudflare Tunnel, so no port is open on the home router\n* Tailscale runs as a Talos extension, below Kubernetes, so `talosctl` works remotely even when the cluster is down\n\n**Storage**\n\n* Longhorn, with 2 replicas of every volume on different nodes and hourly snapshots\n* Each node has one SSD, so it's split between Talos and Longhorn rather than adding disks\n\n**Operations**\n\n* Omni holds the node config and rolls Talos upgrades one node at a time\n* VictoriaMetrics for metrics and VictoriaLogs for logs, both in Grafana, with alerts to Telegram\n* Argo CD with an app-of-apps: one root Application creates the other 8. A push to Git changes the cluster, and manual drift gets reverted.\n* External Secrets with Bitwarden Secrets Manager: Git holds only references, never secret values\n* Renovate opens PRs for chart and image updates. Merging one is the upgrade, and Argo CD rolls it out.\n\n**Write-ups, part by part**\n\n1. [Building a 3-Node Highly Available Kubernetes Homelab with Talos Linux](https://blog.prateekjain.dev/building-a-3-node-highly-available-kubernetes-homelab-with-talos-linux-0372066fe49c?sk=4c66cf9181999f9db19ac3aacabcd8e8)\n2. [Networking a 3-Node Kubernetes Homelab with Cilium, Gateway API and Cloudflare Tunnel](https://blog.prateekjain.dev/networking-a-kubernetes-homelab-cilium-gateway-api-and-cloudflare-tunnel-on-talos-362f548a2f3d?sk=d454cd4eaff4ce8a8fd0cd8e6b3d82f6)\n3. [Tailscale on Talos Linux: Secure Remote Access to a Kubernetes Homelab](https://blog.prateekjain.dev/tailscale-on-talos-linux-secure-remote-access-to-a-kubernetes-homelab-8a082d903682?sk=c4ec5ac1e782a83b5dc785211d9fd082)\n4. [Importing an Existing Talos Cluster into Omni](https://blog.prateekjain.dev/bb1fc7722eda?source=friends_link&sk=a4c4412829ef81542ca4892a0edbecec)\n5. [Persistent Storage for a 3-Node Talos Homelab with Longhorn](https://blog.prateekjain.dev/persistent-storage-for-a-3-node-talos-homelab-with-longhorn-587c05356b73?source=friends_link&sk=9093231c2d278ba92fd493098fbe237d)\n6. [Metrics, Logs and Alerts for a 3-Node Talos Homelab with VictoriaMetrics](https://blog.prateekjain.dev/metrics-logs-and-alerts-for-a-3-node-talos-homelab-with-victoriametrics-0f4a91b9d44e?sk=751eedebb5d54cc15561d59abb7e52d8)\n7. [GitOps for a 3-Node Talos Kubernetes Homelab with Argo CD](https://blog.prateekjain.dev/gitops-for-a-3-node-talos-kubernetes-homelab-with-argo-cd-336c076e93cc?source=friends_link&sk=ebda84ecdc3e2458fead2638374be51e)\n8. [Kubernetes Secrets on a Talos Homelab with Bitwarden](https://blog.prateekjain.dev/kubernetes-secrets-on-a-talos-homelab-with-bitwarden-eb5696dfb3be?source=friends_link&sk=0f6495f99946cd6de38c978dc13a4ad7)",
+    "externalUrl": "https://i.redd.it/tyzjq7bkyu6i1.png",
+    "developer": "root0ps",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80021160",
   "sourceItemId": "80021160",
+  "fetchedAt": "2026-12-11T12:22:19.024Z",
   "sourceUrl": "https://stackoverflow.com/questions/80021160/why-does-lazy-from-act-eagerly-for-many-stdlib-imports",
   "detail": {
     "longDescription": "The following Python 3.15 code should lazily import ABC , right? >>> lazy from abc import ABC But it doesn't . If I check what ABC really points to: >>> globals()['ABC'] <class 'abc.ABC'> I see that ABC has been eagerly imported instead of lazily imported . (I would expect to see <lazy_import 'abc.ABC'> if it were truly lazy, instead of <class 'abc.ABC'> .) In fact, it's not just abc . None of the following are lazily imported: >>> lazy from atexit import register >>> lazy from contextlib import suppress >>> lazy from dataclasses import dataclass >>> lazy from dis import dis >>> lazy from functools import partial >>> lazy from operator import neg >>> lazy from time import sleep Proof: >>> for name in ('register', 'suppress', 'dataclass', 'dis', 'partial', 'neg', 'sleep'): ... print(globals()[name]) ... <built-in function register> <class 'contextlib.suppress'> <function dataclass at 0x000001CF26BC6090> <function dis at 0x000001CF26B1F480> <class 'functools.partial'> <built-in function neg> <built-in function sleep> Why does lazy from ... import appear to act identically to from ... import ?",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "3"
+        "value": "4"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "124"
+        "value": "200"
       },
       {
         "label": "状态",
