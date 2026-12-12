@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yj2ov4",
+  "sourceItemId": "1yj2ov4",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1yj2ov4/are_we_defending_software_at_the_wrong_layer/",
+  "detail": {
+    "longDescription": "I've spent the better part of the last year and a half researching and developing a novel protocol for distributing and hosting web applets. The protocol is binding-agnostic, but I started with web applets loaded by sandboxed iframes with a strict security posture. [https://applet.fyi](https://applet.fyi) is an essay that sums up that experience and makes a case for the model.\n\nThe starting observation is that an app that keeps its own accounts, its own copy of your data and its own permission checks is one more thing to defend. When a dependency many apps share turns out to be compromised, each of them patches on its own schedule.\n\nGiven the [recent rise in software supply chain attacks](https://www.stepsecurity.io/blog/state-of-open-source-supply-chain-attacks), I think we should be spending considerably more time thinking about what happens once the code we trust becomes malicious.\n\nOne particularly relevant example comes from [last month's Optimizely compromise](https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update). An attacker managed to inject malicious JavaScript into customer websites. The script could skim credit card details entered directly into the page, but card details entered inside payment providers' iframes were out of reach.\n\nThe part I think is worth arguing about is Part IV in the essay. A sandbox limits what a tool can reach directly, but the protection comes from the host checking each request. A host that says yes to everything has a sandbox that protects nothing, but a host that requests permission from the user for everything becomes a nightmare to use.\n\nOf course, concentrating authority in the host makes the host an increasingly attractive target. That makes independent, interoperable host implementations a security concern in their own right. \n\nThe essay also covers why this kind of model stalled in the past with projects such as OpenDoc, Java applets and OpenSocial, and how Sandstorm, Webxdc, Matrix widgets and Puter divide similar work. \n\nMy work is far from perfect, and I did what I could to not overstate anything, but please let me know if you notice anything that could egregiously false or even subtly inaccurate. I am not claiming to invent this idea, I'm standing on the shoulders of giants with my tiny, imperfect. If you have any questions or feedback I would love to hear it; good or bad. \n\nThanks for taking time out of your day, have a good one! ",
+    "externalUrl": "https://applet.fyi",
+    "developer": "sandwichest",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "applet.fyi"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

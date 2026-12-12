@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yiwvk2",
+  "sourceItemId": "1yiwvk2",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yiwvk2/i_watched_a_tool_call_succeed_drop_its_response/",
+  "detail": {
+    "longDescription": "We spend a lot of time talking about agent reasoning and tool calling, and almost none on what happens when the Python process actually dies mid-loop.\n\nImagine your agent calls `send_email` or writes a DB record. The external API executes it, the network blips or the worker crashes before the response gets logged, and your supervisor restarts the run. Most agent loops treat tool execution as stateless—so on retry, it just fires the side effect a second time.\n\nI ran into a GitHub issue in Microsoft's Python Agent Framework describing this exact failure mode (an MCP tool completing an action before its response is lost, then re-executing on retry), and it made me realize how fragile most local agent setups are once you give them real write permissions.\n\nSo I started building **BrapAI** (`pip install brapai`) — a lightweight, local-first Python reliability layer that sits around tool execution instead of relying on blind retries.\n\n**How it works under the hood right now:**\n\n* **Intent-before-execution logging:** Before a callable runs, BrapAI writes the execution intent, arguments, and checkpoints to a local **SQLite WAL** database.\n* **Tamper-evident event trail:** Every state transition is appended to a **SHA-256 hash-chained** event log so you can inspect the exact sequence of what happened before a crash.\n* **Conservative crash recovery (**`needs_review`**):** In the current demo, if a process dies mid-run and restarts, recovery picks back up cleanly at step 23. Any in-flight call whose outcome can't be verified is quarantined into a `needs_review` state rather than automatically re-executed.\n* **Taint tracking & deterministic guards:** It also tracks untrusted inputs (e.g., blocking hidden prompt-injection instructions inside a parsed PDF from triggering sensitive downstream tools like `send_email`).\n\nhttps://i.redd.it/5r9bh19mk27i1.png\n\n\n\n**Links:**\n\n* GitHub:[https://github.com/BrapAi/brapai](https://github.com/BrapAi/brapai)\n\nThis is still early alpha—I'm building it in the open and stress-testing edge cases right now.\n\nFor those running tool-calling agents in production: how are you currently handling uncertain in-flight side effects when a worker crashes? Are you enforcing idempotency keys on every tool, using Temporal/durable execution, or just praying the loop finishes?\n\nWould genuinely appreciate any blunt feedback on the architecture or failure modes I'm missing.",
+    "developer": "sadityaA",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

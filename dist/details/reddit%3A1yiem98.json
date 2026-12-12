@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "reddit:1yiem98",
   "sourceItemId": "1yiem98",
+  "fetchedAt": "2026-12-12T12:31:41.623Z",
   "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yiem98/residual_assembly_turingcomplete_weight_space/",
   "detail": {
     "longDescription": "We wrote a small programming language for controlling Qwen inference. It started from recovering logic gates inside Qwen weights, then we composed the logic gates we found on top of each other and built a programming language inside.\n\nHere's a good intuitive example. The only input Qwen sees:\n\n    1200 dawn -75 at 0 dock\n    -1200 north 18 the 75\n    at -3 meet\n\nDepending on the Residual Assembly code\n\nReverse the words:\n\n    target qwen.records\n    emit input.words.reverse.join_space as characters\n\nSum the integers:\n\n    target qwen.records\n    emit input.integers.sum as decimal\n\nYou get different results:\n\n|Inference|Generated|\n|:-|:-|\n|||\n|Native Qwen (greedy decoding)|\\-1200 north 18 the 75|\n|Reverse the words program|meet at the north dock at dawn|\n|Sum the integers program|15|\n\nWe use the same logic to write programs and improve public Qwen3.5-4B model benchmark results. More info in the repository!\n\nIf you have any feedback or questions, please share with us below or let me know! Any ideas also welcome!\n\n[Code](https://github.com/RadiantAILabs/residual-assembly)",
     "developer": "justanother142",
-    "comments": 0,
+    "comments": 1,
     "stats": [
       {
         "label": "域名",

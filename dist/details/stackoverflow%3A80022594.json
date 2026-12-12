@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80022594",
+  "sourceItemId": "80022594",
+  "sourceUrl": "https://stackoverflow.com/questions/80022594/create-python-module-using-swig",
+  "detail": {
+    "longDescription": "I have a C++ class which I wrap into Python using swig. (The whole project setup contains also cmake). My C++ class returns some \"pointers\" as uintptr_t . I would expect to just get the value (address) in Python stored in a integer. On Linux (32bit and 64bit) all works perfect as expected. But for Windows, it doesn't work on the 64bit OS. I found different recommendations online. Some say I have to set -DSWIGWORDSIZE64 and some don't. In fact, when I define it, my project doesn't compile on Windows anymore because of the SWIG_NO_WORDSIZE64_CHECK check in the *_wrap.cxx file. I can handle and get it to work, when I write my own stdint.i file and define the types correctly (e.g. using the SWIGWORDSIZE64 macro and disable (not including) the swigarch.i. But is this really the way to do it? I think it should be handled correctly in swig and swig should be able to generate code correctly for all platforms. I mean uintptr_t is well defined on the target platform and swig should following the rule? Or do I misunderstand something? And what is the recommendation to solve that issue?",
+    "developer": "moudi",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "180"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117769074825107905",
+  "sourceItemId": "mastodon.social/117769074825107905",
+  "fetchedAt": "2026-12-12T12:31:41.623Z",
+  "sourceUrl": "https://xn--mia-g1a.retumi.fr/notes/aumvqh08qwpw00g0",
+  "detail": {
+    "longDescription": "J’ai galéré à mettre à jour mon conteneur #PostgreSQL vers la v19.\n1. Si on lance la v19 comme ça, `postgre` détecte le répertoire `/var/lib/postgresql/18/docker` et refuse de se lancer. Il est incapable de gérer la migration.\n2. J’ai essayé l’image #Docker [`tianon/docker-postgres-upgrade`](https://github.com/tianon/docker-postgres-upgrade), mais ça n’a pas très bien fonctionné (communément appelé : la prod est morte).\n3. J’ai tenté la procédure suivante :\n    1. Démarrer un conteneur temporaire `postgres:19-alpine`, en y montant mon volume actuel.\n    2. Faire un pipe `pgdump_all | psql` entre le conteneur v18 et le conteneur temporaire v19 pour convertir la base directement sur le volume existant.\n    C’est impossible pour la même raison vue en point 1.\n4. Dernière solution : tout brûler et repartir sur des bases saines.\n\n```bash\n# On évite d’alimenter la base en cours de migration.\ndocker compose down catodon\n# On sauvegarde tout dans un fichier.\ndocker exec -u70:70 postgres pg_dumpall >dump.sql\n# On termine le conteneur v18.\ndocker compose down postgres\n# On supprime la base par le 🔥 et on 🤞 pour que l’import fonctionne. 😓\ndocker volume rm retumi_postgres\n# On recrée le conteneur en v19.\nsed -i 's/postgres:18/postgres:19/' compose.yaml\ndocker compose up postgres -d --wait\n# On réimporte la base.\ndocker exec -i -u70:70 postgres psql <dump.sql\n# C’est bon, on peut relancer Catodon. 🚀\ndocker compose up catodon -d --wait\n```\n\nVoilà, si vous êtes un #sysadmin en herbe comme moi et que vous avez une base PostgreSQL dans un `compose.yaml`.",
+    "developer": "@chaton@miaŭ.retumi.fr",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "Miaŭ!"
+      }
+    ]
+  }
+}

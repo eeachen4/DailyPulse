@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yj189k",
+  "sourceItemId": "1yj189k",
+  "sourceUrl": "https://www.reddit.com/r/webdev/comments/1yj189k/showoff_saturday_senlo_update_an_mcp_server_so/",
+  "detail": {
+    "longDescription": "Hey r/webdev, quick update on Senlo, my open-source alternative to Knock. It's for lifecycle and transactional messages, sent through providers you already use (SES, Postmark, Resend, Twilio, plus Slack, Discord and Telegram hooks).\n\nThe new part is an MCP server. You connect it to Claude, ChatGPT, Cursor or Claude Code and describe the flow in plain words, for example:\n\n>when a user signs up, send a welcome email. if they don't connect their agent within a day, send a short nudge. if they still haven't sent a first email after 3 days, send a personal check-in.\n\nThe agent creates the email templates, the trigger and the automation with its wait steps and conditions. Then it runs a test, and the test emails land in your own inbox. You can also paste in existing HTML and have it turned into a Senlo template.\n\nI built my own onboarding flow this way. Doing it through the chat was a lot faster than clicking through the canvas.\n\nSome details:\n\n* cloud: [mcp.senlo.io/mcp](http://mcp.senlo.io/mcp) with OAuth, so you just add it as a connector\n* self-hosted: connect by URL with an API key\n* the MCP server is MIT, the core is AGPL\n* new cloud accounts get a few sandbox test sends, so you can try it before adding your own provider\n\nRepo: [github.com/IgorFilippov3/senlo](http://github.com/IgorFilippov3/senlo)  \nDocs: [senlo.io/docs/agents/mcp](http://senlo.io/docs/agents/mcp)\n\nI'd love feedback, especially from anyone who has set up onboarding or win-back flows by hand.",
+    "externalUrl": "https://i.redd.it/oyab4facz37i1.png",
+    "developer": "Then_Dragonfly2734",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

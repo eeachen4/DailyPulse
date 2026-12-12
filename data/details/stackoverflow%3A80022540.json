@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022540",
   "sourceItemId": "80022540",
+  "fetchedAt": "2026-12-12T12:31:41.623Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022540/pandas-caching-issue",
   "detail": {
     "longDescription": "I have the below function that is getting called repeatedly. The data frames are all ~80MB and the resulting PNG is ~1MB. I was expecting Python to deallocate the memory taken up by the data frame when the function is exited but this does not appear to be the case. As my files are looped through & converted the RAM slowly fills until I get a memory error & my code crashes. I saw a similar issue reported in this SO post from nearly 10 years ago! Is this, as suggested in the post above, an issue with Pandas caching in the background? There is nothing else going on elsewhere in the code, Just a loop manipulating a string then calling the function. If it is a Pandas caching issue, is there a way of stopping Pandas doing this? def plot_save_spec_data(x_file, file_to_save): df = pd.read_csv(x_file, header=0) fig, axs = plt.subplots(3, 1, dpi=300) axs[0].specgram(df['x'], NFFT=128, noverlap=64) axs[1].specgram(df['y'], NFFT=128, noverlap=64) axs[2].specgram(df['z'], NFFT=128, noverlap=64) axs[0].axis('off') axs[1].axis('off') axs[2].axis('off') fig.tight_layout() fig.savefig(file_to_save, bbox_inches = 'tight', pad_inches = 0, dpi=300) plt.close()",
     "developer": "DrBwts",
-    "comments": 1,
+    "comments": 2,
     "stats": [
       {
         "label": "分数",
@@ -14,11 +15,11 @@
       },
       {
         "label": "回答",
-        "value": "1"
+        "value": "2"
       },
       {
         "label": "浏览",
-        "value": "52"
+        "value": "133"
       },
       {
         "label": "状态",

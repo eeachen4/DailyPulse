@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yj2k6j",
+  "sourceItemId": "1yj2k6j",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yj2k6j/gave_my_coding_agent_just_one_allowed_test/",
+  "detail": {
+    "longDescription": "I hand coding jobs to my local agent. It works in a copied folder so the real one never gets touched. To keep it safe I only allowed the exact test command, plus running scripts inside the folder.\n\nBut the agent kept getting stuck and it was driving me nuts, so this week I went through all the logs so far. 18 of 20 jobs hit that wall, and almost every block was normal stuff (pip show, checking its own localhost preview, running one test file).  \n\n\nOne run (Qwen4 35B-A3B) got pytest rejected 12 times, so it wrote 11 throwaway diagnostic scripts instead. 160 steps and it never once edited the file it was supposed to fix.\n\n\n\nNow I changed it so everything inside the copied folder is open and only a short list gets blocked without asking (push, installs outside, writes outside the folder, uploads). Haven't measured if it's actually better yet, still poking at it today 😢\n\n\n\nHow do you scope yours? Allowlist, blocklist, or just a container?",
+    "developer": "Stunning-Sherbet1853",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
