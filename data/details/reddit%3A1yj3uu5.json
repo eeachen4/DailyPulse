@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yj3uu5",
+  "sourceItemId": "1yj3uu5",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yj3uu5/classical_machine_learning_in_pure_c_fast_and/",
+  "detail": {
+    "longDescription": "Built a machine learning stack in pure C (C11 more precisely) comprising:\n\n\\- [cyplot](https://github.com/mancap314/cyplot): scientific plotting. Very similar in syntax and rendering to ggplot2 in R, but much faster. Can output in png, svg, pdf...\n\n\\- [crunch](https://github.com/mancap314/crunch): data wrangling, think pandas, py-arrow, dplyr. Beats Rust Polars on every benchmark (at least locally with 5M-rows dataframes)\n\n\\- [crater](https://github.com/mancap314/crater): classical machine learning algorithms, think scikit-learn. Apropos scikit-learn, this one is interesting: crater is between 1.15x and 42x faster. It's often said scikit-learn and other Python libraries are fast anyway because their backend is in C, but you can get huge performance gains by rewriting them in pure C.\n\nLast but not least, you can use those three together in Jupyter notebooks or even on Google colab with [calfon](https://github.com/mancap314/calfon), see [colab demo](https://colab.research.google.com/github/mancap314/calfon/blob/main/notebooks/colab_quickstart.ipynb).\n\nAnother point besides performance was to make those libraries ergnomics, means easy to use with familiar syntax, which is often a weakness of C code. For this I leverage [fluent interface in C](https://opensource.googleblog.com/2026/11/fluent-interface-in-c-look-ma-no-this.html) pretty heavily. Code then looks like that:\n\n    Plot *p = cyplot(df, aes(\"region\", \"revenue\", .fill = \"region\"))\n        ->geom_col(.width = 0.6)\n        ->labs(.title = \"Revenue (qty >= 2)\", .x = \"Region\", .y = \"Revenue ($)\")\n        ->theme_minimal()\n        ->theme(.legend_position = \"none\")\n        ->keep();\n    \n    \n    calfon_show_plot(p, 680, 380);\n\nHappy to hear your feeback about it!\n\n",
+    "externalUrl": "https://github.com/mancap314/calfon",
+    "developer": "WiseWindow4881",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "github.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

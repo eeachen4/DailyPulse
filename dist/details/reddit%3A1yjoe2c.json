@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yjoe2c",
+  "sourceItemId": "1yjoe2c",
+  "sourceUrl": "https://www.reddit.com/r/artificial/comments/1yjoe2c/cloudflares_clef_2_a_decision_model_that_returns/",
+  "detail": {
+    "longDescription": "Cloudflare released Clef 2 on December 11, the second generation of its decision models, on Workers AI with open weights on Hugging Face under Apache 2.0.\n\nInstead of generating text, it takes a situation (text, JSON, and up to 32 images per request) plus typed questions with fixed allowed answers, and returns a probability for every allowed answer in a single pass. It is built on a Qwen4-35B-A3B mixture-of-experts backbone, responds in about 100 ms on a typical request per Cloudflare, and costs $0.24 per million input tokens with no charge for output tokens. The benchmark gains over the first Clef are Cloudflare's own numbers, so take those with the usual grain of salt.\n\nWhat I find interesting is the category itself. For classification, routing, and triage jobs, the usual pattern is: prompt a chat model, get text back, parse the JSON, hope it followed the schema. A model whose native output is a calibrated-looking probability over a fixed answer set skips that whole layer, and the threshold becomes an explicit knob you control.\n\nWhere would you actually trust something like this in production, and where would the fixed-answer format break down for you?\n\nSource: https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+    "developer": "winer666",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.artificial"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

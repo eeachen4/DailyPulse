@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yjrgt2",
+  "sourceItemId": "1yjrgt2",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yjrgt2/running_multiple_ai_coding_agents_in_isolated/",
+  "detail": {
+    "longDescription": "I have a dedicated machine running Fedora Silverblue (immutable) with my local LLM backend (via Radiance) already up and running in a container.\n\nSince I haven't settled on a single AI agent yet, I want to test several without cluttering the host OS with leftover dependencies and configs. My goal is to keep everything clean by running each agent in its own isolated, rootless Podman container.\n\nRight now, I have Hermes Agent running via its official container, launching it from the host with:\n\n    podman exec -it hermes-agent hermes\n    \n\nI'm running into two main friction points with this setup:\n\n1. **Observability:** I want to monitor all my agents centrally using **herdr** (and potentially **rex** down the road). Because the container isn't herdr-aware out of the box, I had to pass a bunch of extra flags and mounts just to get Hermes to show up in the herdr console.\n2. **Inter-agent awareness:** Because each agent is strictly isolated in its own container, they can't see each other or coordinate.\n\nIs anyone running a similar containerized multi-agent workflow and willing to share how you handle IPC, shared state, or observability? Or am I overengineering this and better off just installing the agents directly on the OS (or inside a single shared Distrobox/Toolbox)?",
+    "developer": "WouterC",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

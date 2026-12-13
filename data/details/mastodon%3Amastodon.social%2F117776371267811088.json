@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117776371267811088",
+  "sourceItemId": "mastodon.social/117776371267811088",
+  "fetchedAt": "2026-12-13T10:18:20.588Z",
+  "sourceUrl": "https://blahaj.zone/notes/auoq0qfi05g703db",
+  "detail": {
+    "longDescription": "Let’s say I have a list of a large number if primary keys of a table in postgres and want to query those rows, what is the cleanest way to do this in python?\n\nI envision something like \n```python\nwith db.cursor() as curr:\n    curr.executemany('SELECT value FROM table WHERE key = %s', keys)\n    values = curr.fetchall()\n```\n\nThis does however not work for several reasons: `executemany` does not work with `SELECT`-statements, even in cases where `executemany` can return values it doesn’t quite work with `fetchall` as one might think, and psycopg doesn’t quite understand the list-format.\n\nI’m considering to just call `curr.execute` in a loop, but that feels dirty. Stackoverflow suggests concatenating the keys in python and using an `IN` statement, but that feels like a highway to SQL-injections and I don’t want to risk fucking up *that* badly.\n\nAnother thing I’ve considered is creating a table that stores the keys, insert into that with `executemany`, and then run something like`SELECT value FROM table JOIN tmp_table USING (key) where tmp_table.transaction_id  = %s;`, but that feels kinda silly too…\n\nI’d be very happy to get good advice here. 😊\n\n#postgres #postgresql #psycopg #python #programming",
+    "developer": "@Fiona@blahaj.zone",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "2"
+      },
+      {
+        "label": "转发",
+        "value": "7"
+      },
+      {
+        "label": "网站",
+        "value": "Blåhaj Zone"
+      }
+    ]
+  }
+}

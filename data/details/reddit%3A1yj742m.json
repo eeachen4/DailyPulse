@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yj742m",
+  "sourceItemId": "1yj742m",
+  "sourceUrl": "https://www.reddit.com/r/productivity/comments/1yj742m/how_do_you_turn_a_notion_database_into_a_field/",
+  "detail": {
+    "longDescription": "The queue is already a database. A field support ticket is a row with a fixed set of fields: customer, site, what broke, who is assigned, status, and when it came in. If that data already lives in Notion, don't stand up a second system of record. Add the missing properties to the existing database and treat it as the queue.\n\n\n\nThe part that fails first is entry. Notion tables on a phone are not usable by someone standing next to a broken unit. Give the technician one screen: pick the customer, describe the issue, attach a photo, submit. If the form writes back into the same database, the office sees the ticket without anyone copying it over. That copy step is the bottleneck, and it is also where data gets mis-keyed.\n\n\n\nThen permissions. A filtered view is not access control. If a technician can see the URL, they can eventually see something they should not. The office needs the full queue, a technician needs only their assigned tickets, and neither should need a workspace seat to get in. Row-level permissions tied to the login are the difference between a shared link and an actual queue.\n\n\n\nKeep the status flow small. New, assigned, in progress, waiting on a part, done. The more states you add, the more places a ticket can sit and rot. Decide who can move a ticket between states and make that the only thing they can edit.\n\n\n\nThe last test is whether edits come back. If a technician marks a job done and someone in the office still has to update the Notion row by hand, the queue is a published view, not a working system. Two-way sync is the line between the two. The ticket has to land in Notion without you in the middle, or you have just moved the copy-paste somewhere less visible",
+    "developer": "sameerss",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.productivity"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
