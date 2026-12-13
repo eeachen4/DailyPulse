@@ -1,6 +1,6 @@
 import { appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { coverageGateFailures, healthGateFailures } from '../sourceHealth';
+import { evaluateHealthGate } from '../healthGate';
 import { SOURCES, SOURCE_META, type FeedData, type Source, type SourceHealth } from '../types';
 
 function statusLabel(entry: SourceHealth): string {
@@ -37,6 +37,16 @@ function markdownTable(health: SourceHealth[]): string {
   ].join('\n');
 }
 
+function ratioEnv(value: string | undefined, fallback: number): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1 ? parsed : fallback;
+}
+
+function countEnv(value: string | undefined, fallback: number): number {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
 async function main(): Promise<void> {
   const filePath = path.resolve(process.cwd(), 'data/daily.json');
   const data = JSON.parse(await readFile(filePath, 'utf-8')) as FeedData;
@@ -49,28 +59,43 @@ async function main(): Promise<void> {
 
   const report = markdownTable(health);
   console.log(report);
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, report + '\n', 'utf-8');
-  }
 
-  const failures = healthGateFailures(health);
   const configuredRequired = process.env.REQUIRED_SOURCES?.split(',')
     .map((source) => source.trim())
     .filter((source): source is Source => SOURCES.includes(source as Source));
   const requiredSources = process.env.REQUIRE_ALL_SOURCES === 'true'
     ? SOURCES
     : configuredRequired ?? [];
-  const missing = coverageGateFailures(health, requiredSources);
-  const reasons = [
-    failures.length
-      ? `关键来源超过连续失败上限：${failures.map((entry) => `${entry.source}(${entry.consecutiveFailures})`).join(', ')}`
-      : undefined,
-    missing.length
-      ? `本轮来源覆盖不足：${missing.map((entry) => entry.source).join(', ')}（${SOURCES.length - missing.length}/${SOURCES.length}）`
-      : undefined,
-  ].filter(Boolean);
-  if (reasons.length) throw new Error(reasons.join('；'));
-  console.log('[check:health] 通过');
+
+  // 局部降级只告警；只有系统性问题（覆盖率过低、多个关键来源同时
+  // 长期超限、关键来源无可用数据）才让 workflow 失败并阻止部署。
+  const { failures, warnings } = evaluateHealthGate(health, {
+    requiredSources,
+    minCoverageRatio: ratioEnv(process.env.HEALTH_GATE_MIN_COVERAGE_RATIO, 0.5),
+    maxCriticalFailures: countEnv(process.env.HEALTH_GATE_MAX_CRITICAL_FAILURES, 1),
+  });
+
+  for (const warning of warnings) {
+    console.warn(`[check:health] 警告：${warning}`);
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      console.log(`::warning title=DailyPulse 来源健康::${warning}`);
+    }
+  }
+
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const notes = [
+      ...warnings.map((warning) => `- ⚠️ ${warning}`),
+      ...failures.map((failure) => `- ❌ ${failure}`),
+    ];
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      report + (notes.length ? `${notes.join('\n')}\n\n` : ''),
+      'utf-8',
+    );
+  }
+
+  if (failures.length) throw new Error(failures.join('；'));
+  console.log(warnings.length ? '[check:health] 通过（有警告）' : '[check:health] 通过');
 }
 
 main().catch((error) => {
