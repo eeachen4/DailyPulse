@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yjwfrs",
+  "sourceItemId": "1yjwfrs",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yjwfrs/save_iclr_2026_gene_block_attention_via_optimal/",
+  "detail": {
+    "longDescription": "We recently had **SAVE** (*A Generalizable Framework for Multi-Condition Single-Cell Generation with Gene Block Attention*) accepted at ICLR 2026 and released the cleaned-up PyTorch implementation (`sc-save v0.2.0`).\n\n### Research Question\nIn vision, ViT patchifying exploits a 2D spatial grid to compress inputs into a short token sequence. In single-cell RNA-seq, each cell is a sparse, **unordered** vector of ~20,000 genes with no spatial grid. Flat gene-level Transformer attention scales as O(G²) (~2,391 min on a single RTX 3090 in our Heart benchmark), while flat MLPs ignore functional modularity across biological pathways.\n\n### Method\n1. **Semantic Optimal-Transport Patchifying (Gene Blocks)**:\n   - Represent each gene by its 1,536-dim LLM embedding (GenePT from NCBI gene summaries).\n   - Run iterative **balanced Optimal Transport** clustering to soft-partition ~20k unordered genes into `L` equal-size, pathway-coherent Gene Blocks of shape `(N, L, K)` (default `K=3200, L=6`).\n   - Self-attention now runs over `L=6` blocks instead of ~20k genes (`O(L²)` vs. `O(G²)`), reducing RTX 3090 training time from **2,391.2 min (`K=1`) to 12.5 min (`K=3200`, 191× speedup)** and **9.0 min (`K=5600`, 266×)**. In ablation, removing Gene Block Attention degrades Heart generation from WD 8.30 to 8.89.\n2. **Gene-Block Attention VAE + DiT Conditional OT Flow Matching**:\n   - Stage 1 encodes block-structured expression into pathway-organized latents via a Gene-Block Attention VAE.\n   - Stage 2 trains a DiT velocity field with Optimal-Transport conditional Flow Matching, `AdaLN` conditioning, stochastic **condition masking (`p=0.6`)**, and **multi-condition classifier-free guidance** sampled with a 20-step ODE.\n   - Condition masking allows a single trained model to handle 1–5 compositional covariates—including held-out unseen covariate combinations—as well as zero-shot batch effect correction and out-of-sample perturbation prediction.\n\n### Summary of Benchmarks\n- **Dual-condition generation (WD ↓)**: Heart **8.30** (vs. 12.57 CFGen), PBMC **5.37** (vs. 11.38 scDiffusion), Lung **4.37** (vs. 13.89 scDiffusion).\n- **5-condition unseen combination extrapolation (Lung Cancer, WD ↓)**: **4.63** paper / **4.42** v0.2.0 (vs. 5.29 scDiffusion).\n- **Leave-one-out perturbation prediction (PBMC IFN-β, 7 cell types)**: **0.96 PCC / 0.86 R²** (vs. 0.94 / 0.84 scGEN).\n- **Zero-shot batch effect correction (scIB ↑)**: Lung **0.81**, Heart **0.80**, PBMC **0.83**.\n- **Scaling (`v0.2.0`)**: Streaming randomized PCA + tiled RBF-MMD keeps 196k-cell Tabula Muris (× 22.4k genes) within 52 GB RAM.\n\n### Open Questions for Discussion\nWe’d be curious to hear perspectives on two methodological questions:\n1. For other high-dimensional **unordered** scientific modalities (tabular, proteomics, multi-omics), have people found prior-guided OT partitioning more effective than fully learned slot/set tokenization?\n2. Any lessons on condition-masking schedules (`p=0.6` here) when scaling compositional multi-condition CFG beyond 5 covariates?\n\n**Paper**: https://arxiv.org/abs/2604.16776  \n**Code**: https://github.com/fdu-wangfeilab/sc-save",
+    "developer": "leikaho",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ykg36w",
+  "sourceItemId": "1ykg36w",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1ykg36w/lockjaw_a_free_opensource_cli_that_finds_which/",
+  "detail": {
+    "longDescription": "HashiCorp's advice after HCSEC-2026-64 was to pin with lock files and pause auto-upgrades. But a list of version numbers leaves two questions open:\n\n* Which jobs can silently select a different version?\n* Which repos could we actually inspect?\n\nLockjaw answers both. It's a free, MIT-licensed CLI that connects each pipeline to its installer, working directory, lock file and image.\n\nWhat it traces\n\n* Terraform CLI and providers: version files, installers, HCL constraints, lock files, ignore rules, init -upgrade\n* Who picks it up: GitHub Actions, reusable workflows, Azure Pipelines, variable templates, shared repos\n* Everything else that drifts: modules, Docker stages, service images, Compose, tool downloads, update automation\n* What it couldn't read: unsupported expressions, missing references and possible HCP Terraform use get flagged, not silently passed\n\nScan one checkout or your whole fleet\n\n* \"lockjaw scan .\" works offline, with no account and no Terraform binary\n* \"lockjaw scan gh:your-org ado:your-org\" audits GitHub and Azure DevOps from one terminal with a read-only token\n* Pass an expected inventory to catch repos your token couldn't see\n\nGo from findings to fixes\n\n* Interactive TUI: filter by rule, check coverage, press \"o\" to open the exact file at the scanned commit\n* HTML report that ranks the repos and rules behind the most failures\n* \"lockjaw tickets\" writes ready-to-file tickets with an owner\n* \"lockjaw fix --dry-run\" previews the lock commands to run\n* \"lockjaw diff before.json after.json\" proves the fix landed\n* \"lockjaw consumers --of org/team/shared --expect-ref v1.2.0\" shows who calls a shared workflow and who's on the wrong tag\n\nFits your team\n\n* GitHub Action on the Marketplace that fails the build on high-severity findings\n* Agent skills let an AI agent run a scoped audit or read a saved report without fetching code again\n* Export to JSON, SARIF, CSV, TSV, YAML or Markdown\n\nIt complements lock files, Renovate, TFLint, Checkov/Trivy and Scorecard. It's a preview, with 11 example trees (including Terragrunt and Docker) you can scan right now.\n\n[https://github.com/Excoriate/lockjaw](https://github.com/Excoriate/lockjaw)",
+    "developer": "Many_Guava_9071",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ykgrob",
+  "sourceItemId": "1ykgrob",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ykgrob/qwen435ba3b_running_on_a_2020_oneplus_nord_at_12/",
+  "detail": {
+    "longDescription": "I got Qwen4-35B-A3B running on my old OnePlus Nord, all offline. It writes about 12 tok/s on code on the phone's own CPU, with no GPU and no cloud. The video is unedited.\n\nMeasured on the phone:\n- 11.9 tok/s decode on code (12.5 on the best prompt), 15 to 17 tok/s prefill\n- 87.4% same top token as the full Q8 model, on held-out text it never saw in tuning (PPL and KLD in the repo)\n- 7.9 GB RAM on a 12 GB phone, Snapdragon 765G\n\nHow it fits:\n- Every routed expert is about 2 bits in our own format, tuned against the full model\n- The 192 busiest experts per layer stay in RAM, ranked from real chat and code traffic, and the rest stream from flash\n- 4 experts per token instead of 8\n- Qwen4's own MTP head, retrained for 4 experts, drafts up to 10 tokens and the model checks them in one pass, so code gets 3 to 4 tokens per pass\n- A small C engine that pins everything in hugepages on the fast cores\n\nStock llama.cpp did 3.8 tok/s on the same phone. Every step after that had to win a two-run race on the phone, with a pause whenever it went over 42°C, and all the logs are in the repo, including what lost (the GPU, the Hexagon DSP, draft trees, 3 experts per token).\n\nSetup is one sentence to your coding agent: \"This is my phone. Get Qwen4 running on it.\" It checks your phone, walks you through root, pulls the 24 GB pack and starts an OpenAI-compatible server you can reach from anywhere over Tailscale.\n\nThe phone in your drawer can be your own private AI now. Full disclosure, it's ours, and all of it is open source.\n\nRepo: https://github.com/off-grid-ai/qwen4-phone\nModel: https://huggingface.co/off-grid-ai/qwen4-35b-a3b-phone",
+    "externalUrl": "https://v.redd.it/j12wudqi4h7i1",
+    "developer": "alichherawalla",
+    "comments": 49,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

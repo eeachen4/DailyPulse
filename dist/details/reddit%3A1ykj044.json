@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ykj044",
+  "sourceItemId": "1ykj044",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1ykj044/how_are_you_pinning_and_updating_github_actions/",
+  "detail": {
+    "longDescription": "Several people in this sub are dealing with supply chain attacks, and the usual advice is to pin third-party actions to a full commit SHA instead of a tag. In practice I'm finding that pinning creates its own work, because each update needs a manual SHA change and review.\n\nRight now we pin the actions we use most and let Dependabot propose updates for the rest. The part I'm less sure about is review. A bump PR can look like a routine version change, but it's still new code running with access to our CI secrets.\n\nA few things I'm trying to work out:\n\n1. Do you pin by SHA, by tag, or both? How do you keep the pins from going stale?\n2. When Dependabot proposes an action update, what do you check before merging it?\n3. Have you limited which secrets or permissions each workflow gets, so a compromised action can't reach everything?\n\nI'd like to hear what has held up in practice, including what you stopped doing because it wasn't worth the effort.",
+    "developer": "Big_Muffin8280",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ykiyrb",
+  "sourceItemId": "1ykiyrb",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ykiyrb/is_dual_epyc_a_good_idea/",
+  "detail": {
+    "longDescription": "I'm window-shopping for a rig to run Maya or equivalent to host inference for 300\\~500 GB models, and so far I narrowed down the search to:\n\n|1. Dual Epyc||\n|:-|:-|\n|ASRock Rack ROME2D16-2T|£1300|\n|AMD Epyc 7443 x2 (24+24 cores, 48+48 threads)|£440|\n|32GB DDR4 x16 (16 channels)|£2048|\n|*TOTAL*|*\\~£3800*|\n|**2. Single Epyc**||\n|Gigabyte MZ32-AR0|£440|\n|AMD Epyc 7443 (24 cores, 48 threads)|£220|\n|32GB DDR4 x16 (8 channels)|£2048|\n|*TOTAL*|*\\~£2700*|\n|**3. Threadripper**||\n|Asrock WRX80|£1300|\n|Threadripper 5965WX (24 cores, 48 threads)|£1100|\n|64GB DDR4 x8 (8 channels)|£4000|\n|*TOTAL*|*\\~£6400*|\n\nAll three configurations would mount 96GB VRAM with 2x RTX4090 48GB (if I can find them) or 2x A6000 or 3x R9700 PRO. Adding more GPUs is not really an option as I want to stay below 1200W total.\n\nI don't think that the Threadripper cuts it - the 64GB sticks are a lot more expensive than 2x the 32GB ones; the CPU is utterly anemyc for the price tag too.\n\nGetting a dual Epyc, compared to a single Epyc, would give me:\n\n* 2x CPU power\n* 2x RAM bandwidth (204 -> 408 GB/s theoretical ceiling), as long as the experts are evenly allocated across the two CPUs\n* 4 -> 3 PCIe x16 slots (the ROME2D16-2T has 4, but the fourth one is connected to the second CPU which I understand is a big no-no for all-reduce?). Not a big deal since I can't afford the heat of a 4th GPU anyway.\n* More complexity that the inference engine needs to deal with (it must be NUMA aware; it seems that Maya is already?)\n* Slower host memory -> GPU cache expert migration due to half the data needing to cross the infinity fabric\n* \\+200W TDP\n* \\+£1100 price tag\n\nI understand that with Strata/Maya the decode speed should be roughly proportional to\n\n`p(cache) * VRAM bandwidth + (1 - p(cache) ) * host RAM bandwidth`\n\nwhere p(`cache`) is the % of cache hits on the VRAM expert cache,whereas prefill is  \n\n\n`p(cache) * GPU FLOPS + (1 - p(cache) ) * CPU FLOPS`\n\nSo the dual Epyc seems to be a good deal to me, particularly given the low amount of VRAM I will have available. 96 GB VRAM, minus dense tensors and context, should give me roughly \\~70 GB for experts cache, or \\~14% for of the total, which makes me hope for a 30\\~40% cache hit rate. Meaning that the decode speed on CPU is going to matter a lot.\n\nIs it a good idea to go for dual epyc instead of just sticking to single epyc?\n\nAm I delusional? Is this rig going to be abysmally slow no matter what? My back-of-the-envelope theoretical maths returns \\~40 tok/s, before drafter, before experts cache.\n\n",
+    "externalUrl": "https://i.redd.it/6jfmdzrtoh7i1.jpeg",
+    "developer": "crusaderky",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

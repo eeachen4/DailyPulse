@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ykjmak",
+  "sourceItemId": "1ykjmak",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ykjmak/my_personal_benchmark_cpuonly_gptoss20b_ollama_vs/",
+  "detail": {
+    "longDescription": "I am running a small server with these specs on a Lenovo Thinkcentre 720q\n\nAs I am running quite a few containers on my **Debian** Server on a Lenovo Thinkcentre 720q and some of the containers utilize or can utilize an AI, therefore I finally wanted to test a few runtimes as this sub tends to get a **bit hyperbolic** when talked about them and i guess the loudest people havent even conducted a test.\n\n**Setup**\n\n* i7-9700 (6 cores available), 32 GB RAM, no GPU\n* Ollama + LocalAI: Docker containers\n* llmster: installed directly on the OS\n* Model: gpt-oss-20b MXFP4 (Ollama library for Ollama, ggml-org GGUF for LocalAI and llmster)\n* Client: separate PC on the LAN, OpenAI API with streaming, 3 runs per test, 150 output tokens, random prefix on every prompt to avoid prompt caching\n\n**Results** (one request at a time)\n\n|\\-|llmster\\*|LocalAI|Ollama|\n|:-|:-|:-|:-|\n|Generation (tok/s)|7.3|7.2|6.4|\n|Time to first token, short prompt|4.1 s|2.6 s|2.5 s|\n|Prompt processing (tok/s, \\~860-token prompt)|15.1|27.2|31.7|\n|Time to first token, long prompt|56.9 s|31.7 s|27.2 s|\n\n\\*llmster only used 2 threads; the others used 6. No idea why and I spent a bit too much time trying to find a parameter or something.\n\n**Takeaways**\n\n* Generation speed is basically the same everywhere. It's limited by memory bandwidth: llmster hit 7.3 tok/s on just 2 threads.\n* Prompt processing is the real bottleneck on CPU. Ollama was \\~17% faster than LocalAI there. Note that Ollama runs gpt-oss on its own engine, while the other two use llama.cpp.\n* CPU % is misleading: Ollama showed \\~85% load, LocalAI 100%, yet Ollama was faster. llama.cpp threads busy-wait for work, which shows up as load according to Daddy AI\n* Bottom line for single-user chat: pick whatever you like (if you dont care about the politics around ollama). Long prompts hurt everywhere (4k tokens ≈ 2 min before the first word).\n\n\\*\\*I will not test concurrent requests because its gonna be in the token range of around **too long**/s.\n\n**tl;dr: Don't read if you have a gpu or even slightly AI fitting hardware. Even 20bMOE is too much in terms of speed for non gpu stuff.**",
+    "developer": "Nautisop",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -2,15 +2,16 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022696",
   "sourceItemId": "80022696",
+  "fetchedAt": "2026-12-14T11:02:54.145Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022696/pyqt6-qfiledialog-is-very-laggy-on-linux",
   "detail": {
-    "longDescription": "When I use a QFileDialog in a Qt Application, it is extremely laggy. Whenever I change a folder, it takes 1 or 2 seconds to load it, even if there are only a few files in it. I've read that network drives can be an issue, but I am haven't mounted any. Below is an example script. After clicking the button, the Open Dialog appears as expected, but is continuously laggy. Has anyone come across a similar issue? Do you have an idea, what may cause it? from PyQt6 import QtWidgets import sys class MainWindow(QtWidgets.QMainWindow): def __init__(self): super().__init__() button = QtWidgets.QPushButton() button.setText(\"Open\") button.clicked.connect(self.open) self.setCentralWidget(button) def open(self): file, _ = QtWidgets.QFileDialog.getOpenFileName(self, \"Open\", options=QtWidgets.QFileDialog.Option.DontUseCustomDirectoryIcons) if __name__==\"__main__\": app = QtWidgets.QApplication(sys.argv) window = MainWindow() window.show() app.exec() Here is some info on my system: Linux Debian 12 Desktop: Plasma 5.27.5 (also tested a Wayland session, same result) Window Manager: KWin I am using Python 3.11.2 and I've tried pyqt5=5.15.11 pyqt6=6.12.1 pyside6=6.12.1 all with the same result.",
+    "longDescription": "When I use a QFileDialog in a Qt Application, it is extremely laggy. Whenever I change a folder, it takes 1 or 2 seconds to load it, even if there are only a few files in it. I've read that network drives can be an issue, but I am haven't mounted any. I also have no external drives mounted. Below is an example script. After clicking the button, the Open Dialog appears as expected, but it lags for a few seconds every time I change directory. In htop I can see that the test programm uses 100% of a CPU core during the lag. When the directory is finished loading, the CPU load goes down. I tried the following with the same result: options=QtWidgets.QFileDialog.Option.DontUseNativeDialog a global PyQt6 installation ( apt install python3-pyqt6 ) Has anyone come across a similar issue? Do you have an idea, what may cause it? from PyQt6 import QtWidgets import sys class MainWindow(QtWidgets.QMainWindow): def __init__(self): super().__init__() button = QtWidgets.QPushButton() button.setText(\"Open\") button.clicked.connect(self.open) self.setCentralWidget(button) def open(self): file, _ = QtWidgets.QFileDialog.getOpenFileName(self, \"Open\", options=QtWidgets.QFileDialog.Option.DontUseCustomDirectoryIcons) if __name__==\"__main__\": app = QtWidgets.QApplication(sys.argv) window = MainWindow() window.show() app.exec() Here is some info on my system: Linux Debian 12 Desktop: Plasma 5.27.5 (also tested a Wayland session, same result) Window Manager: KWin I am using Python 3.11.2 and I've tried pyqt5=5.15.11 pyqt6=6.12.1 pyside6=6.12.1 all with the same result.",
     "developer": "Tomper",
     "comments": 1,
     "stats": [
       {
         "label": "分数",
-        "value": "1"
+        "value": "2"
       },
       {
         "label": "回答",
@@ -18,11 +19,11 @@
       },
       {
         "label": "浏览",
-        "value": "125"
+        "value": "196"
       },
       {
         "label": "状态",
-        "value": "未回答"
+        "value": "已回答"
       }
     ]
   }

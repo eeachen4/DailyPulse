@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50888204",
+  "sourceItemId": "50888204",
+  "fetchedAt": "2026-12-14T11:02:54.145Z",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50888204",
+  "detail": {
+    "longDescription": "UtilityMeter 2 is a local-first Android app for tracking different utilities, like electricity, water, gas, etc. It also allows user to calculate potential bills, and see a charts with consumption over time and forecasts usage. It doesn&#x27;t require internet to work, no need in account or login. You just install the app and track your utilities locally, while still having an option of a cloud backup. Idea sound pretty straightforward, but almost ten years ago, I was unable to find any decent app for utility tracking which didn&#x27;t look ugly, or wasn&#x27;t overcrowded with unnecessary feature. So I had to build my own. It had to be written in Java back then and I didn&#x27;t have much Android experience back then, so making the first version suitable for publishing took me nearly a year. Over time it has quietly picked up over a thousand of users. But my priorities shifted and I stopped updating it, until last year when Google Play warned me they would take down my app for being technically outdated. I was ready to let it go, but I&#x27;ve changed my mind after a few loyal users started to email me asking if there will be any updates to the app. It was no longer compatible with their new phones, but they had years of data in it. Updating the old codebase turned out to be an impossible challenge, since almost every library and workaround I used became obsolete. I decided to rewrite it from scratch in modern stack with Kotlin, Jetpack Compose and Room. A bit challenging part was to get a proper data migration, so none of my loyal users would lost their history. AI tools were gave me a nice boost on the start with structuring and boilerplate code, but progress significantly slowed down as the app became more complex. Writing code wasn&#x27;t the hard thing anymore. So most of the evenings during those six months went into writing requirements, making architectural decisions, and testing edge cases. The basic version went live in May 2026, and then version 2.1 followed another six months later with the features users asked for most for all those years. A few tech details that were interesting for me to work on: - irregular readings: readings had to be interpolated to exact calendar boundaries (daily, monthly, quarterly, yearly) so charts stay accurate even if user logs on random days, with a basic rate forecasting for incomplete periods. - multi-tariff and tiered billing: many people were using multi-zoned utilities, so I had to group 2 or 3 sub-meters into a single composite meter (day&#x2F;night, T1-2-3 etc.), along with flat or stepped&#x2F;tiered pricing and reccurent standing charges. - practical meter-reading UX: built-in flashlight toggle is one of the main buttons. - I consciously skipped adding automatic readings OCR, because it does not makes sense to spend time on trying to recognize &lt;10 digits in a rather dark room instead of typing them by yourself. I&#x27;m still using my own app on a regular basis, and I think that solving your own problem first and then finding people who can use this solution is bringing the most joy for me as developer.",
+    "externalUrl": "https://play.google.com/store/apps/details?id=info.oleksandr.utilitymeter&hl=en",
+    "developer": "cry0",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

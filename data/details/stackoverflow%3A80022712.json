@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022712",
   "sourceItemId": "80022712",
+  "fetchedAt": "2026-12-14T11:02:54.145Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022712/yahoo-finance-api-cant-get-pre-market-data-for-new-23-hour-trading",
   "detail": {
     "longDescription": "I'm using Yahoo Finance to download 1 minute stock price data. However I can't seem to get it to return data for the new pre-market. Its new hours are 20:00 to 21:00 Eastern, (01:00 to 02:00 UTC). When I set the include_pre_post=True I get 16 hours of data not 23. The returned data is 09:00 to 01:00 UTC the next day, so all the post market data is there but 7h of pre-market I expected to see is missing. I installed the python module pyahoo . Is this a limitation in Yahoo Finance or in the python module I'm using? My test code is: from datetime import datetime from pyahoo import YahooFinance ticker = \"AAPL\" with YahooFinance() as yf: # set t1 to 30 minutes before market opens t1 = int(datetime(2026, 12, 10, 20, 30, 0).timestamp()) t1 = t1 + 5*60*60 # adjust start for time difference (5 hours) t2 = t1 + 24*60*60 # set t2 to 24h after t1, i.e. 30 mins after market closes chart = yf.chart(ticker, period1=t1, period2=t2, interval=\"1m\", include_pre_post=True) td0 = datetime.fromtimestamp(chart.bars[0].timestamp) td1 = datetime.fromtimestamp(chart.bars[-1].timestamp) print(f\"{ticker}: {len(chart)} datapoints received.\") print(f\"Data received for {td0.strftime(\"UTC %Y/%m/%d %H:%M:%S\")} to {td1.strftime(\"UTC %H:%M:%S\")}\") print(f\"Hours received: {(td1 - td0).total_seconds() / 60 / 60}\") output: AAPL: 735 datapoints received. Data received for UTC 2026/12/11 01:30:00 to UTC 16:59:33 Hours received: 15.4925",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "2"
+        "value": "3"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "130"
+        "value": "193"
       },
       {
         "label": "状态",

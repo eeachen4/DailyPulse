@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yk3lca",
+  "sourceItemId": "1yk3lca",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1yk3lca/lockstep_multiplayer_over_websockets_5byte_inputs/",
+  "detail": {
+    "longDescription": "It's a browser game where each player controls a squad of up to hundreds of units, 12 squads per room, on desktop and mobile. Lockstep was the only way to keep it light on phones, and the article goes through what that took on the network side: the binary format, delta ticks, compressed snapshots for late joiners, resuming after a drop, and detecting sockets that die silently on mobile.\n\nTwo open questions I'd love input on: TCP head-of-line blocking hurts on lossy mobile carriers (each lost packet stalls the stream for a few hundred ms). Is moving ticks to WebRTC data channels with redundant inputs worth it? And at 150 ms ping, would you add visual-only prediction first, or go straight to rollback?",
+    "externalUrl": "https://trooprun.com/blog/multiplayer-protocol/",
+    "developer": "pucyta",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "trooprun.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
