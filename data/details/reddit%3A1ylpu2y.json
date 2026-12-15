@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylpu2y",
+  "sourceItemId": "1ylpu2y",
+  "sourceUrl": "https://www.reddit.com/r/artificial/comments/1ylpu2y/model_routing_and_model_cascading_solve_different/",
+  "detail": {
+    "longDescription": "Most \"router\" write-ups describe one of two systems that behave very differently under load, and the difference shows up in your eval numbers before it shows up anywhere else.\n\nRouting: a classifier or heuristic looks at the request and sends the whole thing to one model. Cost drops roughly in line with the share of traffic that lands on the small model. Latency drops for that share and doesn't change for the rest. Failure mode: classifier errors are invisible, because a misrouted hard query still gets a fluent answer, just a worse one.\n\nCascading: the small model answers first, a verifier decides whether the answer is good enough, and only the rejected ones escalate. Cost is small-model cost on everything plus large-model cost on the reject rate. Latency is the sum of both stages on every escalated request, which is the part people underestimate.\n\nFour things that follow from that:\n\n1. Split your eval suite by route. One aggregate score hides the fact that routing helped one slice and hurt another. Report per-slice accuracy alongside the escalation rate.\n\n2. Cascading needs a verifier you actually trust. If the verifier comes from the same model family as the small model, its blind spots correlate with the small model's, so the reject rate looks great while quality doesn't move.\n\n3. Routing thresholds are policy, not hyperparameters. They decide which users get the weaker model, so they should be reviewed like a product decision rather than tuned once and forgotten.\n\n4. Both designs need a holdout slice that never gets routed, so you can keep measuring what the full model would have done. Without it the baseline quietly disappears and every future comparison is against a moving target.\n\nNone of this is exotic. It's just that \"we added a router, cost down 40%\" is an easy post, and \"p50 latency went up because 15% of requests now make two calls\" is the one that matters to whoever is on call.\n\nIf you're running either setup, the first number I'd want is the escalation rate over time, not the cost saving. A rising escalation rate usually means your traffic changed before your evals did.",
+    "developer": "Heavy-Confidence1826",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.artificial"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

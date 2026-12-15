@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylnyn9",
+  "sourceItemId": "1ylnyn9",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1ylnyn9/how_we_check_that_our_ai_agent_really_did_what_it/",
+  "detail": {
+    "longDescription": "My booking agent's \"done\" comes from the tool's return value. And the return value doesn't know what's actually in the database. We learned that the hard way while testing. The agent said \"booked for 10:00\", the trace was clean, and the row either wasn't there or said 11:00.\n\nHere's the setup we ended up with:\n\n**1. Record the claim, not just the call.** When a tool runs, we save what it claimed: the record's id, plus only the fields that matter (time, customer, amount). Nothing else. Arguments we don't check never get stored.\n\n**2. Read it back from the system of record.** A separate worker looks up that id in the real database (or Stripe, or the calendar) and compares the fields. It uses a read-only connection, so the checker itself can never change anything.\n\n**3. Give every write a deadline.** Some writes land seconds late. So a record isn't \"missing\" right away. It's pending until its deadline, then missing. That one rule removed most of our false alarms.\n\n**4. Look for doubles.** A retry can book the same slot twice, and both calls say \"done\". The same fields written twice within a minute get flagged as a duplicate.\n\n**5. Don't blame the agent for later changes.** If a record was right and then someone moved it, that's not the agent's mistake. We mark it \"ambiguous\", not \"mismatch\", so we only chase real agent errors.\n\n**6. Tell the agent before it tells the customer.** For the important tools, the check runs right after the call, before the agent replies. So a wrong \"booked\" can become \"let me fix that\" instead of a no-show.\n\n**7. Put the verdict where we already look.** Failures go to a Slack webhook. If you use Langfuse or OpenTelemetry, the verdict lands on the tool call in the trace.\n\n**8. No AI in the check.** It's tempting to have a model judge whether the action worked. We didn't want a model checking a model. It's plain code: the row matches or it doesn't.\n\nI built this into a small tool and open-sourced it (Apache-2.0), so anyone can use it. It's called Verilays, link in the comments. Feel free to work with or add things however you like. Im always open to things I might have missed.\n\nI'll be happy to hear How do you check this today? Do you read the record back, or trust the tool's return value?",
+    "developer": "Extension_Pitch9081",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

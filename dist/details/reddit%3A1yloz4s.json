@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yloz4s",
+  "sourceItemId": "1yloz4s",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1yloz4s/how_do_you_check_that_an_agent_did_the_job_apart/",
+  "detail": {
+    "longDescription": "Title: Shipping with agents is easy now. How do you know the work actually did anything?\n\nRunning an agent and knowing whether it worked are two separate problems, and the second gets much less attention.\n\nThe signals that are easiest to get tell you the least: the run finished, no exception was thrown, the tool call returned 200, the agent's final message says it's done. All of those describe the process, not whether the outcome happened. The agent's own summary is the weakest evidence of the lot, since it's written by the thing being checked. It's a claim to verify, not a result.\n\nA check outside the agent that looks at the world afterward is stronger. Does the record exist in the system of record? Did the ticket actually close, and did it stay closed? Does the thing that changed behave differently in production than it did before? These are more work to build than a trace viewer, which is probably why they get skipped.\n\nVolume makes it worse. When agents make shipping cheap, changes pile up faster than anyone can look at them. Checking each one by hand doesn't scale, but checking none of them means you find out from a user.\n\nEvals only cover the cases someone thought of, so some outcome signal from real usage seems necessary too, though I don't know how far that gets you either.\n\nFor people running agents in production:\n\n- What's the smallest outside-the-agent check you've found that catches real failures?\n- Do you tie outcomes back to a specific change or prompt version, so you know which one caused a regression, or do you just watch the aggregate?\n- Has anyone found a way to do this without a human reviewing samples every week?",
+    "developer": "suhas_rd",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50905187",
+  "sourceItemId": "50905187",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50905187",
+  "detail": {
+    "longDescription": "Hi HN, I&#x27;m Mark. NEXT HMI is an HMI: the touchscreen next to a machine that an operator uses to run it, showing what the PLC is doing. I built it because the HMI software I know makes the job harder than it needs to be. Licences per seat, per tag or per runtime. Editors that get slow as soon as a screen does something non-trivial. Lock-in to one vendor&#x27;s hardware. Project files you can&#x27;t meaningfully put in Git. How it works: one server (Python, FastAPI, asyncua) subscribes to the PLC over OPC-UA and pushes values to the browser over a WebSocket. You build the screens in a browser editor (React) while the live values keep updating, and they run on anything with a browser: a panel PC, a laptop, a tablet. A project is a folder of JSON and CSV files, so a moved button or a changed alarm shows up as a normal diff. It also does alarms, a historian, recipes, users and groups, translations (one CSV with a column per language) and custom widgets through an SDK. There&#x27;s an MCP server built in, so an AI assistant can read and edit a project; writing is off per project until you turn it on. A demo project ships with it, so you don&#x27;t need a PLC to try it: docker run -d --name nexthmi -p 8000:8000 -p 8443:8443 \\ -v nexthmi-data:&#x2F;data ghcr.io&#x2F;mpnvdlee&#x2F;next-hmi:latest Then open http:&#x2F;&#x2F;localhost:8000. There&#x27;s also a portable zip for Windows and Apple-silicon macOS. The licence is AGPL-3.0. The open-source build is the whole product; there&#x27;s a separate proprietary build with an audit trail for regulated plants. Limits: OPC-UA is the only PLC protocol so far, I&#x27;m the only developer, and it&#x27;s young (1.3.0). I&#x27;d especially like to hear from people who build or run machines: what would stop you from putting this on one?",
+    "externalUrl": "https://github.com/mpnvdlee/next-hmi",
+    "developer": "markvdlee",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "2"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

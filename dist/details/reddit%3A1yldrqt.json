@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yldrqt",
+  "sourceItemId": "1yldrqt",
+  "sourceUrl": "https://www.reddit.com/r/docker/comments/1yldrqt/aws_emulator_as_a_docker_compose_service/",
+  "detail": {
+    "longDescription": "I've been trying AWS Emulator (aws/aws-emulator) for integration tests, and the obvious Compose layout didn't work: the emulator as a service called aws, tests in a second container calling https://aws:9297, with the emulator's CA shared through a volume.\n\nOn 1.0.1166, with certificate checks on, all 15 checks failed (a health check, then S3 and SQS calls with AWS CLI v2 and again with boto3), for two reasons in a row:\n\n\\- By default it listens on 127.0.0.1 only, so the other container gets \"Could not connect\".  \n\\- Started with --bind 0.0.0.0 it answers, but the certificate only names localhost, 127.0.0.1 and ::1, so every call fails the hostname check for \"aws\".\n\nTwo setups passed 15 of 15:\n\n1. network\\_mode: \"service:aws\" on the test container, endpoint https://127.0.0.1:9297. Certificate checks stay on.  \n2. A socat front inside the emulator container, endpoint http://aws:4566. It works, but it's plain HTTP between the containers and socat skips its own certificate check (verify=0), so keep it to a private test network.\n\nTurning TLS verification off also passed 15 of 15, but I'd keep that out of test code.\n\nOne gotcha: the CA certificate changed when I restarted the emulator container (in both runs), so share ca.pem at run time instead of baking it into a test image.\n\nCaveat: I only tested 1.0.1166, two runs on two GitHub runners with the same result. Not macOS or ARM64.\n\nCompose file and logs: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-docker-compose-service-name-tls\n\nHow are you wiring local AWS emulators into Compose tests: network\\_mode, a proxy, or something else?",
+    "developer": "Abi9988",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.docker"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

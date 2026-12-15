@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023023",
+  "sourceItemId": "80023023",
+  "sourceUrl": "https://stackoverflow.com/questions/80023023/generic-to-convert-all-undefined-values-in-object-to-null",
+  "detail": {
+    "longDescription": "I have a function which converts all undefined values into null values. How can I write a generic which reflects this conversion? type RecordEntriesUndefinedToNull<T extends Record<string, unknown>> = {[key in keyof T]: T[key] extends undefined ? null : T[key]}; export function convertUndefinedToNull<T extends Record<string, unknown>>(data: T): RecordEntriesUndefinedToNull<T> { return Object.fromEntries( Object.entries(data).map(([key, value]) => [key, value === undefined ? null : value]) ) as RecordEntriesUndefinedToNull<T>; }",
+    "developer": "Florat",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "3"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "131"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

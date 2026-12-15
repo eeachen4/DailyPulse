@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50909327",
+  "sourceItemId": "50909327",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50909327",
+  "detail": {
+    "longDescription": "A recent problem I faced was on Base. There was a bug. Base used to save payments every 2 seconds now it adds one every 0.2 seconds so the last 69 blocks went from taking about 2 minutes to only 14 seconds. All the details of the platform are public. You can check the reserves at any moment. Why it was dangerous: 1. The safety margin for the automatic deposit watcher was counted in blocks 69 at a time 2. 69 × 2s which is 138 seconds (before), 69 × 0.2s which is about 14s after 3. A server more than 14s behind could say “there are no deposits to check“, and It’d skip a real deposit that has arrived 4. There was no error, no crash; I only noticed on 14 Dec How I figured it out: 1. Wallets matched my books, nothing lost 2. Replayed 1 hour of Base USDC transfers: 128,004 3. Simulated bad server: old timing missed 0, new timing missed 2,898 How I corrected it: 1. By setting margins in seconds, not blocks 2. An answer only counts if the server proves it has the latest block 3. A second, slower scan of finalized blocks I built this site. It&#x27;s called Famance. It accepts real money, USDC, Base, or USDC Solana deposits so you can add money like that. The cool thing is that you can invest in people. There are a lot of people who knew really great creators or just people in general that did so well in life. Imagine if they could have just invested some money into them as if they were a stock price goes up if you put money in and price comes back down if you sell. The formula is: price = $1 + 1¢ × coins out there (each coin bought adds 1¢, each coin sold takes 1¢ off) Every person who signs up gets a coin, and right now you can invest in Mark Zuckerberg coin or Rihanna coin or Justin Bieber coin or around 100+ such creators (they haven’t yet joined the platform and it says so on their profiles too, they get 1% of every trade made on their coin and that money is held for them and when they join it gets sent to them), even your friend if they have an account. It checks for deposits 24&#x2F;7, each new account gets their address to deposit money into, and you can withdraw anytime withdrawals are usually approved within 24 hours which you can check publicly how long previous withdrawals have taken, users can lose money too, so I always say only invest what you’re open to losing. My question is has a dependency making a better faster update ever quietly broken something for you? And what do you think of the platform?",
+    "developer": "shreedharpatil",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

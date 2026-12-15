@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylpauc",
+  "sourceItemId": "1ylpauc",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ylpauc/deepseek_v41_flash_1214_on_64gb_unified_ram/",
+  "detail": {
+    "longDescription": "It loads and runs. It is slow, but it works 🔥 \n\n\n\n\\- GMKtec EVO-X2, Ryzen AI Max+ 395, Radeon 8060S, 64 GB RAM (48 GB set as dedicated VRAM)\n\n\\- llama.cpp sees: Vulkan0 56,705 MiB, CPU 15,107 MiB\n\n\\- unsloth/DeepSeek-V4.1-Flash-1214-GGUF, UD-IQ1\\_M (5 shards, 233 GiB on disk, 2.68 BPW)\n\n\\- llama.cpp build 13356 (ca09e073d), Vulkan backend (RADV)\n\n\n\n\\*\\*Speeds (measured)\\*\\*\n\n\n\n| | Speed |\n\n|---|---|\n\n| Prompt, 2,254 tokens | 33–34 tok/s |\n\n| Prompt, 378 tokens | 11–12 tok/s |\n\n| Generation | 3.3–3.9 tok/s |\n\n| Load time | 1.5–2.5 min |\n\n\n\nContext is 262,144 with q8 KV for only 513 MiB\n\n\n\nRAM/VRAM Usage\n\n\n\n\\- GPU: 51,654 MiB total = 44,433 model + 513 context + 6,707 compute buffer (4,885 free)\n\n\\- Everything else is mmap'd from SSD: the experts for layers 14–39 and the 105 GB Engram table\n\n\n\nllama.cpp command:\n\n\n\nllama-server \\\\\n\n  \\-m DeepSeek-V4.1-Flash-1214-UD-IQ1\\_M-00001-of-00005.gguf \\\\\n\n  \\-c 262144 -np 1 -ub 2048 --cache-ram 0 \\\\\n\n  \\--cache-type-k q8\\_0 --cache-type-v q8\\_0 --flash-attn on \\\\\n\n  \\--temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --jinja \\\\\n\n  \\-ngl 99 --no-repack --load-mode mmap --lazy-mode on \\\\\n\n  \\-ot \"per\\_layer\\_token\\_embd.weight=CPU,blk\\[.\\](1\\[4-9\\]|\\[23\\]\\[0-9\\])\\[.\\]ffn\\_.\\*\\_exps=CPU\"\n\nI mean Im running the whale at home on a tiny box sure its Q1 but q1 for this model is like 90% top 1% agreement with 0.1033 KLD...  this is MAGICAL\n\n",
+    "developer": "bnnoirjean",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

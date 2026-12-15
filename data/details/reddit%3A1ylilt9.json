@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylilt9",
+  "sourceItemId": "1ylilt9",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ylilt9/training_a_1_mb_lightgbm_model_with_hindsight/",
+  "detail": {
+    "longDescription": "We just open-sourced Tellbit (Apache-2.0) - a small LightGBM model (300 trees, \\~1 MB text file, 67 numeric features) paired with a pure C runtime (libtinybot / tinybotd) that scores nginx HTTP sessions after their first k=5 requests to flag vulnerability scanners and brute-force bots.\n\nThe goal was to run early behavioral triage in shadow mode on shared WordPress/PHP servers without Python, a GPU, or an inline WAF on production boxes. Sharing the setup and evaluation here mainly to get feedback on the labeling approach and failure modes.\n\nTraining data and labeling:\n\nThe training set (Server A) is 30 days of nginx logs across 53 mostly WordPress/PHP sites (\\~5.1M requests, \\~90k sessions with 5+ requests). Because we don't have human ground truth at that scale, we used hindsight labels (v6) generated from rules applied to each complete session (sensitive paths, login POST floods, 404 ratios, known scanner UAs, datacenter networks). Crucially, IP class, ASN, User-Agent class, browser family, and verified-crawler flags are excluded from the model features — they are only used to construct the labels.\n\nEvaluation (grouped by host, plus two unseen holdout servers without retraining):\n\n\\- Server A (5-fold out-of-fold grouped by site, online host-local counters): 94.0% recall at 0.1% FPR (vs. 75.0% for a rules-only baseline at k=5).\n\n\\- Server B (first holdout, fixed thresholds calibrated on Server A): 90.3% recall at 0.019% FPR (2 FP out of 10,484 good sessions), vs. 79.8% for the rules-only baseline.\n\n\\- Server C (second holdout, 10.9 days on a single WordPress site with member logins): 92.1% recall at the flag threshold, with brute-force logins being the weakest class (77.4% recall vs. 93.4% for scanners).\n\nThe most instructive failure mode was site policy leaking into the label distribution. Only HTTP 444 and 429 are masked as local policy right now; in training data, HTTP 403 strongly correlated with scanners (71% of sessions whose k-th request returned 403, vs. 0.5% for declared bots/crawlers). On Server C, which deliberately returns 403 to Bingbot, 35 of the 36 flag false positives were verified Bingbot sessions. Without those, the flag FPR was \\~0.016% (1 in 6,192 human sessions). We also saw bounded-memory eviction affect scores on a high-cardinality host (26k distinct paths): raising the per-host cap from 3,000 to 10,000 cut good-class flags from 146 to 38 while keeping 488 of 493 bad flags.\n\nC runtime and privacy details:\n\nThe C implementation runs single-threaded at \\~430-470k log lines/s on x86\\_64 and \\~620-640k lines/s on aarch64 (\\~30 MB RSS in shadow mode). On the same architecture, it produces bit-identical floats to the Python LightGBM 4.7.0 reference (verified with golden tests, fuzzing, and ASan/UBSan). To avoid leaking client URLs in the published artifact, the global path statistics table stores only the first 64 bits of SHA-256 of normalized paths plus aggregate good/bad site counts.\n\nMain caveat: all training and holdout data come from one operator running mostly WordPress/PHP behind nginx, and because labels are rule-derived, recall partially measures agreement with the v6 rules rather than true human labels.\n\nCode, golden parity tests, and .deb packages: [https://github.com/pimteam/tellbit](https://github.com/pimteam/tellbit)\n\nModel card and full evaluation tables: [https://huggingface.co/kibokolabs/tellbit](https://huggingface.co/kibokolabs/tellbit)\n\n\n\nCurious how others here handle hindsight labeling and policy-induced distribution shift (like the 403 case) in security/log-triage models without leaking label heuristics into inference features.",
+    "developer": "No-War-3111",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
