@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "hackernews:50907190",
   "sourceItemId": "50907190",
+  "fetchedAt": "2026-12-16T10:24:01.033Z",
   "sourceUrl": "https://news.ycombinator.com/item?id=50907190",
   "detail": {
     "longDescription": "Hi HN, My cofounder at Moglearn was putting together a language course a while back and asked me for my Azure key so he could wire in Microsoft&#x27;s pronunciation assessment API. I was like hell no. I thought it was relatively expensive and slow, and honestly had no idea how accurate it was. I also remembered coming across this really neat phonetic model called ZIPA last December and was curious how far we could get with that. Anyway, we ended up building Pronunciada. You give it a recording and what the person was supposed to say and it&#x27;ll score their pronunciation down to the individual sound. It&#x27;s open source, runs offline on CPU and uses the same 52 MB acoustic model for all 10 languages. A somewhat ridiculous amount of the work went into writing language-specific rules. For example, I don&#x27;t particularly want a language learning app making me repeat “most people” until it can hear me pronounce the t. Out of curiosity we counted how many possible sound sequences the English rules produce for the example sentence in the README (“It was a beautiful day for a float”). It&#x27;s 10,368, which fit into a graph with 93 states. We did a fair bit of benchmarking against Azure, OpenPronounce and a few others. Against Azure we had 52 statistically significant wins, 0 significant losses and 32 inconclusive results. These include both real learner recordings and controlled tests with deliberately altered transcripts. There&#x27;s a browser demo if you want to try it on yourself: https:&#x2F;&#x2F;pronunciada.dev&#x2F;demo&#x2F; I&#x27;m especially curious how it fares with regional accents. If you&#x27;re a native speaker and it insists you&#x27;re pronouncing something wrong, I&#x27;d love to know what it was.",
@@ -11,7 +12,7 @@
     "stats": [
       {
         "label": "积分",
-        "value": "3"
+        "value": "4"
       },
       {
         "label": "评论",

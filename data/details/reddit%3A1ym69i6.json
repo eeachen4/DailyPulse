@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym69i6",
+  "sourceItemId": "1ym69i6",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ym69i6/i_built_an_opensource_alternative_to_openais/",
+  "detail": {
+    "longDescription": "I've been experimenting with computer-use agents for a while, and one thing that kept bothering me was how much inference we spend on relatively simple desktop actions.\n\n\n\nWhy should switching a browser tab require a screenshot, reasoning and a model-generated click?\n\n\n\nSo I built Blink, an open-source computer-use system for macOS.\n\n\n\nThe architecture is fairly simple:\n\n\n\n\\- Native Swift daemon for macOS Accessibility, speech recognition and desktop interaction.\n\n\\- TypeScript orchestrator for command routing.\n\n\\- Deterministic execution for common commands without an LLM.\n\n\\- Claude Haiku for simpler reasoning tasks and Sonnet for more complex ones.\n\n\\- Screenshot-based vision when the accessibility tree isn't sufficient.\n\n\\- Parallel agent sessions for independent applications.\n\n\n\nSome interesting optimisations:\n\n\n\n\\- Prefetching accessibility snapshots while the user is still speaking.\n\n\\- Keeping model sessions warm.\n\n\\- Executing individual steps as their JSON finishes streaming.\n\n\\- Batching multiple actions into a single model response.\n\n\n\nSome numbers from our recorded benchmarks:\n\n\n\n\\- 72ms median across nine model-free actions.\n\n\\- 12ms to switch applications.\n\n\\- 240ms to open a named link.\n\n\\- 8/11 successful tasks on a small WebVoyager subset, averaging approximately $0.04 per task.\n\n\n\nThese are preliminary results from our own setup. The latency benchmarks use typed input and exclude speech recognition.\n\n\n\nI've also exposed the desktop tools through MCP so Claude Desktop can use them directly.\n\n\n\nThere are still significant challenges around visual reasoning, safety, cancellation, ambiguous commands and generalisation.\n\n\n\nI'm particularly interested in exploring:\n\n\n\n1. Learning reusable workflows from successful agent executions.\n\n2. Running the reasoning layer entirely on local models.\n\n3. Streaming voice commands before the user finishes speaking.\n\n4. Building a fair benchmark across different computer-use systems.\n\n5. Reducing token consumption through better accessibility tree representations.\n\n\n\nThe entire project is open source under MIT.\n\n\n\nGitHub: [https://github.com/abhinv98/blink](https://github.com/abhinv98/blink)\n\n\n\nBenchmark methodology:\n\n[https://github.com/abhinv98/blink/blob/main/docs/benchmark.md](https://github.com/abhinv98/blink/blob/main/docs/benchmark.md)\n\n\n\nI'm looking for collaborators interested in pushing this further.\n\n\n\nFor those of you building computer-use agents, how are you deciding when to use deterministic execution, accessibility APIs and vision models? What would you change about this architecture?",
+    "externalUrl": "https://v.redd.it/d0bu0mcscw7i1",
+    "developer": "National-Debt8003",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

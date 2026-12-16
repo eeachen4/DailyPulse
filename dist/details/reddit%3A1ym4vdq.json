@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym4vdq",
+  "sourceItemId": "1ym4vdq",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ym4vdq/i_got_qwen4_35ba3b_unbound_v14_iq3_xxs_running_at/",
+  "detail": {
+    "longDescription": "**TL;DR:** Stock llama.cpp Vulkan disables Flash Attention over K/V rows for Qwen4's sparse-attention layers and falls back to dense full-context masks. \n\nI told deepseek to build its own inference engine based on llama.cpp and it added a Vulkan `ggml_internal_top_k_rows` kernel + per-token QSA row lists (3 small patches), and now Qwen4-35B-A3B-Unbound v1.4 runs at 512k context on a 16 GB AMD RX 6800: \\~318 t/s prefill and \\~64 t/s decode at \\~500k depth, with \\~1.5 GiB VRAM free at full context.\n\nSpec\n\n|GPU|AMD Radeon RX 6800 16 GB (RDNA2), Vulkan / RADV, Mesa 25.2.8|\n|:-|:-|\n|**CPU**|**R7 7700**|\n|**OS**|**32GB DDR5**|\n|**ENGINE**|llama.cpp Vulkan, base `2fff9e6b` \\+ 3 modification by deepseek.|\n|**MODEL**|Qwen4-35B-A3B-Unbound v1.4 `RCO-IQ3_XXS` \\+ IQ4\\_NL PLE table (11.52 GB), BF16 mmprojQwen4-35B-A3B-Unbound v1.4 RCO-IQ3\\_XXS + IQ4\\_NL PLE table (11.52 GB), BF16 mmproj|\n\n# llama.cpp changes \n\n1. `f6393810` **— new Vulkan** `top_k_rows` **internal op.** Adds a `top_k_rows.comp` shader (ungrouped `n_group=1`: bitonic sort of up to 512 picks, emits selected cells + tail, I32 row list or F16/F32 mask), Vulkan `GGML_OP_CUSTOM` support for `ggml_internal_top_k_rows`, and pipeline registration.\n2. `19539f53` **— per-token QSA row lists by default for this build.** `qwen4exp.cpp` defaults `sel_group` to 1 so prompt prefill also hits the Vulkan ungrouped kernel. (`QWEN4_QSA_GROUP8=1` restores upstream 8-token grouping.)\n3. `dec4890a` **— fix dispatch workgroup divisor.** The pipeline's `wg_denoms` must be `{1,1,1}` because one workgroup handles an entire row; `{256,1,1}` only dispatched `ceil(rows/256)` workgroups and left rows unfilled during multi-token prefill.\n\n# 512k context sweep\n\nConfig: `ctx 524288`, `q4_0` K/V, `-ncmoe 40`, MTP-2, `ub 512 b 2048`, `moe-cache-cpu-share 0.95`, 6 GiB MoE GPU cache (c6500 numbers below, incremental prefix growth, 256 decode tokens).\n\n|Depth|Prefill|Decode (MTP-2)|VRAM|Free VRAM|\n|:-|:-|:-|:-|:-|\n|\\~100k|434.6 t/s|48.1 t/s|14,473 MiB|1,895 MiB|\n|\\~200k|379.8 t/s|71.3 t/s|14,668 MiB|1,700 MiB|\n|\\~300k|347.2 t/s|67.6 t/s|14,864 MiB|1,504 MiB|\n|\\~400k|331.9 t/s|64.8 t/s|15,060 MiB|1,308 MiB|\n|\\~450k|323.4 t/s|64.5 t/s|15,156 MiB|1,212 MiB|\n|\\~500k|**317.7 t/s**|**64.1 t/s**|15,284 MiB|1,084 MiB|\n\n\n\n# Caveats:\n\n\\- Depth prompts were repetitive, so MTP draft acceptance reached 100% after 100k and decode numbers are optimistic. The 100k first run at 94% acceptance still measured 48.1 t/s.\n\n\\- VRAM grows \\~194 MiB per 100k tokens during long prompts (context checkpoints), so the c6500 config gets tight at 512k. The chosen config is c6000: at 100k it measured 13,976 MiB VRAM, 435.6 t/s prefill, and 51.0 t/s decode, projecting \\~14.81 GiB used / \\~1.56 GiB free at full 512k. Preflight requires 15,000 MiB free.\n\n\\- The stock llama.cpp baseline at 500k was not directly benchmarked. I just asked the ai to speculate the speed considering the llama.cpp engine crashed after 100k context when trying to do memory offloading (not sure why, but i just continue with the custom machine instead)\n\n  \nAlso, the reason i limit it to 500k, its because i only really use chats till 500k and just do compression on my opencode.\n\nIf you guys have any question just ask",
+    "developer": "Dhonnan",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

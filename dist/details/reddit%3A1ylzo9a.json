@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylzo9a",
+  "sourceItemId": "1ylzo9a",
+  "sourceUrl": "https://www.reddit.com/r/webdev/comments/1ylzo9a/how_do_you_retry_paypal_tracking_after_a_timeout/",
+  "detail": {
+    "longDescription": "I'm reworking shipping for my small store and found a retry problem in how we send tracking numbers to PayPal.\n\nStaff buy labels through Shippo. The site sends tracking to Stripe or PayPal, depending on how the order was paid. Our Stripe code replaces the whole tracking list and reads it back. The PayPal code adds trackers.\n\nWe save an order's tracking numbers as one string. Add a second package and the next sync sends the first number again too.\n\nClaude Code is reworking this. I had Codex review the plan five times, and this kept coming back. PayPal returns a success id per tracking number, but our write only reports all-succeeded or all-failed. So we lose the individual results after a partial success. A timeout leaves us with the same retry problem.\n\nFor people who've handled this: how do you find out which tracking numbers PayPal saved before retrying after a timeout? What happens when you resend a number it already has?",
+    "developer": "ChemicalExcellent463",
+    "comments": 6,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.webdev"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yltqn5",
+  "sourceItemId": "1yltqn5",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yltqn5/conditional_ocr_gating_bpesafe_pii_anonymization/",
+  "detail": {
+    "longDescription": "When you ingest a large archive of court rulings (in our case, 500,000 Supreme Court PDFs), running neural OCR across the whole corpus is a great way to melt your GPU budget for no reason.\n\n\n\nHalf the PDFs are clean digital exports; the other half are crooked scans. Treating them uniformly wastes massive compute.\n\n\n\nThree architectural changes made the pipeline (Casaciones Search Engine 500k) viable on local hardware:\n\n\n\n1. Conditional OCR Gating (< 80 chars/page threshold):\n\n   Every page first hits PyMuPDF (fitz). Only if len(page.get\\_text(\"text\").strip()) < 80 do we render the page at 300 DPI and route it to PaddleOCR. That single branch cut OCR GPU compute by > 70%.\n\n\n\n2. BPE-Safe Pseudonymization (stop using \\*\\*\\* or \\[REDACTED\\]):\n\n   We had to anonymize personal data (IDs, case numbers, names) for privacy compliance. Initially we replaced them with \\*\\*\\* and \\[REDACTED\\], and noticed cosine-similarity retrieval quality degrade on dense chunks.\n\n   Why? Repeated punctuation/bracketed masks fragment BPE tokenization and introduce artificial semantic drift. Switching to syntactically coherent placeholders (DOCUMENTO\\_IDENTIDAD\\_ANON, EXPEDIENTE\\_ANON, Ciudadano\\_001) preserved sentence structure and embedding geometry.\n\n\n\n3. Parent-Child Chunking (use this evaluation preview):\n\n   \\- Child chunks (512 tokens, 64 overlap): Indexed in the vector store so ANN search doesn't suffer from semantic dilution.\n\n   \\- Parent passages (2,000–4,000 tokens, full legal Considerando): Retrieved as the intact reasoning block passed to the LLM so the model never sees half a legal argument.\n\n\n\nCurious how others handling mixed digital/scanned PDF archives at 100k+ scale handle OCR routing—are you gating by character density, image-area ratio, or font-table inspection?",
+    "developer": "ArticleOk1169",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

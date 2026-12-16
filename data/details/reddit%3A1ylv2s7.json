@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylv2s7",
+  "sourceItemId": "1ylv2s7",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ylv2s7/a_free_library_to_test_your_llms_replacement_on/",
+  "detail": {
+    "longDescription": "    Model retirements tend to go like this: 1) the provider emails a shut-off date and a suggested successor, 2) you swap one string, the tests pass, and then 3) production quietly changes, nothing errors, and users find it first.\n    \n    Typical surprises: the new model answers \"The order number is 8492014.\" where your code expected \"8492014\", refuses things the old one handled, or writes 10x more tokens. \n    \n    So I built **PreCut**, a small open-source Python library for the whole swap:\n    \n    - **`precut status`** scans your code for model names and shows retirement dates and official successors, from LiteLLM's public catalog (1,100+ dates). It checks every listing of a model, because labs often drop retired models from their own list while clouds keep the date.\n    - **`import precut.record`**: one line saves real requests and today's answers locally.\n    - **`precut run`** replays them on the successor and alternatives (OpenAI, Anthropic, Nebius, Together, etc.) and compares answers by type: numbers as numbers, labels as labels, JSON field by field. It re-runs today's model to measure its own noise, so a candidate is judged against how consistent the old model is with itself. Optional judge from another model family, custom checks, CI gate. You also get the monthly cost of each option.\n    - **`--prompt`** tests a rewritten prompt on both models, to separate \"the model got worse\" from \"my prompt was written for the old model\".\n    - **`precut.json`**, a small routing file, gives you shadow mode, a 1% → 100% canary with health checks, and rollback as a config edit, with no redeploy.\n    \n    Everything runs locally with your own keys; nothing is sent to me. Pure Python, no dependencies, MIT.\n    \n    - Repo: https://github.com/adrien-repo/precut\n    - Demo page: https://adrien-repo.github.io/precut/\n    - `pip install precut`,\n    \n    There's a notebook in the repo that walks through the whole flow for a few cents of API calls.\n    \n    It overlaps with promptfoo for evals (and can export to it); what's new is the retirement workflow around it: dates, recording, rehearsal, rollout.\n    \n    Feedback very welcome (especially if you've been through a forced migration recently)\n\n",
+    "developer": "acurioustheory",
+    "comments": 7,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

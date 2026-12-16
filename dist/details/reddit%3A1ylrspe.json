@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylrspe",
+  "sourceItemId": "1ylrspe",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ylrspe/why_did_my_agent_workflow_fail_traces_with_a/",
+  "detail": {
+    "longDescription": "*Open-source test bench for \"why did my agent workflow fail\" tools: traces with a planted fault and an answer key.*  \n\n\n**Hi all!**   \n  \nI'm the developer of this tool. It's free and Apache-2.0, and I post it here to get it criticized.\n\nMany tools now say they can find the root cause when an agent workflow fails. I could not find a good way to check if that is true, because real incidents rarely come with a known cause. So I built Rootlab.\n\n**How it works:**\n\n* You generate OpenTelemetry traces of a multi-agent workflow with a fault planted in them: stale cache, lossy handoff, prompt injection, model drift and 20 more. Around the fault there are decoys and noise, and the answer key is in a file of its own. You can try it in the browser: [https://rootplant.vercel.app](https://rootplant.vercel.app)\n* Your tool gets the traces without the answer key and names its suspects. The scorer checks how often the right cause came first or in the top three, with confidence intervals.\n* There are ready adapters for DoWhy, causal-learn, EconML and plain SciPy tests, and one that wraps any command line tool.\n* New in v2.3.0: \\`rootlab mcp\\`, so a coding agent like Claude Code, Gemini CLI or Codex can use it as tools.\n\nI ran five open methods on 432 bundles. The best one, DoWhy GCM, names the planted cause first in 58 % of the 360 cases that have one. On the 72 cases with no fault, all five still named a suspect more than half of the time.   \nScoreboard: [https://otrobonita.github.io/rootlab/board.html](https://otrobonita.github.io/rootlab/board.html)\n\nWhat is weak: the traces are synthetic, I wrote the adapters myself, so a low score can be my adapter and not the method, and the scoring rules can still change.\n\n\\- Repo: [https://github.com/otrobonita/rootlab](https://github.com/otrobonita/rootlab)\n\n\\- Dataset: [https://huggingface.co/datasets/Otrobonita/rootplant-dev-v3](https://huggingface.co/datasets/Otrobonita/rootplant-dev-v3)\n\n\\- Install: \\`npm install -g rootlab\\`\n\nIf you run agents in production: what failures do you see that are not in my list of 24? \\`npx rootlab list faults --template credit\\` prints them.\n\nEnjoy!\n\n/Jesper",
+    "externalUrl": "https://i.redd.it/1seumn7cis7i1.png",
+    "developer": "Otrobonita",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

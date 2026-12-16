@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym5rh0",
+  "sourceItemId": "1ym5rh0",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ym5rh0/cut_attention_cache_by_75_and_sped_up_cpu_prompt/",
+  "detail": {
+    "longDescription": "Hey guys, \n\n  \nWe've been experimenting with ways to shrink the KV cache footprint on CPU without tanking model quality, and just put together a working paper on an architecture we're calling **Parallel Head Attention (PHA)** under Qvinfor.\n\n**Paper & code:** [https://zenodo.org/records/25018633](https://zenodo.org/records/25018633) *(the implementation code, benchmark inputs, and raw results are bundled inside the PDF as an embedded ZIP).*\n\nThe core idea\n\nInstead of running standard Grouped-Query Attention (GQA) across the entire context, PHA splits the work into three parallel paths:\n\n* **Block-local attention** to handle nearby context cheaply.\n* **A single global attention group** so the model doesn't lose long-range dependencies.\n* **A prefix-pattern lookup** that checks if the current prefix pattern appeared earlier and grabs the token that followed it.\n\nWhat we saw in testing\n\nWe trained decoder-only models from scratch on FineWeb-Edu and WikiText-103 at 50M, 100M, and 200M scales to compare PHA head-to-head against GQA:\n\n* **Validation loss:** PHA beat GQA in all 10 matched runs. On the 50M run (1M targets), PHA hit **6.5150 nats/token**, compared to **7.0685** for standard GQA (and **6.6407** when we gave GQA the exact same prefix lookup). And on while training 500M parameter model, PHA achieved lower per token loss on next token and as well as on MTP +1 in comparison to GQA. However, the working paper doesn't include that comparison as it was personal training benchmark.\n* **Memory:** Stored attention cache dropped by **\\~75%** on our CPU benchmark.\n* **Prefill speed:** Prompt processing was **15–18% faster** than GQA.\n* **The catch (decode speed):** GQA is still faster at generating individual tokens one by one on CPU.\n\nRight now, the memory savings and prefill speedups look solid for local/CPU setups, but closing that single-token decode latency gap is the main bottleneck we need to solve next.\n\nIf anyone here has messed around with hybrid attention layouts or prefix-lookup caching on CPU, I'd love to hear how you handled the decode path.",
+    "developer": "Dorfrem",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

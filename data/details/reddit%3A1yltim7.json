@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yltim7",
+  "sourceItemId": "1yltim7",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1yltim7/pattern_the_model_is_the_caller_the_oracle_owns/",
+  "detail": {
+    "longDescription": "One prompt, one tool (\\`verify\\_chunk(i,n,k)\\`), state kept outside the model. The model only calls; the oracle recomputes the recurrence and owns every number. 500 steps, chunk 20, 25 calls:\r\n\r\n\\*\\*N₅₀ = 343, N₅₀₀ = 865, N₅₀₀₀ = 199\\*\\* — chain length 501, 25/25 oracle runs exit 0 with distinct stdout SHA-256, two attempted state inventions rejected, zero invented values accepted.\r\n\r\nVerify in ten lines:\r\n\\`\\`\\`python\r\nm=997; n=1\r\nfor i in range(1,501):\r\n    n=((n\\*(((i\\*i+7)%113)+2))+(((i\\*i\\*i+3\\*i+5)%89)+1))%m\r\nprint(n, sum(int(d) for d in str(n)))   # -> 865 19\r\n\\`\\`\\`\r\nFull receipt as a single post: https://gist.github.com/oroboroslabs-ai/66f82f183df7b4e431cb242d9a901faa\r\n\r\nNot asking anyone to believe anything larger than this: the loop is live, the state is external, the horizon scales, and the model sustains the protocol. Pick a target index — I'll post that receipt too.\r\n— Architect",
+    "developer": "oroboroslabs",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LLMDevs"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

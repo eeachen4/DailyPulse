@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym5rpg",
+  "sourceItemId": "1ym5rpg",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ym5rpg/running_deepseek_v41_flash_1214_on_an_rtx_5090_at/",
+  "detail": {
+    "longDescription": "hello llamas! I am Danny from atomic chat\n\nwe saw the new deepseek v4.1 flash checkpoint (1214) and wanted to run it locally on our everyday hardware. we have a few machines with different gpus in the office, so we started experimenting. we looked at strata and polystrata first, but both dropped v4.1 flash after 0.2.13. [project maya](https://github.com/mw00/project-maya) turned out to be the best fit because it still ran the previous checkpoint (1017)\n\nit didn't support 1214 yet, so we took v1.2.16, patched how it opens ggufs and images, wrote an adapter for our app and put our uncensored quants in. the expert offloading across vram, ram and ssd is all maya's work\n\nwe made two quants for it. IQ1\\_M is 231 gb with 82.0% top-1 agreement and 0.308 kld against the original, IQ2\\_XXS is 249 gb with 85.2% and 0.213 (both measured before the uncensored edit). even the smaller one doesn't fit into 32 gb of vram plus 64 gb of ram, so every card reads part of the model from the ssd. here is the decode speed we got that way after a warm-up:\n\n|card|quant|decode|\n|:-|:-|:-|\n|rtx 5090 (32 gb), dspark on|IQ1\\_M, regular|28.8 tok/s|\n|rtx 5090 (32 gb), dspark on|IQ2\\_XXS, regular|20.3 tok/s|\n|rtx 4080 (16 gb)|IQ2\\_XXS, uncensored|16.0 tok/s|\n|rtx 4060 ti (16 gb)|IQ2\\_XXS, uncensored|14.7 tok/s|\n|rtx 3060 (12 gb)|IQ2\\_XXS, uncensored|9.2 tok/s|\n\nuncensored gguf: [https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF)\n\nregular gguf: [https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF)\n\nengine: [https://github.com/AtomicBot-ai/atomic-engine/tree/main/tools/maya](https://github.com/AtomicBot-ai/atomic-engine/tree/main/tools/maya)\n\nwe're the team behind [atomic.chat](https://atomic.chat), so drop your feedback or questions here and we'll answer all of them",
+    "externalUrl": "https://v.redd.it/r4c96v017w7i1",
+    "developer": "Top-Eye-8104",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "v.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

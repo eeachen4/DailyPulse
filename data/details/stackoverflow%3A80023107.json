@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023107",
   "sourceItemId": "80023107",
+  "fetchedAt": "2026-12-16T10:24:01.033Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023107/trouble-using-lambdify-with-sympy-diff-to-graph-gradient-with-quiver",
   "detail": {
     "longDescription": "I am trying to find the gradient of a function multiple ways, once using numpy's gradient function and once using sympy. I want to be able to graph the gradient as a vector field using quiver. I am using lambdify on the x and y components of the gradient separately. When I try to use quiver with this, I get this error: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe'' In case it helps, if I try to just use plot rather than quiver, it gives me this error instead: float() argument must be a string or a real number, not 'function' Here is my simplified code: import sympy as sp import numpy as np import matplotlib.pyplot as plt x, y = sp.symbols('x y') expr = x**2 - y**2 grad = sp.diff(expr, x, real=True), sp.diff(expr, y, real=True) dx = sp.lambdify(x, grad, 'numpy') dy = sp.lambdify(y, grad, 'numpy') x = np.linspace(-10,10) y = np.linspace(-10,10) X, Y = np.meshgrid(x,y) fig = plt.figure(figsize=(5,6)) ax = fig.add_subplot(122) ax.quiver(X,Y,dx,dy) plt.show() How can I get diff and lambdify to work together in a way that will let me plot?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "236"
+        "value": "261"
       },
       {
         "label": "状态",

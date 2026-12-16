@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023290",
+  "sourceItemId": "80023290",
+  "sourceUrl": "https://stackoverflow.com/questions/80023290/building-a-flood-fill-function",
+  "detail": {
+    "longDescription": "I'm trying to make a MS Paint type app with JavaScript. I'm trying to make a fill tool using a flood fill algorithm I learned from this article: https://www.williammalone.com/articles/html5-canvas-javascript-paint-bucket-tool/ It's giving me unexpected behavior. Here's the code (I tried to comment it up and make it as easy to read as possible but let me know if anything needs explaining): let stack = []; function flood(x, y){ let targetColor = getPixelColor(x, y); //targetColor being the color we //want to turn into something else //getPixelColor returns an array btw, // whose members are the //RGBA values of the color stack.push([x, y]) let highestY; let lowestY; do{ let [x, y] = stack.pop(); //Following loop gets us the y value for // highest pixel in this column that we wanna fill do {y -= 1} while(y - 1 > -1 && compareArrays(getPixelColor(x, y - 1), targetColor)); highestY = y; context.fillRect(x, y, 1, 1); //Next loop works downward, filling pixels // until we reach one we don't want to do{ y += 1; context.fillRect(x, y, 1, 1); } while(y + 1 < canvas.height && compareArrays(getPixelColor(x, y + 1), targetColor)) lowestY = y; //Next the sweep function works down the // column seed pixels for the next loop sweep(highestY, lowestY, x, targetColor); } while (stack.length > 0) } let sweep = function(highestY, lowestY, x, targetColor, reachRight = true, reachLeft = true){ let y = highestY; //This is just so the rest of the function reads easily :) if(x + 1 < canvas.width){ for(; y <= lowestY; y++){ if(compareArrays(getPixelColor(x + 1, y), targetColor) && reachRight){ stack.push([x + 1, y]); reachRight = false; } else if(!compareArrays(getPixelColor(x + 1, y), targetColor)) reachRight = true; } } y = highestY; //Cause otherwise it'll be whatever it ended as in the last loop if(x - 1 >= 0){ for(; y <= lowestY; y++){ if(compareArrays(getPixelColor(x - 1, y), targetColor) && reachLeft){ stack.push([x - 1, y]); reachLeft = false; } else if(!compareArrays(getPixelColor(x - 1, y), targetColor)) reachLeft = true; } } }",
+    "developer": "Hillel Schwartz",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "63"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117794853014499442",
+  "sourceItemId": "mastodon.social/117794853014499442",
+  "fetchedAt": "2026-12-16T10:24:01.033Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01m9ywpware5cvjkhpj0z5ay32",
+  "detail": {
+    "longDescription": "Understanding the limits of Python function inspection dhruvahuja.me · 15 points · 1 comments · HN thread TL;DR The author builds a small proof-of-concept Python policy checker that parses a function's source with the ast module, resolves called names through globals and builtins, and recurses into callees to see whether a restricted call such as os.listdir is reachable. It works for simple direct and nested calls but breaks down on aliases, rebound globals, attribute properties, exec, and native callables, so the author stopped the experiment there and treats APPROVED as meaning only that the checks completed. Walking ast.Call nodes and unparsing node.func yields names like os.path.join, so a direct restricted call can be matched as a string. A recursive sandbox() follows calls into helper functions by resolving names through globals and builtins, then inspecting their source with inspect.getsource. Local imports and aliases (from os import listdir as scan) escape string matching, and native or C callables such as os.listdir have no Python source, producing UNRESOLVED. Rebinding a global inside the function body means the checker can inspect a different object than the one that runs, and attribute access such as report.files can run user code that ast.walk never sees. exec with a string or a code argument hides calls from static inspection, and the author concludes that APPROVED does not imply the function is safe to run. The author suggests runtime call-site wrapping or a restricted REPL as more reliable alternatives, but chose not to pursue them. Discussion The thread is small, with a single substantive comment praising the post as well written. The commenter argues that Python's dynamism limits static analysis even with simple cases like a function alias bound to a variable, not just in heavy metaprogramming code. They wish the Python maintainers would gradually deprecate constructs such as at-a-distance globals/locals mutation and module-level getattr, which would enable optimization and make analysis easier, and they regret that the community has over-corrected away from breaking changes after the Python 3 transition. The mood is appreciative and reflective rather than contentious. Dynamic features make static restriction of Python code fundamentally hard (a few): The single commenter notes that even a simple variable alias of a function defeats analysis, so the limits are not confined to unusual metaprogramming libraries. This matches the post's own findings about aliases and rebinding. Python should deprecate some dynamic constructs over time (a few): The commenter would like maintainers to gradually and loudly deprecate features like at-a-distance globals/locals mutation, module-level getattr, and special-cased descriptor and context manager behavior. They argue this would unlock optimization and interpreter simplification. Community has over-corrected against breaking changes after Python 3 (a few): The commenter sees the fear of repeating the Python 3 compatibility pain as a reason why such cleanups have not happened, and calls this understandable but regrettable. # Python # staticAnalysis # sandboxing # AIagents # securityPolicy",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

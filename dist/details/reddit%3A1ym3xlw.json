@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym3xlw",
+  "sourceItemId": "1ym3xlw",
+  "sourceUrl": "https://www.reddit.com/r/selfhosted/comments/1ym3xlw/kosha_opensource_shared_memory_for_ai_coding/",
+  "detail": {
+    "longDescription": "Kosha is an open-source (MIT) shared memory layer for AI coding agents and the people working with them. Instead of every harness (pi, Claude Code, opencode, ...) keeping its own private notes, the team gets one central Postgres-backed memory that any harness and any agent can read and write over MCP.\n\nWhat it stores: durable knowledge only - facts, lessons, how-tos - with supersession instead of deletion, and both text and vector embeddings in Postgres (pgvector), so memory outlives session files and stays queryable.\n\nHow teams use it:\n- One self-hosted server (docker compose, single command); anyone on your tailnet/LAN connects their harness over MCP\n- Each person authenticates their own MCP login; agents remember per person and per project\n- Sessions become memory: a teammate's agent can recall what you did today and why, so work continues without meetings\n\nRepo: [https://github.com/zosmaai/kosha](https://github.com/zosmaai/kosha) (screenshots and a demo gif in the README)\n\nSelf-host notes: Postgres 16 + pgvector, \\~500 MB RAM for the server, no external services, all data stays on your machine. Running it on my own box for our team - happy to answer deployment questions.",
+    "developer": "Turbulent_Ad6290",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.selfhosted"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

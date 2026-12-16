@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym2qyp",
+  "sourceItemId": "1ym2qyp",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ym2qyp/we_measured_how_much_api_value_flatrate_ai/",
+  "detail": {
+    "longDescription": "A common question in every pricing thread is whether $20–$200/month flat-rate subscriptions are actually cheaper than pay-as-you-go APIs once you factor in prompt caching and weekly rate limits.\n\nWe've been running controlled quota benchmarks (plus nightly price tracking across 46 providers / 533 priced models / 938 channels). Here are the actual numbers currently on our board as of Dec 15, 2026:\n\n# 1. Flat-rate subscription API-value multiples (before hitting caps)\n\nAll rows are rough extrapolations (`weekly cap × 4.35`, marked low confidence since vendors change hidden windows without notice):\n\n|Plan|Workload|Model Tested|Fee Multiple|Est. Monthly API Value|\n|:-|:-|:-|:-|:-|\n|**Claude Pro ($20/mo)**|Agentic coding (99% cache reads, 0.2% output)|`claude-opus-5-5`|**\\~70×**|≈ $1,390/mo (\\~5.0B total tokens)|\n|**Claude Pro ($20/mo)**|Output-heavy|`claude-opus-5-5`|**\\~42×** (40–45×)|≈ $800–$890/mo (\\~40M output tokens)|\n|**X Subscription Ultra ($200/mo)**|Mixed|`grok-4.7-medium` (Cursor CLI)|**\\~33×** (24–41×)|≈ $4,894–$8,156/mo|\n|**ChatGPT Pro ($200/mo, Codex)**|Input-heavy|`gpt-6-astra`|**\\~27×** (21–35×)|≈ $4,254–$7,090/mo|\n|**Volcengine Coding Plan Pro**|Input-heavy|`kimi-k3`|**\\~22×**|≈ $630–$650/mo|\n|**Cursor Ultra (legacy)**|Mixed|`composer-2.5`|**\\~15×**|≈ $3,001–$3,042/mo|\n\n**The non-obvious takeaway**: workload shape changes your effective multiple dramatically. On Claude Pro, an agentic loop with \\~99% prefix cache reads stretched to \\~$44 per 5-hour window (≈70×/mo), whereas an output-heavy session dropped to \\~$26–29 per 5-hour window (≈42×/mo).\n\n# 2. Notable API input price moves logged on Dec 15, 2026\n\nWatching aggregators vs official APIs also caught some wild single-day swings on OpenRouter alone:\n\n|Model|Channel|Input Rate Change (/ 1M tokens)|Delta|\n|:-|:-|:-|:-|\n|**Kimi K3**|OpenRouter|$1.50 → $0.19|**-87.2%**|\n|**Muse Glimmer 30B**|OpenRouter|$0.30 → $0.13|**-56.7%**|\n|**Nemotron 3.5 Lightning**|OpenRouter|$0.05 → $0.03|**-40.0%**|\n|**GPT 5.6 Sol**|OpenRouter|$5.50 → $5.00|**-9.1%**|\n|**DeepSeek V4 Flash**|OpenRouter|$0.05 → $0.06|**+31.0%**|\n|**Qwen3.7 Plus**|OpenRouter|$0.22 → $0.32|**+44.9%**|\n|**GLM 5.1**|OpenRouter|$0.94 → $1.40|**+49.0%**|\n\nAnd on cross-channel spreads for the exact same model, **DeepSeek V4 Pro** is currently **$1.32 / $3.96** (in/out) direct vs **$0.76 / $1.56** on OpenRouter (**-50.1%** on an 80/20 input/output blend).\n\nFull methodology, raw token counts, and live tables are public here:\n\n* Quota bench & methodology: [https://aiplans.dev/en/quota-bench](https://aiplans.dev/en/quota-bench)\n* Live API price index & change log: [https://aiplans.dev/en/reports/api-price-index](https://aiplans.dev/en/reports/api-price-index)\n\nCurious if these multiples match what people here are actually getting out of Claude Pro / Codex Pro before hitting the 5-hour or weekly wall — and whether anyone else got surprised by the recent GLM / Qwen / DeepSeek aggregator markups?",
+    "externalUrl": "https://i.redd.it/kdkfaiu18v7i1.png",
+    "developer": "Purple_Living7776",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ylj7q9",
+  "sourceItemId": "1ylj7q9",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1ylj7q9/do_devops_tasks_need_frontier_knowledge_i_ran_a/",
+  "detail": {
+    "longDescription": "This is the begining of my research on local LLMs for DevOps work. The question: do routine DevOps tasks really need a frontier model, or is a model you can host yourself enough? I started by measuring one on Kubernetes. Here are the numbers and one failure I did not expect.\n\n\n\n\\*\\*Setup\\*\\*\n\n\n\n\\- Model: Qwen4-35B-A3B, a 26 GB quantized file on llama.cpp, one A100 40 GB GPU.\n\n\\- Benchmark: Google's k8s-ai-bench. 24 tasks (create, scale, debug, fix), each on a fresh kind cluster, 5 runs each, 10-minute limit per task.\n\n\\- Agent: Google's kubectl-ai. The tasks, the checks and the agent are Google's, unchanged. This is a baseline, nothing tuned.\n\n\n\n\\*\\*Result: 101 of 120 runs passed (84%)\\*\\*\n\n\n\nGoogle's published numbers on the same benchmark, from December 2025 on their own setup, so not like-for-like:\n\n\n\n| Model | Runs passed (of 120) |\n\n|---|---|\n\n| Gemini 3 Pro preview | 115 |\n\n| Gemini 2.5 Pro | 114 |\n\n| GLM-4.5 | 110 |\n\n| Qwen3-Coder-480B | 107 |\n\n| Qwen3-Next-80B | 101 |\n\n| \\*\\*Qwen4-35B-A3B (my run, one GPU)\\*\\* | \\*\\*101\\*\\* |\n\n| Gemini 2.5 Flash | 98 |\n\n| Qwen3-Coder-30B | 80 |\n\n\n\n\\*\\*The 19 failed runs\\*\\*\n\n\n\n\\- 5 on one task, because it wrote \\`image: nginx:latest\\` and the check wants exactly \\`nginx\\`. The pod was running. Most other models wrote plain \\`nginx\\` and passed, so I keep it as a fail, but it is a good reason to read the checks and not only the score.\n\n\\- 4 on a NetworkPolicy task that compares the answer against a single reference policy.\n\n\\- 6 timeouts at the 10-minute limit.\n\n\\- 2 other check failures.\n\n\\- 2 lost to the full disk described below.\n\n\n\n\\*\\*So, do these tasks need frontier knowledge?\\*\\*\n\n\n\nOn this benchmark, mostly no. On 22 of the 24 tasks the local model passed 100 of 110 runs and Gemini 3 Pro preview passed 105. It knew the Kubernetes. What it lacked was consistency: it passed all 5 repeats on 14 of 24 tasks, and Gemini 3 Pro preview did on 23.\n\n\n\n\\*\\*The part I did not expect\\*\\*\n\n\n\nThe agent has a shell on the machine that runs the benchmark. In one run the model wrote an \\`awk\\` command that appended a file to itself. The task hit its time limit, but nothing stopped the process, so it kept writing: a 41 GB YAML file holding about 51 million NetworkPolicy objects, until the 50 GB disk was full. That broke three later runs. Then a later run of the same model noticed the full disk, found the file and deleted it.\n\n\n\nIf you run agents that have a shell:\n\n\n\n1. Stop everything the agent started when a task ends.\n\n2. Check disk and leftover processes between tasks.\n\n3. Run the agent as a restricted user: a file size limit, no sudo, no Docker socket.\n\n\n\nI had none of the three.\n\n\n\n\\*\\*Limits\\*\\*\n\n\n\n\\- Kubernetes only, one benchmark, and most of the tasks are small, not real incidents.\n\n\\- Google's numbers are a year old and come from their setup. A like-for-like control run is next.\n\n\\- With 24 tasks the uncertainty on the score is roughly plus or minus 10 points.\n\n\n\n\\*\\*Question\\*\\*\n\n\n\nI plan to extend this to other DevOps areas. Where do you think a local model would fall over: Terraform, CI pipelines, incident debugging, something else?",
+    "externalUrl": "https://i.redd.it/h1x9awm7fp7i1.png",
+    "developer": "Nash0o7",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
