@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym9ga3",
+  "sourceItemId": "1ym9ga3",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ym9ga3/we_added_an_llm_judge_on_top_of_word_error_rate/",
+  "detail": {
+    "longDescription": "Many people say that word error rate (WER) is broken. It counts \"15 August\" against \"August 15th\" as a mistake. We wanted to know how much this matters in practice.\n\nWe sent 900 read sentences in six languages to 11 commercial speech recognition models. Then we scored each transcript twice. The first score was plain WER. For the second score, an LLM judge kept only the errors that change the meaning.\n\nOverall, no model moved more than one place. In a single language, the largest move was three places. Part of this is expected, because meaning errors are a subset of word errors. But if you only want to choose a model, plain WER gives almost the same answer in our data.\n\nFor single sentences, the result is different. In a 2026 paper on French (Bañeras-Roux et al.), people chose the better of two transcripts. The best LLMs agreed with them 92 to 94% of the time. WER agreed 63% of the time. My guess is that the WER mistakes mostly cancel across hundreds of sentences.\n\nThe judge was useful for a different reason. It gave a cause for each error, and the causes change a lot between languages. This table shows phone-quality audio for all 11 models together:\n\n|Language|Grammar (plural, tense, agreement)|**Names**|\n|:-|:-|:-|\n|French|33%|16%|\n|German|27%|19%|\n|Dutch|24%|20%|\n|Italian|24%|23%|\n|Spanish|19%|23%|\n\n  \n Written French has many grammar endings that people do not say. \"Ses\" and \"ces\" sound the same. Better audio cannot fix this. The model needs context.We did not compare our judge with human raters. The studies I found cover French and Hindi.   \n (Disclosure: I maintain an open-source voice agent project, and this was our test.)",
+    "developer": "Dizzy2046",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

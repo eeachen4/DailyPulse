@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymjgzz",
+  "sourceItemId": "1ymjgzz",
+  "sourceUrl": "https://www.reddit.com/r/selfhosted/comments/1ymjgzz/im_a_highschool_it_teacher_in_colombia_i_built_an/",
+  "detail": {
+    "longDescription": "Hi everyone,\n\nI teach computer science at a public high school in Colombia. We run Linux desktops on Samba 4 Active Directory, and for years I got tired of either paying for proprietary tools or duct-taping fragile Bash scripts every time a distro updated.\n\nSo I split the problem into two open-source (GPL-3.0) projects that just hit **v2.1.0**:\n\n1. [`linux-ad-gpo`](https://github.com/javobqcol/linux-ad-gpo) — 100% neutral Samba 4 AD + Linux GPO platform (for offices, universities, labs, or schools):\n   * **Cockpit web UI (EN/ES, PatternFly 6 light/dark):** full AD Directory console (users, groups, OUs, CSV bulk import, RFC2307, `userWorkstations`, AD `thumbnailPhoto` avatars with browser square crop) + GPO editor + optional GPO Wizard & SSH Client Deployer (with LAN discovery and batch updates).\n   * **Real AD OU/Group inheritance** stored in SYSVOL, served over HTTPS `:8760` (internal Domain CA + SHA-256 scoped tokens).\n   * **Zero-tattooing workstation agent** verified live on **Arch Linux, Fedora 45 (SELinux Enforcing), Debian 13, and openSUSE Tumbleweed** (KDE Plasma 6 + native GNOME `dconf`/GDM support):\n      * KDE Kiosk XDG overlays & GNOME `dconf` locks (honest support matrix in `docs/DE-SUPPORT-MATRIX.md`)\n      * Chrome / Chromium / Brave / Edge / Firefox managed policies\n      * Declarative Flatpak apps (`install` / `absent`), AD `sudo` groups (`visudo -cf` validated), CUPS IPP Everywhere printers\n      * SMB3 Kerberos / NFSv4 shares + **kernel** `mount --bind` **Folder Redirection** onto real localized XDG dirs (`~/Documents` / `~/Documentos`) with automatic offline unmount fallback\n      * AD `thumbnailPhoto` synced to AccountsService & `~/.face.icon` (shows up in Plasma 6, GNOME, and GDM)\n      * Real AD host quarantine (disabling a computer in AD kicks active domain sessions and wipes SSSD offline cache)\n2. [`labwatch`](https://github.com/javobqcol/labwatch) — built cleanly on top via a documented Extension Contract v1 (1-command install via `linux-ad-gpo-ext`, zero core modifications):\n   * Standalone HTTPS `:8443` Teacher Portal authenticated directly against AD (teachers never get Cockpit or `sudo`).\n   * Multi-room isolation by AD OU & security groups (teachers only see and control their own physical room).\n   * Live RAM-only (`tmpfs`) thumbnails, Exam Mode (URL allowlist + USB/terminal lock), Attention Mode overlay, per-host speaker mute, Wake-on-LAN, and **on-demand interactive remote control** (embedded noVNC over `:8443` \\+ Wayland `krfb` with fractional display scaling).\n\n**Being upfront about what's NOT done yet:**\n\n* Secondary DC join / dedicated Samba member file-server roles are on the v2.2 roadmap (today it deploys a primary DC and works with any external SMB/NFS file server).\n* KDE `plasma-login-manager` support is waiting on upstream KDE AD/PAM fixes (SDDM for KDE, GDM preserved for GNOME).\n* `labwatch-agent` currently targets KDE Plasma 6 Wayland (while core `linux-ad-gpo` supports both KDE and GNOME).\n\nIncludes KVM/VirtualBox/VMware lab scripts (`tools/vm-lab/lab-dc01.sh` spins up a clean Debian 13 DC in \\~2 minutes) and 90 automated tests across both repos.\n\nI'm not a VC startup — just a teacher who built this for real school labs and wanted to share it in case it helps other schools, labs, or small teams running Linux on Samba 4 AD. Constructive technical feedback, security suggestions, and bug reports are very welcome!\n\n`Full disclosure: built with AI coding assistance, designed from real school lab needs, and tested live across 4 Linux distros with 90 automated tests.`",
+    "developer": "Nice-Manufacturer-58",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

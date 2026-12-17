@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yma826",
+  "sourceItemId": "1yma826",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yma826/a_fundamental_limitation_of_transformers_the_lack/",
+  "detail": {
+    "longDescription": "I’m not going to talk about the usual limitations of Transformers such as how more reasoning steps mean more latency, energy consumption and cost or how a longer context window isn’t equivalent to learning from experience.  \n  \nI want to talk about one of the geekier, more technical limitations, but perhaps also one of the most interesting & relevant ones.\n\n![img](vg7lm9w0fx7i1 \"Standard Transformers vs Transformers with CoT vs Recurrent Memory Models\")\n\nStandard Transformers lack latent memory recurrence, a form of memory that flows, so to speak, horizontally across states.\n\nIf you look at how Transformer pre-training works, particularly at the computational kernels, information flows from bottom to top through the layers. As illustrated in the diagram, it doesn’t naturally flow back down.\n\nThis makes the Transformer, without chain of thought (CoT), not turing complete and a limited architecture.\n\nAnd then there’s the CoT band-aid, which introduces a form of recurrence. But this recurrence happens through text rather than directly through latent memory, still increasing the pressure on the kv-cache.  \n  \nThe challenge, however, is a practical one.  \n  \nIf you consider what it means to move from bottom-to-top computation to left-to-right recurrent computation, much of the computational stack needs to be rethought. \n\nFortunately, research is reaching a point where this architectural change is becoming viable.\n\nOne of the ingredients of a potential solution is recurrent memory. Another is relying more on latent reasoning, which removes the need to generate a token at every intermediate reasoning step. In a way, latent reasoning compresses the horizontal computations into intermediate steps.\n\nThis is something that would come naturally to anyone working with diffusion models. But when you introduce this capability into a Transformer, things start to get really interesting.\n\nNow, this doesn’t mean throwing CoT out of the window. Rather, latent reasoning can be a powerful complementary mechanism to CoT reasoning.\n\nWith recurrent latent reasoning in post-transformer architectures such as pathway’s Dragon Hatchling (BDH), the input to the lowest layer can come directly from a higher layer in a previous reasoning step.\n\nIn other words, information can flow back down. This allows the model to carry forward and update its internal state, closing the loop in latent space rather than having to close it through text.\n\nI'd like to hear from experts/researchers working on this problem?",
+    "developer": "Typical-Scene-5794",
+    "comments": 28,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

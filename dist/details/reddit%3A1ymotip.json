@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymotip",
+  "sourceItemId": "1ymotip",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1ymotip/does_the_agent_harness_matter_more_than_the_model/",
+  "detail": {
+    "longDescription": "Same model, same benchmark, different harness: Claude Sonnet 4.5 scored 68% on SWE-bench Verified Mini with one scaffold and 34% with another, according to HAL numbers collected in a May paper. GPT-5 Medium went from 46% to 12%. Those gaps were bigger than the spread between models under either scaffold.\n\n**The case that the harness matters most**\n\nThe authors of that paper (\"Stop Comparing LLM Agents Without Disclosing the Harness\") argue that on long-horizon tasks, among models of similar frontier capability, the harness drives more of the variance than the model does. By harness they mean how context gets built, which tools are exposed, and how runs are orchestrated and verified. The effect is sometimes big enough to reverse model rankings. Their proposal: no leaderboard comparison without disclosing the harness.\n\nIt isn't only about scores, either. A paper from early December (Menon et al.) ran four models in their vendor CLIs and in three open-source harnesses across five agent safety evaluations. In every evaluation and for every model, at least one harness swap shifted safety-relevant behavior by 10 percentage points or more, and by up to 46 points on fraud concealment. The direction wasn't consistent: a harness that made one model safer made another one less safe.\n\n**The case that it's more nuanced**\n\n* \"The Scaffold Effect in Coding Agents\" ran two models across Goose, OpenCode and OpenHands-SDK on 50 Terminal-Bench Pro tasks. Pass rates for the same model differed by only 0 to 8 points, and most of those gaps weren't statistically significant. What changed a lot was efficiency: up to 40x more tokens per solved task depending on the harness. One caveat: OpenCode ran without a turn cap in that setup, so part of the gap may come from configuration. Each harness also had its own recurring failure pattern, regardless of the model.\n* SWE-Serve (September) found the vendors' own harnesses didn't give their models an edge. GPT-5.6 Sol and Claude Opus 5 both scored 75.5% in the model-agnostic mini-SWE-agent, versus 73.6% in Codex and 69.8% in Claude Code.\n\nOur read: the harness clearly moves cost, failure modes and safety behavior. Whether it moves accuracy more than the model seems to depend on the task, which models you compare and how well the harness was tuned. Either way, \"model X scores Y%\" is an incomplete claim without the harness next to it.\n\nThese are mostly preprints, mostly on coding tasks, and several comparisons use small task subsets.\n\nWhich has moved your results more in practice: switching models or switching harnesses? And has anyone found that a vendor's own CLI isn't the best home for its model?",
+    "developer": "FulcraDynamics",
+    "comments": 11,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

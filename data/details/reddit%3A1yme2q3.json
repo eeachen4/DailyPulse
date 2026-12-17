@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yme2q3",
+  "sourceItemId": "1yme2q3",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yme2q3/fullbf16_fsdp2_posttraining_of_qwen435ba3b_nf4/",
+  "detail": {
+    "longDescription": "I ran a full-BF16 FSDP2 post-training pipeline (SFT → Vision SFT → DPO → Async-vLLM RL) on `Qwen/Qwen4-35B-A3B` (Apache 2.0, 35B MoE backbone / 3B active per token; 56.82B stored params including PLE n-gram tables, vision tower, and MTP head) and published all weights, training/merge/eval scripts, 13-gram decontamination logs, and per-question JSONs.\n\nThree concrete engineering findings that may be useful to others post-training sparse MoE VLMs:\n\n1. **4-bit QLoRA silently erased 76–86% of MoE DPO/RL deltas on merge.** Moving all four stages to Full-BF16 FSDP2 (`lora_merge_aware: bf16`) preserved 99.1% of SFT and 99.9% of Vision deltas.\n2. **Joint Vision SFT boosted ScreenSpot GUI grounding (+28.8%) while dropping MMLU-Pro by -14%** (short JSON visual captions overwriting LLM routing/reasoning). Isolating Qwen4's `model.visual.*` tower (100% Phase-2 BF16 weights) and applying a Linear-30% + Top-25%-TIES-35% hybrid merge on `language_model.*` recovered text reasoning while retaining +18.75% ScreenSpot (73.75% vs 55.00% on an 80-item subset).\n3. **TRL `AsyncGRPOTrainer` Step-2 deadlock + DFlash 2 hyper-connection alignment.** Patched a queue starvation bug in `_fits_token_allowance()` when truncated/zero-variance groups are dropped (filed upstream as `huggingface/trl#9070`), and re-aligned the 395M DFlash 2 speculative drafter on Qwen4's `layers[l+1].attn_hyper_connection` taps (-23.0% held-out val loss on 2,160 on-policy rollouts).\n\n### Follow-Up Multi-Seed & Official `lm-eval` Verification (RTX 5090 MXFP8, Identical Engine)\n\nAfter initial single-seed BF16 results (`seed=42`, where a lightweight custom IFEval parser gave artificially low 43.2%/42.4% scores), we ran full official Google `lm-eval` `IFEval` (`n=541`, `temp=0.0`) and 3-seed (`42, 123, 777`, `temp=0.6`) `AIME 2025` and `GPQA Diamond` head-to-head on identical `basalt v0.7.4` MXFP8 builds:\n\n| Suite (MXFP8, Same Engine) | Scope / Seeds | Stock `Qwen4-35B-A3B` | `Apex-Qwen4-35B-A3B` | Delta (Paired 95% Bootstrap CI) | Notes |\n|---|---|---:|---:|---:|---|\n| Official `lm-eval` `IFEval` (prompt strict) | `n=541`, `temp=0.0` | 80.04% | **80.41%** | +0.37 pp `[-2.96, +3.70]` (`p=0.91`) | 1.27x faster (696.6s vs 886.1s), -16.8% tokens |\n| Official `lm-eval` `IFEval` (inst strict) | 834 inst | 85.85% | **86.45%** | +0.60 pp `[-1.68, +2.76]` (`p=0.68`) | Retires the custom-parser artifact |\n| `AIME 2025` (3-seed mean) | `n=30 x 3` | 72.22% ± 5.09% | **75.56% ± 1.93%** | +3.33 pp `[-2.22, +8.89]` (`p=0.46`) | 2.6x lower seed std; `pass@3` 80.0% both |\n| `GPQA Diamond` (3-seed mean) | `n=198 x 3` | 82.32% ± 2.67% | **83.84% ± 2.32%** | +1.52 pp `[-1.01, +4.04]` (`p=0.30`) | Leads all 3 seeds; `pass@3` 92.93% vs 91.92% |\n\nFull honesty on statistical power: while Apex leads Stock on every metric and every seed above with tighter variance and faster/shorter IFEval completions, the individual paired 95% bootstrap CIs still overlap zero on `n=30` and `n=198`, and the MXFP8 `temp=0.6` deltas are narrower than the single-seed BF16 greedy run (`GPQA 79.80% vs 74.24%`, `AIME 56.67% vs 50.00%`). All raw per-question JSONs and runner scripts are public for independent verification.\n\n- GitHub (scripts, raw JSONs, decontamination report): https://github.com/KarlMagenDavid/Apex-Qwen4-35B-A3B\n- Hugging Face (Apache 2.0 BF16 + MXFP8/NVFP4 + FP8 + GGUF + MLX): https://huggingface.co/unreal36/Apex-Qwen4-35B-A3B\n- Upstream TRL issue: https://github.com/huggingface/trl/issues/9070",
+    "developer": "unreal36",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

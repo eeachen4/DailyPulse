@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymiiri",
+  "sourceItemId": "1ymiiri",
+  "sourceUrl": "https://www.reddit.com/r/LLMDevs/comments/1ymiiri/opensource_tool_that_turns_your_ai_agents_repo/",
+  "detail": {
+    "longDescription": "We're Future AGI and this is our own project: Agent Learning Kit, open-source under Apache-2.0. We also sell a hosted platform, but you don't need it or an account for this.\n\nMost of the work in testing an agent is setup: a test database, tools that run against it, someone to play the user, then the test cases.\n\nPoint this at your agent's repo and it makes those for you. That setup is called an RL environment, and it's useful even if you never train a model.\n\nA model reads your code and writes the tests, then plain code runs three checks:\n\n* is the starting data what the test expects?\n* does a correct solution pass?\n* does doing nothing fail? (unless nothing is the right answer)\n\nThe third one caught three bad checks on a third-party benchmark. They passed before the agent did anything, because the data already had a cancelled order in it.\n\nA test that fails isn't kept. Tests about tone or wording go to a model judge, and anything it can't prove gets labelled.\n\nIt then runs your agent through every test, each one starting from a clean copy of the data. Afterwards you can:\n\n* see what passed, with the full conversation and the tool calls it recorded\n* open the tests and read what counts as a pass. Apart from the ones a model judges, the checks are plain Python files\n\nThe setup in the first comment runs on Gemini through your own Google Cloud project, so parts of your code go to Google. The repo link is there too.\n\nIf you already generate tests for your agent, how do you catch the ones that always pass?",
+    "externalUrl": "https://i.redd.it/6j7uwpe75z7i1.png",
+    "developer": "Future_AGI",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

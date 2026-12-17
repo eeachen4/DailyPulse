@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymhm71",
+  "sourceItemId": "1ymhm71",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ymhm71/why_default_cpu_hpa_quietly_breaks_vllm_and/",
+  "detail": {
+    "longDescription": "Sharing a production gotcha we ran into when moving LLM inference onto Kubernetes, in case it saves someone else a rough week of chasing tail-latency spikes.\n\nIf you attach a standard CPU-based HorizontalPodAutoscaler to a vLLM or SGLang Deployment, it will happily sit at 15-20% pod CPU while GPU KV-cache memory hits 95%+ and request queues explode. On top of that, standard ClusterIP round-robin routing scatters identical system prompts across random replicas, killing your prefix cache hit rate right when load peaks.\n\nThree concrete changes stabilized TTFT for us:\n\n1. Replace CPU HPA with KEDA scaling on KV-cache and queue depth\nInstead of CPU, scrape vLLM Prometheus metrics and scale on `vllm:kv_cache_usage_perc` (triggering around 0.70-0.75) and `vllm:num_requests_waiting`. Minimal KEDA trigger looks like:\n\n```yaml\ntriggers:\n  - type: prometheus\n    metadata:\n      serverAddress: http://prometheus-operated.monitoring.svc:9090\n      query: avg(vllm:kv_cache_usage_perc{namespace=\"inference\"})\n      threshold: \"0.75\"\n  - type: prometheus\n    metadata:\n      serverAddress: http://prometheus-operated.monitoring.svc:9090\n      query: sum(vllm:num_requests_waiting{namespace=\"inference\"})\n      threshold: \"5\"\n```\n\n2. Stop using blind round-robin for multi-turn / agentic workloads\nMoving from default ClusterIP to prefix-cache-aware routing (Gateway API Inference Extension / Endpoint Picker) keeps requests sharing a long system prompt pinned to replicas that already hold warm KV blocks, which cuts prefill compute and keeps TTFT steady under bursty agent traffic.\n\n3. Pre-stage weights on node-local NVMe and gate readiness on /health\nIf scale-out pods pull 40-140 GB of safetensors over the network on cold start, autoscaling reacts 4+ minutes too late. Pre-staging weights onto node-local NVMe (DaemonSet or OCI image volume) and gating `readinessProbe` strictly on the engine actually serving `/health` prevents half-loaded replicas from absorbing traffic.\n\nCurious what thresholds others here are using for KEDA / DCGM autoscaling on GPU inference pools, especially around scale-down stabilization windows so you do not thrash warm KV caches.",
+    "developer": "Strange-Sea-9894",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

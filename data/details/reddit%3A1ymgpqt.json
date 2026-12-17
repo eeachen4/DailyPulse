@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymgpqt",
+  "sourceItemId": "1ymgpqt",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ymgpqt/artrl_training_tasks_that_evolve_with_the_model/",
+  "detail": {
+    "longDescription": "We trained Qwen3.5-9B twice with the same 1,235 seed tasks and the same RL setup. In one run, the tasks stayed fixed. In the other, a coding agent rewrote them as the model learned.\n\nBoth runs started at 22.2% on Terminal-Bench 2.1 (avg@5). After 300 steps, fixed-task RL reached **31.0%** (+8.8 points). ArtRL reached **40.2%** (+18.0 points).\n\nI’m one of the authors of ArtRL. We sample 12 attempts per task. If all pass or all fail, every attempt has zero advantage because its reward equals the group average. Those same attempts tell us what the model should practice next.\n\nhttps://i.redd.it/rd2yub6yry7i1.gif\n\nWhile training continues, a coding agent reads the execution traces. If all attempts pass, it adds a requirement the model’s current strategy can’t handle. If all fail, it adds a hint or starter code where the model got stuck. When some pass and others fail, we leave the task alone.\n\nA separate agent writes the tests without seeing the reference solution. The model learns from rewards and never trains on the coding agent’s solutions.\n\nhttps://i.redd.it/s1i01884sy7i1.png\n\nWe’ve open-sourced the code and a replay of one of the rewrites. You can see the exact change that made a previously solved IPv4 checksum task challenging again, with no GPU or API key.\n\n[Paper](https://arxiv.org/abs/2612.21970) · [Code](https://github.com/facebookresearch/ArtRL) · [Interactive examples](https://artrl.ai/) · [Offline replay](https://github.com/facebookresearch/ArtRL/blob/main/examples/quickstart_rewrite/README.md#run-offline)",
+    "developer": "Nice-Grapefruit-6423",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

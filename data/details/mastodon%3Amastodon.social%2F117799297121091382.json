@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117799297121091382",
+  "sourceItemId": "mastodon.social/117799297121091382",
+  "fetchedAt": "2026-12-17T03:35:02.023Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01ma0xcamve7dayx0z33mhjd25",
+  "detail": {
+    "longDescription": "Rerun DB – a database purpose built for robotics rerun.com · 10 points · 0 comments · HN thread TL;DR Rerun has put its robotics database, Rerun DB, into public beta. The company's post explains the design: data is stored as mixed-shape chunks, indexed centrally, and read directly from object storage with consistent dataset revisions. It also shows training benchmarks on layout tuning and block shuffling for video-heavy policy and world-model training. Rerun DB stores robotics data as a stream of mixed-shape chunks, which can serve visualization, SQL engines and training without rigid per-stream tables. A centralized per-chunk index lets a query resolve exact byte ranges first, then fetch them directly from object storage such as S3 or R2, merging nearby ranges. Dataset reads are pinned to immutable revisions, so a training run can name the state it used and fail rather than silently read changed data. On a VLA-style fine-tune of ABC-DiT-XL, co-locating chunks reduced requests per sample from 6.5 to 3.0 and raised throughput 2.6x. Block shuffle reached 1,054.3 samples/s, 96.5% of sequential throughput, on a world-model benchmark against LanceDB; a DDP run on H100s reached 97% of local NVMe speed with GPU data-wait under 0.2%. Rerun DB is in public beta; the open-source Rerun SDK is the client tooling. Discussion No comments yet, so there is no discussion to summarize. The submission has 10 points and has not yet drawn any replies. # robotics # database # dataLayer # objectStorage # machineLearning # video",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

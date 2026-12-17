@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117794585765353133",
+  "sourceItemId": "mastodon.social/117794585765353133",
+  "fetchedAt": "2026-12-17T03:35:02.023Z",
+  "sourceUrl": "https://zhub.link/@habr/117794585730065036",
+  "detail": {
+    "longDescription": "С --cpus 2 llama.cpp, PyTorch и ONNX Runtime взяли по 24 потока: llama.cpp генерирует в 3,8 раза медленнее, чем на двух Я запустил три CPU-рантайма для локальных моделей в Docker-контейнере с --cpus 2 на сервере с Xeon Gold 5412U: 24 ядра, 48 логических CPU. Внутри контейнера cat /sys/fs/cgroup/cpu.max показывает 200000 100000 , то есть 200 мс суммарного процессорного времени за каждые 100 мс, два CPU, а nproc выдаёт 48. llama.cpp v1.1.1, PyTorch 2.15 и ONNX Runtime 1.32 по умолчанию взяли по 24 рабочих потока, по числу физических ядер хоста. Лимит контейнера ни один из них не учёл. Генерация Qwen3-1.7B Q4_0 в llama.cpp на 24 потоках ( -t 24 , столько же он берёт сам) шла 6,4 токена в секунду против 24,2 с флагом -t 2 , в 3,8 раза медленнее; в пробе совсем без -t вышло 5,8 против 22,7. PyTorch и ONNX Runtime на маленькой сети из шести слоёв 1024×1024, по одному входу за раз, работали в 4,5 и 4,1 раза медленнее, чем с двумя потоками. Все прогоны при этом завершились с кодом 0. Когда я выключил активное ожидание OpenMP ( OMP_WAIT_POLICY=passive ), генерация на 24 потоках выросла с 6,3 до 10,2 т/с, но до двух потоков не дотянула. https:// habr.com/ru/articles/1120636/ # openmp # cgroups # docker # pytorch # onnx_runtime # llamacpp # локальные_llm # cpuлимиты # llamabench",
+    "developer": "@habr@zhub.link",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "Mastodon on ZHub"
+      }
+    ]
+  }
+}

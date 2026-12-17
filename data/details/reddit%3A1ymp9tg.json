@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymp9tg",
+  "sourceItemId": "1ymp9tg",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ymp9tg/need_advice_on_eks_automode/",
+  "detail": {
+    "longDescription": "I'm owning and maintaining several EKS cluster for different projects  \n  \nI'm exploring Automode to move data-plane management to AWS, the motivation  in fact are two reasons:\n\n* Autoscaling and cost savings, Automode runs Karpenter under the hood, which allows for automatic provisioning and node consolidation, trying to fit the pods in the best node size\n* Autopatching, since Karpenter rotates nodes every 21 days, it applies the newest AMIs with patches\n\nMy questions or my concerns:\n\n1. What about pods or types of workloads that are not meant to be evicted? I know that there is an annotation [`karpenter.sh/do-not-disrupt:`](http://karpenter.sh/do-not-disrupt:) `\"true\"` and that karpenter respects `PodDisruptionBudgets`, but what gonna happen after the 21 days? \n\n2. EBS provisioner, since on Automode the provisioner EBS provisioner changes, I need to recreate all PVCs. Based on the documentation (I know AWS has a tool to achieve it), I need to scale down the workloads as part of the process, but that will cause downtime. (think that some cluster are production, can't allow downtime or volume data loss)\n\n3. NodePools / NodeClass configuration, any tips or suggestions for production-wise workloads? During some tests I ran, I noticed that sometimes AWS places all nodes on the same AZ, which is not HA. I know I could create three NodePools with AZ contraints but want to hear opinions\n\n  \nCorrect me if I'm wrong on anything I said, want to learn and find the best migration strategy.  \nThanks!\n\n",
+    "developer": "OkarinPandoro",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymnq3r",
+  "sourceItemId": "1ymnq3r",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1ymnq3r/built_a_selfimproving_multiagent_system_llm/",
+  "detail": {
+    "longDescription": "Sharing a multi-agent architecture experiment I've been iterating on called RimHive, where an autonomous hive plays RimWorld 1.6 with strict player parity (no dev mode, no god mode, no save-scumming, zero human clicks) and learns from automated post-mortems after every colony collapse.\n\nWhy hybrid LLM + deterministic agents instead of pure LLM-per-tick?\nRimWorld demands both sub-second tactical reactions (raids, fires, bleeding colonists) and multi-day strategic planning (research path, food buffer, base layout). Running an LLM on every tick is too slow and erratic, while pure rules miss high-level shifting priorities.\n\nCurrent 3-layer architecture:\n1. Layer 1 — Local LLM Strategist (Qwen 3.5 4B/9B on GPU via llama.cpp): Runs once per in-game day plus popup/naming/narration calls (\\~2,400 calls and 3M+ prompt tokens per long run at \\~0.5s avg latency). Outputs schema-validated directives (colony focus, next research, optional build, hunting toggle, work emphasis).\n2. Layer 2 — 7 Specialist Agents + Master Arbitrator (5-second loop): Security, Care, Food, Climate, Architect, Labor, and Research each inspect live game state and submit competing proposals. A single master arbitrator resolves priority conflicts, enforces per-cycle caps, and persists idempotent one-time keys to SQLite.\n3. Cross-Run Self-Improvement Loop: Every decision, threat, temperature swing, and colonist death is logged to SQLite. Analyzing 74 recent deaths across runs 30–50 exposed that 49 of 74 colonists were hungry when they died (20 starvation, 24 predators/muffalo revenge), which drove 4 major upgrade phases: staggered 10-day crop patches, predator lockdown, a dedicated hospital, path-traced chokepoint spike traps, and a 9-step Road to the Spaceship.\n\nScoreboard across 53 runs so far:\n• 53 runs completed (zero human clicks)\n• 1,794+ in-game days survived (\\~30 RimWorld years)\n• 118.8-day survival record (plus a 103-day Run 53)\n• 192 colonists lost, 0 spaceship escapes yet\n\n(Dropping the 4-minute architecture/gameplay video breakdown and 59-second summary in the comments per Rule 3.)\n\nCurious how others here handle conflict arbitration between specialized agents and automated cross-run memory/reflection loops — and if you play RimWorld, what survival rule or challenge biome would you throw at the hive next?",
+    "developer": "GAdventureMouse",
+    "comments": 7,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

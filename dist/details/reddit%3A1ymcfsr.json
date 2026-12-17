@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymcfsr",
+  "sourceItemId": "1ymcfsr",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ymcfsr/rehearsing_llm_model_migrations_on_real_traffic/",
+  "detail": {
+    "longDescription": "Providers retire models on fixed dates (gpt-4o and gpt-4.1 leave OpenAI's API on 14 January), and the suggested successor is rarely a drop-in. The usual check, a benchmark or a handful of prompts, misses how these swaps actually fail in production: format drift, changed values, new refusals and token inflation, concentrated in the tail of the traffic, etc.  \n  \nI built **PreCut**, an open-source Python tool that replays recorded production requests on candidate models.   \nEverything runs locally with your own keys. MIT, pure Python: [https://github.com/adrien-repo/precut](https://github.com/adrien-repo/precut)  \n  \nThe parts I'd most like critique on:  \n  \n\\*\\*1. Noise floor instead of an absolute bar.\\*\\* Today's model is re-run on a sample of the same requests, and a candidate is judged against how consistent the old model is with itself, not against 100% agreement. Free-text tasks get a realistic bar; deterministic ones stay strict.  \n  \n\\*\\*2. Type-aware comparison.\\*\\* Answers are classified as JSON, number, label or text and compared accordingly: JSON field by field, tool calls by name and arguments, decimals within 0.5%, whole numbers (IDs) exactly. Outcomes are same / close / changed / format / refusal / error. An optional judge from a \\*different model family\\* scores the changed cases, to avoid self-preference.  \n  \n\\*\\*3. Stratified sampling.\\*\\* A day of logs is mostly the common path. Cases are bucketed by input-length quartile × tool use × structured output (at most 16 buckets), with a per-bucket cap and rare buckets kept whole.  \n  \n\\*\\*4. Per-bucket verdicts.\\*\\* Each bucket is judged on its own; a bucket below the bar blocks \"safe\" even when the aggregate pass rate looks fine, and buckets under a minimum size are reported as \"too few to judge\" rather than passing. On synthetic stand-ins, a candidate at 97% overall is flagged risky because its long tool-call bucket passes 50%.  \n  \n\\*\\*5. Prompt isolation.\\*\\* A rewritten prompt is tested on both the old and the new model, to separate \"the model regressed\" from \"the prompt was tuned to the old model\".  \n  \n\\*\\*Limitations I know about:\\*\\*  \n\\- The verdict thresholds are heuristics. There are no confidence intervals per bucket yet; with n=5–40, I'm considering Wilson intervals or a sequential test.  \n\\- Recorded traffic is a sample of the past; month-end or seasonal request types can be missing entirely.  \n\\- LLM judges have their own biases even across families.  \n\\- The demo numbers above come from stand-in models, not real ones.  \n  \nI'd especially value views on the per-bucket decision rule (fixed bar vs an interval-based test) and on better stratification dimensions than length × tools × structured output.\n\n",
+    "developer": "acurioustheory",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

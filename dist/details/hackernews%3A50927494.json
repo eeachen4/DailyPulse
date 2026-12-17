@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50927494",
+  "sourceItemId": "50927494",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50927494",
+  "detail": {
+    "longDescription": "For a good few years now I&#x27;ve been very unhealthily obsessed with ETI Eloquence. For those not in the know, it&#x27;s a speech synthesizer started I believe in the mid 80s by Susan Hertz. Around 1997, ETI and Freedom Scientific made a partnership which enabled the inclusion of Eloquence in the JAWS screen reader as the default software voice for those who didn&#x27;t have hardware speech, a fairly common way for blind people to get their PC speaking especially in DOS. ETI also partnered with IBM around the same time to provide speech for their ViaVoice line of products, and in return IBM gave them a better formant implementation. IIRC I found references to oldklatt.c while exploring the libraries with Claude at some point, so that&#x27;s presumably the Eloquence3.x klatt implementation, before IBM took over. This was a mutually beneficial relationship. Clearly IBM was better at the synthesis, and ETI was better at the g2p and language processing side of things. Shortly after the turn of the millenium however, ETI got bought out by Speechworks, which around 2003 got bought out by Scansoft, who also ended up buying Nuance, and in 2005 renaming the entire venture to Nuance Communications. Yes, the same comppany who made Samantha (or Siri as most people know her), and the same company who got bought out by Microsoft. There&#x27;s a plot twist there however, as their speech synthesis division was actually called Cerence. They were prilarily focused on automotive tech, but this also included dealing with embedded speech and such. Cerence spun off from Nuance around 2019 I believe, so Microsoft&#x27;s aquisition didn&#x27;t actually include those assets. The more interesting tidbit however is that IBM independently maintained ViaVoice TTS (later IBM TTS) which was the exact same codebase. Well, maintained is a strong word, they basically took it and made so many fuckups that you just can&#x27;t reliably use most of their libraries. In any case, while Speechworks released their last eloquence version which is 6.1, IBM was at 6.6 or 6.7, and the versioning was even more convoluded and complicated, plus features were widely different since IBM also had an additional concatinative layer ... Yeah, I know, let me stop boring you to death and just get to the damn point! On IBM&#x27;s mess of an public ftp server can be found an amazing little package called evv4.3.exe. EVV stands for EmbeddedViiaVoice, essentially a fixed point version of their synth. But it includes object files. So, after getting tired of trying to reverse engineer Eloquence with opus 4.5 and other 4.x models and getting absolutely nowhere in months and like 3&#x2F;4 attempts, I said fuck it and tried reverse engineering EVV. The 1st time which was I think around april to june, it was progressing but was fucked up enough to where, again, it was filed away as another failed attempt and shelved. But then in august, I did it again . 4 days later, I had a functional synthesizer, which was called OpenEVV. I didn&#x27;t like the approach I took with Claude to make it functional though. The code has a ton of IBM derived blobs which store the actual Delta rules, you can&#x27;t easily edit factory dictionaries to edit pronunciations, you can&#x27;t easily author new languages, etc. But I think biggest of all, I can&#x27;t legally redistribute it, at least not compiled builds. This means my favorite synthesizer ever can&#x27;t ever be in distros and replace the fucking travesty that is espeak-ng, can&#x27;t ever be sold unless you&#x27;re praying you won&#x27;t be hit with a lawsuit, and there&#x27;s always the threat of a DMCA takedown hanging over my head. So I built Clarus, which is basically OpenEVV, but fully cleanroom. I pulled a &#x2F;goal on Claude Ultra and it worked for about a week. It would&#x27;ve worked a lot more, because I unintentionally made it chase identical pronunciations and behaviour, oops. and if any of you would like to poke at it and let me know weather it is actually fully legit now, I&#x27;d appreciate it.",
+    "externalUrl": "https://github.com/Mudb0y/clarus",
+    "developer": "Mudb0y",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "2"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymhtvg",
+  "sourceItemId": "1ymhtvg",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1ymhtvg/fixing_disappearing_coastlines_in_talus_4_a/",
+  "detail": {
+    "longDescription": "I asked Talus 4 for a coastline with 2,045 of 4,096 cells underwater. It got the mean elevation right to within 1.2 cm. Every cell was dry.\n\nI’m building Talus, a diffusion model that generates 64×64 heightmaps for games. I trained the earlier versions on procedural maps. For Talus 4 I switched to real elevation data.\n\nNearly 90% of the submerged cells on the training coasts sat at the same encoded height, about half a metre below the water threshold. To check how much that mattered, I added one metre to the real validation maps. That alone dried out 173 of 196 coasts.\n\nI kept the weights fixed and changed the sampler. After denoising, it uses local height and the slope over a wider area to select low ground for water, then adjusts the land to preserve relief where possible.\n\nAcross 192 requests for 10%, 30%, 50% or 70% water, it hit the nearest possible cell count every time. That count is enforced by construction. The more interesting test was asking for a coast without specifying a water fraction. The old sampler returned 104 completely dry maps out of 192. The new one returned zero.\n\nThat still leaves a problem. You can get the area exactly right and lose a small island or a narrow inlet. How would you measure that loss when there’s no single correct coastline for a given request?\n\nI’m releasing the weights and Python sampler on Friday, December 18. I put the benchmarks and side-by-side comparisons with Talus 3.1 at [https://blog.tersa.tech/talus-4/](https://blog.tersa.tech/talus-4/)\n\nI also rendered the heightmaps for a 45-second film. The part after the fade is a concept. [https://x.com/tersa\\_tech/status/2133268535543800304](https://x.com/tersa_tech/status/2133268535543800304)",
+    "developer": "Old_Cow_6636",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

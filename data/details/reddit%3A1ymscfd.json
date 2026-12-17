@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymscfd",
+  "sourceItemId": "1ymscfd",
+  "sourceUrl": "https://www.reddit.com/r/AI_Agents/comments/1ymscfd/i_securitytested_30_aibuilt_saas_apps_this_year/",
+  "detail": {
+    "longDescription": "I've done security checks on 30+ AI-built SaaS apps this year. Lovable, Bolt, Cursor, Replit, a few on Claude Code. Most had paying users. A couple were days away from signing their first big customer.\n\nAlmost every one had the same 5 holes.\n\nAnd these weren't lazy founders. The apps looked good and worked fine. The AI built exactly what it was asked to build. Nobody asked it who's allowed to see what.\n\nSo here's my unpopular opinion: if you shipped a SaaS with AI and nobody has actually tried to break it, assume it's leaking something.\n\nWhat I keep finding, roughly in order of how often:\n\n1. The database is open to anyone.\n\nYour Supabase key being in the frontend is normal. It's meant to be public. The problem is tables with RLS turned off, or a policy that's just \\\\\\`using (true)\\\\\\`. Then anyone with that public key can read the table. On one app I pulled every user's email and plan from the browser console in about two minutes.\n\n2. Change one ID, see someone else's data.\n\nLog in, open the Network tab, find the request that loads your stuff and swap your ID for another user's. Way more often than not, their data comes back. The app checks that you're logged in. It never checks that the data is yours.\n\n3. The paywall only exists in the browser.\n\nThe free plan hides the Pro button, but the API behind it never checks the plan. Call it directly and the paid feature works for free.\n\n4. Secret keys in the JavaScript.\n\nNot the public Supabase key. I mean the service\\\\\\_role key (it skips RLS completely), OpenAI keys and Stripe secret keys, shipped to every visitor's browser.\n\n5. Your AI endpoint is an open tab.\n\nNo rate limit, and sometimes no login check, on the route that calls OpenAI or Claude. Anyone who finds it can run up your bill all night. You'll find out from your card statement, not your logs.\n\nNone of this shows up when you use the app normally. Everything works. You find out when a user emails you a screenshot of someone else's data, or when the bill lands.\n\nIf you have 10 minutes tonight:\n\n\\\\- Supabase dashboard > Advisors > Security Advisor. Fix any table it lists with RLS off before you do anything else.\n\n\\\\- Make two test accounts and try #2 on yourself.\n\n\\\\- Log in as a free test account and call a Pro-only API route from the console. If it works, your paywall is a hidden button.\n\n\\\\- Open your site, then dev tools > Sources, and search for \\\\\\`service\\\\\\_role\\\\\\`, \\\\\\`sk-proj-\\\\\\`, \\\\\\`sk-ant-\\\\\\` and \\\\\\`sk\\\\*live\\\\*\\\\\\`. If anything turns up, rotate it today and move that call to the server.\n\n\\\\- Log out and hit your AI route once. If it answers, anyone can use it.\n\nFound something? Fix it before your next launch post, not after.\n\nIf you've got paying users and want someone to properly try to break it, I'm doing free checks for 5 apps this week. \n\nDrop your stack in the comments and I'll tell you which of the 5 I'd check first.",
+    "developer": "Beautiful-Radish-624",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.AI_Agents"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

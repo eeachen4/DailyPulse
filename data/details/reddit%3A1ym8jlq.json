@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym8jlq",
+  "sourceItemId": "1ym8jlq",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ym8jlq/an_opensource_cli_tool_to_analyze_helm_charts_and/",
+  "detail": {
+    "longDescription": "A while ago, I published a post about an analysis of 287 public Helm Charts. One of the interesting takeaways was that even popular and widely used charts can contain serious security and networking issues.\n\nThat got me thinking:\n\nHow can we verify that what we define in Helm manifests actually matches what's running inside a Kubernetes cluster?\n\nThat question eventually led to a project I've been working on with some friends:\n\nHelmTrace\n\nHelmTrace is an open-source CLI tool for analyzing Helm Charts and Kubernetes resources, focusing on security, configuration issues, and runtime visibility.\n\nThe goal is not just to inspect YAML files, but also to compare declared configurations with the actual state of resources in a Kubernetes cluster, whenever the available data and permissions allow it.\n\nWhat can HelmTrace do?\n\n- Local Chart Analysis: Scan Helm Charts before deployment without requiring a kubeconfig or cluster connection.\n- Network Analysis: Detect potential issues with NetworkPolicies, ports, Service Selectors, and label configurations.\n- Security Analysis: Inspect security configurations, RBAC permissions, access controls, and selected image and storage-related issues.\n- Configuration Drift Detection: Compare installed Helm releases against their manifests and actual cluster state.\n- Runtime Evidence: Optionally collect information from existing Pods to check whether declared ports match ports that are actually listening.\n- Image Vulnerability Scanning: Integrate with Trivy for optional container image vulnerability scanning.\n\nA few important design decisions\n\nHelmTrace is designed to be read-only when interacting with Kubernetes. It uses your existing permissions and does not create, modify, or delete Kubernetes resources during its analysis.\n\nRuntime evidence collection is also opt-in. It works through existing Pods and does not require installing agents, DaemonSets, or creating additional Kubernetes resources.\n\nTrivy scanning is optional and only runs when explicitly requested.\n\nThe project is still evolving, and there are plenty of things we'd like to improve.\n\nI'd really appreciate feedback from people working with Kubernetes, Helm, and DevOps.\n\nIf you have time, I'd love to hear your thoughts on:\n\n- What features would make a tool like this more useful in real-world environments?\n- What Kubernetes or Helm issues do you think are commonly overlooked?\n- Are there any important checks or edge cases we're missing?\n\nYou can find the project here:\n\nGitHub:\n\n[https://github.com/hes4mak/HelmTrace](https://github.com/hes4mak/HelmTrace)\n\nContributions, issues, suggestions, and honest criticism are all welcome.\n\nThanks for taking a look!",
+    "developer": "hes4mak",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

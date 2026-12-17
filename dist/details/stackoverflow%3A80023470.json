@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023470",
+  "sourceItemId": "80023470",
+  "sourceUrl": "https://stackoverflow.com/questions/80023470/how-do-add-a-rust-gpui-data-table-to-a-gridlayout",
+  "detail": {
+    "longDescription": "Learning Rust and GPUI, and I have imported gpui-kit into my project. I am using the code from this Data Table example ... gpui/main/crates/gpui/examples/data_table.rs ... and I am trying to put this Data Table inside the GridLayout of this example. gpui/main/crates/gpui/examples/grid_layout.rs It's in this code snippet that I am having difficulties. Comments included. impl Render for Dashboard { fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement { container_query(|container_size, _window, _cx| { let block = |color: Hsla| { div() .size_full() .bg(color) .border_1() .border_dashed() .rounded_md() .border_color(gpui::white()) .items_center() }; let header = block(gpui::white()).child(format!(\"Header = {}\", container_size.width)); let table_of_contents = block(gpui::red()) .child(\"Table of contents\"); let content = block(gpui::green()).child(\"Content\"); let ad = block(gpui::blue()).child(\"AD :(\").text_color( gpui::white()); let footer = block(gpui::black()) .text_color(gpui::white()) .child(\"Footer\"); let container = div().gap_1().bg(rgb(0x505050)).shadow_lg() .size_full(); container .grid() .grid_cols(5) .grid_rows(5) .child(header.row_span(1).col_span_full()) .child(table_of_contents.col_span(1).h_56()) .child( content.col_span(3).row_span(3) // I want to put the DataTable in this block of the GridLayout // but unsure as to how to write the following three lines in /* let mut table = DataTable::new(); table.generate(); table */ ) .child(ad.col_span(1).row_span(3)) .child(footer.row_span(1).col_span_full()) } }) } The comment in that code snippet is what I am trying to accomplish, adding the DataTable to a container of the GridLayout. All the code compiles fine, but I just can't get the call to the DataTable in the GridLayout container.",
+    "developer": "Ender",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "10"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

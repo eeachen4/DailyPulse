@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ym58fx",
+  "sourceItemId": "1ym58fx",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ym58fx/axle_a_singlebinary_rust_ingress_gateway_api/",
+  "detail": {
+    "longDescription": "Hi r/kubernetes,\n\nWith the Ingress NGINX retirement discussions lately, I wanted to share **Axle** (https://github.com/harismawan/axle) — an MIT-licensed reverse proxy and API gateway in Rust that includes an embedded, zero-external-dependency Kubernetes control plane (`axle kube`).\n\n### What `axle kube` supports today:\n- **`networking.k8s.io/v1`**: `Ingress` & `IngressClass` (Exact/Prefix/ImplementationSpecific, `defaultBackend`, multi-host TLS SNI from K8s Secrets, plus `axle.io/*` annotations for rate limiting, CORS, retries, timeouts, prefix rewrites).\n- **`gateway.networking.k8s.io/v1`**: `GatewayClass`, `Gateway`, `HTTPRoute`, `GRPCRoute` (weighted canary `backendRefs`, header/query matching, `RequestHeaderModifier`, `ResponseHeaderModifier`, `RequestRedirect`, `URLRewrite`, `RequestMirror` fractional shadowing, HTTP/2 `h2c`/`https` gRPC with trailer preservation).\n- **`gateway.networking.k8s.io/v1beta1`**: Fail-closed `ReferenceGrant` for cross-namespace Services, mirrors, and TLS Secrets.\n- **Direct Pod IP routing** via `EndpointSlice`, active-active atomic config/TLS hot-swap via `ArcSwap`, and `coordination.k8s.io/v1` `Lease` leader election for status writes.\n- Graceful `--mode=auto` that handles clusters without Gateway API CRDs installed yet (and re-probes periodically).\n- Multi-arch (`amd64`/`arm64`) non-root distroless images (`ghcr.io/harismawan/axle`), signed keyless with Cosign.\n\nIn pinned 2-core benchmarks (`PERFORMANCE.md`), it uses ~36 MiB RSS for 500 routes and handles ~115k req/s TLS+HTTP/2 with sub-2ms p99 latency.\n\nIf you're evaluating lightweight Ingress/Gateway API options, I'd appreciate any feedback on missing Gateway API features or real-cluster edge cases!",
+    "developer": "harismawan",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}
