@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023407",
   "sourceItemId": "80023407",
+  "fetchedAt": "2026-12-18T02:45:48.902Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023407/can-i-omit-tracking-branchs-prefix-in-git-commands-branches",
   "detail": {
     "longDescription": "I have a remote that runs extra processing on any bare names, so my dev branches require a prefix: idbrii/feature-1 , idbrii/bugfix , etc. However, I don't want any of my local workflow to require this prefix. I setup an alias for pushing branches with a different name: [alias] pushtea = \"!f() { if [ -z \\\"$1\\\" ]; then echo \\\"usage: git pushtea <branch> [push args]\\\" >&2; return 1; fi; b=\\\"$1\\\"; shift; echo git push mine --set-upstream \\\"$b:refs/heads/idbrii/$b\\\" \\\"$@\\\"; git push mine --set-upstream \\\"$b:refs/heads/idbrii/$b\\\" \\\"$@\\\"; }; f\" That allows me to git pushtea add-button to push my new local add-button to idbrii/add-button on remote mine . However , if I forget and use git push add-button then it creates a new add-button remote branch (which is exactly what I want to avoid). My question : Is there a configuration that allows me to git push add-button and it will push to the pre-existing remote? (Especially one that allos pushing multiple pre-configured branches without having to use a special command for every push: git push add-button fixbug backburner ) Or maybe I should think bigger picture: Can you configure git so all remote branches for a specific remote will have a prefix, but the prefix is omitted locally? Other details: I usually run git branch --set-upstream-to=mine/trunk add-button to make my git client (vim-fugitive) list commits my branch adds to upstream. I rebase my feature branches onto the upstream (ie., trunk ). So I'm hoping \"upstream\" and \"push target\" can be separate concepts.",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "81"
+        "value": "110"
       },
       {
         "label": "状态",

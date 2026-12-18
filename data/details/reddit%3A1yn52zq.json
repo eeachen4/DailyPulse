@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn52zq",
+  "sourceItemId": "1yn52zq",
+  "sourceUrl": "https://www.reddit.com/r/LanguageTechnology/comments/1yn52zq/yasbdlib_yet_another_sentence_boundary_detector/",
+  "detail": {
+    "longDescription": "Six releases (`1.0.3` through `1.1.1`) have shipped since **v1.0.2**. Here is the quick rundown of what changed:\n\n### Dependencies & Platform\n* **Dropped `beartype` & `radicli`:** Replaced `beartype` with a lightweight internal `validate_inputs` helper (~1.5µs overhead) and vendored `radicli` directly into the package.\n* **Python 3.15 & Windows CLI:** Added official Python 3.15 support and fixed Windows `UnicodeEncodeError` crashes when piping/redirecting CLI output.\n\n### API & Features\n* **External language packs (`1.1.0`):** External `Rules` profiles can now set a class-level `LANG` attribute, and `BoundaryDetector.external_languages` exposes a sorted tuple of registered external language codes.\n* **Deprecation (`1.1.0`):** `get_supported_langs()` is deprecated (emits a warning on first call)—switch to `yasbd.SUPPORTED_LANGUAGES`.\n* **Benchmark update (`1.1.1`):** Expanded the golden English edge-case benchmark from 102 to 112 cases.\n\n### Key Fixes\n* **Linear scanning:** Long delimiter runs (e.g., 20,000 spaces, `((((...`, `.....`) now scan linearly instead of stalling quadratically.\n* **Lists, dates & numerals:** Fixed mid-date splits on dot-separated dates (`2026. 12. 14.`), kept multi-letter Roman numeral list markers (`II.`, `XII.`) attached to titles, and tightened compact horizontal list heuristics.\n* **English & clean mode:** Fixed splits before lowercased common starters (`\"I am good. you are too?\"`), street abbreviations before acronyms, numeric units (`300 K.` vs `5 min.`), and dotted emails in clean mode.\n* **Quotes & multilingual rules:** Restored boundaries on back-to-back CJK quotes (`「...？」「...。」`), Unicode ellipses in quotes, em-dash dialogue tags, and updated abbreviation rules for Spanish, French, Russian, Vietnamese, Marathi, and Bengali.\n\nFull details in the `yasbd-lib CHANGELOG.md`.",
+    "developer": "Speedk4011",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LanguageTechnology"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

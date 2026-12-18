@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn7b7o",
+  "sourceItemId": "1yn7b7o",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn7b7o/hymt318b_huggingface/",
+  "detail": {
+    "longDescription": "# About Hy-MT3\n\nHy-MT3 is the third generation of Tencent's Hy multilingual translation model family (1.8B / 7B / 30B-A3B-MoE), succeeding Hy-MT2/Hy-MT1.5. Versus Hy-MT2, language coverage grows from 38 to **102 languages** (the 33 Hy-MT2 languages plus 5 Chinese dialects/minority languages, plus 64 new ones).\n\n\n\n* [https://huggingface.co/AngelSlim/Hy-MT3-1.8B-2bit](https://huggingface.co/AngelSlim/Hy-MT3-1.8B-2bit)\n* [https://huggingface.co/AngelSlim/Hy-MT3-1.8B-2bit-GGUF](https://huggingface.co/AngelSlim/Hy-MT3-1.8B-2bit-GGUF)\n\n# Quantization method\n\nThe weight pattern matches a 4-level, zero-centered uniform scheme (the same family as AngelSlim's \"Stretched Elastic Quantization\" (SEQ) and llama.cpp's Q2\\_0C quant type): every weight is mapped to one of 4 evenly spaced levels {-1.5, -0.5, 0.5, 1.5} (times a per-block scale), i.e. 2 bits/weight. We verified this empirically: real-packing these BF16 weights into llama.cpp's Q2\\_0C GGUF type (see [AngelSlim/Hy-MT3-1.8B-2bit-GGUF](https://huggingface.co/AngelSlim/Hy-MT3-1.8B-2bit-GGUF)) reproduced the expected size and generated coherent, correct translations.\n\nThis GGUF needs the `Q2_0C` quant type from [**PR #19357**](https://github.com/ggml-org/llama.cpp/pull/19357), not yet merged into `llama.cpp` master.\n\n\\----------------------------------------------\n\n* [https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit](https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit)\n* [https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit-GGUF](https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit-GGUF)\n\n# Quantization method\n\nThe weight pattern matches a ternary, fine-grained-sparsity scheme (the same family as AngelSlim's \"Sherry\" method and llama.cpp's `STQ1_0` quant type): within every group of 4 weights, the 3 most important are pushed to a signed unit value {-1, +1} (times a per-block scale) and the remaining one is forced to zero — packing 4 weights into roughly 5 bits, i.e. **1.25 bits/weight** effective. We verified this empirically: real-packing these BF16 weights into `llama.cpp`'s `STQ1_0` GGUF type (see [AngelSlim/Hy-MT3-1.8B-1.25bit-GGUF](https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit-GGUF)) reproduced the expected \\~1.31 bpw file and generated coherent, correct translations.\n\nThis GGUF needs the `STQ1_0` ternary-quant kernel from [**PR #22836**](https://github.com/ggml-org/llama.cpp/pull/22836), not yet merged into `llama.cpp` master.",
+    "developer": "pmttyji",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "reddit.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023471",
+  "sourceItemId": "80023471",
+  "sourceUrl": "https://stackoverflow.com/questions/80023471/unable-to-extract-text-under-div",
+  "detail": {
+    "longDescription": "I have been recently trying to scrape the data from a bus system delay alert website and store them in a database using the Gazpacho library. I wanted to scrape the all the text under the <p> under the <div id=\"CT_Main_0_cache_phfulldescription\" class=\"alert-detail-section-wrapper\"> , namely <p><strong>How does this affect my trip?<br> and <p><strong>Why is service being changed?</strong><br> . Image of the Section in the HTML File I Wanted to Scrape: I tried: from gazpacho import Soup soup = Soup.get(\"https://www.transitchicago.com/travel-information/alert-detail/? AlertId=118586\") para = soup.find('div', attrs={'class': 'alert-detail-section-wrapper', 'id': 'CT_Main_0_cache_phfulldescription'}) print(para) I got the result below. How do I extract the text under \" <p><strong> How does this affect my trip? <br> \" and \" <p><strong> Why is service being changed? <strong><br> \" as strings that I can enter into my database? <div id=\"CT_Main_0_cache_phfulldescription\" class=\"alert-detail-section-wrapper\"> <h4>Full Description:</h4> <div class=\"alert-detail-section\"> <p><strong>How does this affect my trip?<br> Eastbound #20 Madison, #60 Blue Island/26th, </strong>and <strong>#124 Navy Pier </strong>and <strong>southbound #J14 Jeffery Jump </strong>and <strong>#56 Milwaukee </strong>buses will operate via Washington, Clark, Monroe, and Dearborn, then resume their normal route on Washington.</p> <p><strong>Westbound #20, #60, </strong>and <strong>#124 </strong>and <strong>northbound #J14 </strong>and <strong>#56 </strong>buses are not affected.</p> <p>Allow extra travel time.</p> <p><strong>Why is service being changed?</strong><br> Buses are rerouted due to the Christkindlmarket at Daley Plaza.</p> </div> </div>",
+    "developer": "Cassia ",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "8"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "317"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

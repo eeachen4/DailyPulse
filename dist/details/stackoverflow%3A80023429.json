@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023429",
   "sourceItemId": "80023429",
+  "fetchedAt": "2026-12-18T02:45:48.902Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023429/how-to-containerize-asp-net-core-web-api-application",
   "detail": {
     "longDescription": "I found this similar but I believe unrelated question Containerize ASP.NET Core API with src-test directory layout but I don't think my case comes down to mixed up directories. I followed couple of tutorials and created scaffolding for asp.net with backing it sqlite db. That works, I can run either as dotnet run or execute dll file with dotnet <path_to_dll> . My file structure looks like this: c-sharp-store (root) >bin >Migrations >obj >Properties ->launchSettings.json >src ->Controllers ->Shopping -->Context -->Models >.gitignore >appsettings.json >Dockerfile >dotnet-tools.json >Program.cs >store-c-sharp.csproj >store-c-sharp.http For brevity I showed only folders under /src/ and skipped cs files. My dockerfile mostly follows this guide: https://learn.microsoft.com/en-us/dotnet/core/docker/build-container?tabs=linux&pivots=dotnet-11-0 and looks like this: FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:65f3c7c6a25a239ab3e6719f2896147e7b68242ff2d8818dd70498bde6ef8bea AS build # Copy everything COPY . ./App WORKDIR /App # Restore as distinct layers RUN dotnet restore # Build and publish a release RUN dotnet publish -o out # Build runtime image FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:bc0d6653979efba491ab3d6f589d691f96c309c3c3ef81325efa6978e7b7f242 COPY --from=build /App/out . EXPOSE 8080 EXPOSE 5272 ENTRYPOINT [\"dotnet\", \"store-c-sharp.dll\"] Following also csproject <Project Sdk=\"Microsoft.NET.Sdk.Web\"> <PropertyGroup> <TargetFramework>net11.0</TargetFramework> <Nullable>enable</Nullable> <ImplicitUsings>enable</ImplicitUsings> <RootNamespace>store_c_sharp</RootNamespace> </PropertyGroup> <ItemGroup> <PackageReference Include=\"Microsoft.AspNetCore.OpenApi\" Version=\"11.0.0\" /> <PackageReference Include=\"Microsoft.EntityFrameworkCore\" Version=\"11.0.0\" /> <PackageReference Include=\"Microsoft.EntityFrameworkCore.Design\" Version=\"11.0.0\"> <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets> <PrivateAssets>all</PrivateAssets> </PackageReference> <PackageReference Include=\"Microsoft.EntityFrameworkCore.Sqlite\" Version=\"11.0.0\" /> <PackageReference Include=\"Microsoft.EntityFrameworkCore.Tools\" Version=\"11.0.0\"> <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets> <PrivateAssets>all</PrivateAssets> </PackageReference> <PackageReference Include=\"Microsoft.Extensions.Logging\" Version=\"11.0.0\" /> <PackageReference Include=\"Microsoft.Extensions.Logging.Console\" Version=\"11.0.0\" /> <!-- Below is removed as it causes dependency conflict with EF during migrations --> <!-- <PackageReference Include=\"Microsoft.VisualStudio.Web.CodeGeneration.Design\" Version=\"10.0.3\" /> --> <PackageReference Include=\"Newtonsoft.Json\" Version=\"13.0.3\" /> <PackageReference Include=\"NSwag.AspNetCore\" Version=\"11.0.0\" /> <PackageReference Include=\"SQLitePCLRaw.lib.e_sqlite3\" Version=\"3.53.4.1-pre1\" /> </ItemGroup> </Project> and Program.cs : using Microsoft.EntityFrameworkCore; using NSwag.AspNetCore; using Shopping.Model; using Shopping.Context; var builder = WebApplication.CreateBuilder(args); // Add services to the container. builder.Services.AddControllers(); // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi builder.Services.AddOpenApi(); builder.Services.AddDbContext<ShoppingContext>(opt => opt.UseSqlite(\"Shopping\")); var app = builder.Build(); // Configure the HTTP request pipeline. if (app.Environment.IsDevelopment()) { app.MapOpenApi(); var settings = new SwaggerUiSettings(); app.UseSwaggerUi(settings); } app.UseHttpsRedirection(); app.UseAuthorization(); app.MapControllers(); app.Run(); and launchsettings.json : { \"$schema\": \"https://json.schemastore.org/launchsettings.json\", \"profiles\": { \"http\": { \"commandName\": \"Project\", \"dotnetRunMessages\": true, \"launchBrowser\": false, \"applicationUrl\": \"http://localhost:5272\", \"environmentVariables\": { \"ASPNETCORE_ENVIRONMENT\": \"Development\" } }, \"https\": { \"commandName\": \"Project\", \"dotnetRunMessages\": true, \"launchBrowser\": false, \"applicationUrl\": \"https://localhost:7278;http://localhost:5272\", \"environmentVariables\": { \"ASPNETCORE_ENVIRONMENT\": \"Development\" } } } } In case either was needed for reproducing it. But that doesn't quite work. It doesn't seem to load some of the settings and when I run it announces that server listens on 8080 not 5272 it is configured to listen on, but even there on 8080 when I tried to ping the endpoints from host - I got refused connection.",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "-4"
+        "value": "-5"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "80"
+        "value": "121"
       },
       {
         "label": "状态",

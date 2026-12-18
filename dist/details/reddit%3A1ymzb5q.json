@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymzb5q",
+  "sourceItemId": "1ymzb5q",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1ymzb5q/best_practice_for_handling_jenkins_kubernetes/",
+  "detail": {
+    "longDescription": "Hi everyone!\n\nI'm curious about how people handle Kubernetes node maintenance in environments where Jenkins uses dynamically provisioned Kubernetes agents (ephemeral pods).\n\nFor example, when a Kubernetes node needs to be upgraded or drained, how do you make sure that agent pods currently executing builds are not evicted before those builds finish?\n\nI know Jenkins provides the \"Prepare for Shutdown\" option, which is useful for allowing running builds to complete before shutting down a Jenkins instance. However, when dealing with multiple Jenkins instances, manually enabling this option on each one before every maintenance window (or running custom scripts to automate it) doesn't seem like the most convenient or scalable approach.\n\nI'm wondering if there is a better way to handle this, particularly at the Kubernetes level. Would a PodDisruptionBudget be suitable for protecting active agent pods? And is there a way to prevent or delay kubectl drain from evicting agent pods while they are running builds?\n\nI'd be interested in hearing how you handle this in your environments. Is there a recommended approach that doesn't require manually coordinating with every Jenkins instance?\n\nThanks!",
+    "developer": "Nomosann",
+    "comments": 7,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1ymwo8a",
+  "sourceItemId": "1ymwo8a",
+  "sourceUrl": "https://www.reddit.com/r/docker/comments/1ymwo8a/github_actions_docker_layer_caching_keeps_missing/",
+  "detail": {
+    "longDescription": "using build-push-action with the gha cache backend. locally rebuilds are quick, in Cl it feels like half the time cache just isn't there and it rebuilds from the dependency layer down\n\nDockerfile order looks right to me, lockfile copied before the source. i read that the actions cache starts evicting once a repo goes over its limit, which might be it since we have a lot of branches \n\noptions i've seen mentioned registry cache on GHCR with mode=max Depot's remote builders a runner that keeps the layer cache between runs, Blacksmith has sticky disks and i saw Monk Cl includes a Docker layer cache in its plan too, so if the registry cache doesn't fix it that's probably the runner i'd try next \n\nwhich of these actually fixed it for you without rewriting the whole workflow ",
+    "developer": "veersingh9193",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.docker"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

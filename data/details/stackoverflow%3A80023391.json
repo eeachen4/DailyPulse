@@ -2,15 +2,16 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023391",
   "sourceItemId": "80023391",
+  "fetchedAt": "2026-12-18T02:45:48.902Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023391/move-rust-s-libcore-to-a-specific-elf-section-at-link-time",
   "detail": {
-    "longDescription": "So for the context, I'm working on an embedded kernel project in rust, I'm currently using elf section at link time to define a userspace, so I can memcpy those section in RAM and use it as a userspace. I want to do this first before using an elf loader and compile the userspace as a separated binary. I’ll not have this problem(I think) in that case. But for now, the userspace will be compiled with the kernel as a workspace library. But I encounter a problem, At some point I’ll use any lib core functions in the userspace, but the lib core is linked in my kernel space, so it trigger an instruction access fault. So I want to be able to force the core crate link to a specific elf section, so I can move it to a shared memory region where both kernel and userspace can use it. Is that possible using a .ld file ?",
+    "longDescription": "So for the context, I'm working on an embedded kernel project in rust on RISC-V 32 bits with IMAC extensions, I'm currently using elf section at link time to define a userspace, so I can memcpy those section in RAM and use it as a userspace. I want to do this first before using an elf loader and compile the userspace as a separated binary. I’ll not have this problem(I think) in that case. But for now, the userspace will be compiled with the kernel as a workspace library. But I encounter a problem, At some point I’ll use any lib core functions in the userspace, but the lib core is linked in my kernel space, so it trigger an instruction access fault. So I want to be able to force the core crate link to a specific elf section, so I can move it to a shared memory region where both kernel and userspace can use it. Is that possible using a .ld file ? The userspace is compiled with the kernel, I use cargo workspace like that: [workspace] members = [\"kernel\", \"lib-aldecaldos\", \"user-space\"] resolver = \"2\" So the lib-aldecaldos and user-space are libraries, kernel is a binary, so they are compiled all together, there's only one libcore in the binary. So if I define two PMP regions, one for the kernel and one for the userspace and I memcpy the userspace in its own PMP regions it's fine, everything works perfectly. But if the userspace try to use a function from libcore like format_args! macro, it will trigger an instruction access fault , as it will try to access a function in the kernel PMP region. So that's why I want to be able to memcpy the libcore in a share PMP region so the kernel and the userspace can access it without raising a fault.",
     "developer": "Elouan Da Costa Peixoto",
     "comments": 0,
     "stats": [
       {
         "label": "分数",
-        "value": "2"
+        "value": "3"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "101"
+        "value": "126"
       },
       {
         "label": "状态",

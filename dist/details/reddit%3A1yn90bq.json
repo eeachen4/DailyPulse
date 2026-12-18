@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn90bq",
+  "sourceItemId": "1yn90bq",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn90bq/rustingstrata_runs_deepseekv41flash1214/",
+  "detail": {
+    "longDescription": "RustingStrata is my pure Rust GGUF inference engine. Version 1.8.6 supports DeepSeek-V4.1-Flash-1214 on CUDA and Vulkan, including multi-GPU setups. Greedy only for now.\n\nDeepSeek has 384 routed experts per layer and uses 6 per token. RustingStrata splits whole layers across the cards and tries to keep the experts on the same card as their layer. The big Engram table stays in RAM.\n\nUsually I post benchmarks on my RTX 3060 12 GB, Ryzen 5 7600X and 32 GB RAM. This time even the IQ2\\_XXS GGUF is 249 GB. I tested parts of the model on both backends here, but I haven't run the full model.\n\nAnyone here with more RAM and better GPUs who could try it and post some numbers? I'm especially curious how fast it runs when the whole file fits in RAM and how well it works with two or more cards.\n\n[Download RustingStrata 1.8.6 for Linux or Windows](https://github.com/RustingStudio/RustingStrata/releases/tag/v1.8.6). Replace `model.gguf` with the first GGUF shard.\n\n    rustingstrata bench --model model.gguf --gpu --pp 512,4096 --tg 128 --reps 3\n\nFor Vulkan add `--backend vulkan`. For two cards add `--device 0,1`.\n\nAs I said my PC is pretty bad, so any benchmarks or feedback would be very useful. If it fails to load, the error and the command you used would help a lot.\n\nRepo: [RustingStrata](https://github.com/RustingStudio/RustingStrata)",
+    "developer": "Serious_Scarcity7818",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

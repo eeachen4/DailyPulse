@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn2sb3",
+  "sourceItemId": "1yn2sb3",
+  "sourceUrl": "https://www.reddit.com/r/programming/comments/1yn2sb3/a_vulkan_d3d12_and_metal_compatible_gaussian/",
+  "detail": {
+    "longDescription": "I've been working on Aertak Reality Studio for quite a while now. It's basically my attempt at building an all-in-one photogrammetry and Gaussian Splatting application, with the whole pipeline running on the GPU.\n\nThe idea was to avoid CUDA dependency and support Vulkan, Direct3D 12 and Metal, so it could run on NVIDIA, AMD, Intel and Apple Silicon.\n\nTurns out, getting all of this to work consistently is quite a challenge.\n\nA few things I've been struggling with:\n\n* **SlangPy:** keeping up with version changes has been painful. Some versions have compiler issues, others behave differently across backends. I've had to work around missing features, indirect dispatch issues, reflection bugs and shader compilation differences.\n* **SfM precision:** Metal doesn't support fp64, so I had to implement double-float emulation to get the precision needed for camera poses, triangulation and bundle adjustment.\n* **Keystone alignment:** integrating the refinement pipeline and making it work on the GPU with large datasets has been another challenge. Memory limits, solver convergence and numerical stability become pretty important once you get into hundreds or thousands of images.\n* **Gaussian Splatting training:** atomic operations behave differently across GPUs. For example, Metal doesn't support 64-bit integer atomics, so I had to rethink gradient accumulation and ended up experimenting with fp32 atomics.\n\nSome of these problems have been fixed, others are still a work in progress. I've linked a few PRs below for anyone interested in the technical details.\n\nThe project is open source, so if anyone has experience with Slang, GPU compute, SfM or Gaussian Splatting, I'd genuinely appreciate suggestions or feedback.\n\nGitHub: [https://github.com/MiroRavaProj/Aertak-Reality-Studio](https://github.com/MiroRavaProj/Aertak-Reality-Studio)\n\nWebsite: [https://studio.aertak.com/](https://studio.aertak.com/)\n\nA few interesting PRs:\n\n* [Metal backend and SlangPy migration](https://github.com/MiroRavaProj/Aertak-Reality-Studio/pull/11)\n* [Double-float precision for SfM](https://github.com/MiroRavaProj/Aertak-Reality-Studio/pull/12)\n* [FP32 atomic gradient accumulation](https://github.com/MiroRavaProj/Aertak-Reality-Studio/pull/19)",
+    "externalUrl": "https://studio.aertak.com",
+    "developer": "Miro_Rava",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "studio.aertak.com"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn1jgh",
+  "sourceItemId": "1yn1jgh",
+  "sourceUrl": "https://www.reddit.com/r/devops/comments/1yn1jgh/best_practices_for_deployment/",
+  "detail": {
+    "longDescription": "Hi everyone\n\n  \nI have been a roboticist in a managerial role for the past four years. I quit my job in summer and have started to work on my own SaaS idea mid fall. I have a first nicely working prototype and I deployed it already on a VPS.\n\nMy next milestone is to have a version, running on my VPS, that I can give access to friends and family. At the same time, it shall as soon as possible be \"ready\" from a dev-ops perspective  that I would feel good about giving access to people that could be my first real customers.\n\nMy stack is fully LLM-coded and LLMs even take care of deploying changes for me. On the one hand, I could never have achieved my results in that span of time without LLMs, on the other hand, I realise that the fact that I don't fully understand my pipeline, is a major risk.\n\nTo address that risk, I've told my agents to set up scripts that care of all deployment steps and to document what these scripts do. The rational being that if always the same script runs and I trust what it does on a high-level perspective, then it'll be fine, I hope, hahah.\n\nMy current deployment procedure is roughly the following:\n\n1. Write a pre-deploy dump.\n2. Restore the dump into a throwaway database and sanity check it.\n   1. Migrate the throwaway database with all new migrations.\n   2. Start the new API binary and do some requests on the throwaway database. The API process stops after this test.\n   3. Start the old API binary and do some request on the throwaway database to check backwards-compatibility. The API process stops after this test.\n3. Install the new API service and start it.\n4. Migrate the live database with the new migrations.\n5. Make internal API calls go to the new API service.\n6. Make external API calls go to the new API service.\n7. Signal the old API service to stop. It doesn't accept new connections anymore, answers existing requests and ends event streams.\n\nMost of this is covered by scripts, rarely the LLM still wants to make commands such as removing a dump with rm. I don't like that and I would like to have scripts for basically everything with a documentation so that I can run it too.\n\nI am an absolute beginner when it comes to dev-ops. I was hoping for some feedback about my approach and some advice for best practices. Bear in mind that I am a one-man army at this point. At the same time, I want a proper setup and I'm willing to put in some time to make it nice and reliable.",
+    "developer": "Spiritual-Freedom-20",
+    "comments": 5,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.devops"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

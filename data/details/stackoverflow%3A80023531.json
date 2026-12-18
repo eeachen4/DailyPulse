@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023531",
+  "sourceItemId": "80023531",
+  "sourceUrl": "https://stackoverflow.com/questions/80023531/can-a-milvus-external-collection-use-precomputed-sparse-vectors-for-hybrid-searc",
+  "detail": {
+    "longDescription": "I am using Milvus 3.0.2 with PyMilvus 3.0.1 in standalone mode. My data is stored in Parquet files belonging to an Iceberg table on S3-compatible object storage. Each record contains a document ID, a dense embedding, and a sparse vector computed offline. I want to map both vector columns into a Milvus external collection and use hybrid_search() without regenerating the embeddings. Creating an external collection with only the dense vector works successfully. Here is the relevant configuration: import os import json from pymilvus import DataType, MilvusClient client = MilvusClient( uri=os.environ[\"MILVUS_URI\"], token=os.environ[\"MILVUS_TOKEN\"], ) source = \"s3://my-bucket/iceberg-table/data/\" spec = json.dumps({ \"format\": \"parquet\", \"extfs\": { \"endpoint_url\": os.environ[\"S3_ENDPOINT\"], \"access_key_id\": os.environ[\"S3_ACCESS_KEY\"], \"access_key_value\": os.environ[\"S3_SECRET_KEY\"], \"region\": \"us-east-1\", \"use_virtual_host\": \"false\", }, }) I use the following function to define the schema: def build_schema(include_sparse=False): schema = MilvusClient.create_schema( external_source=source, external_spec=spec, ) schema.add_field( \"doc_id\", DataType.VARCHAR, max_length=64, external_field=\"doc_id\", ) schema.add_field( \"dense\", DataType.FLOAT_VECTOR, dim=1024, external_field=\"embedding\", ) if include_sparse: schema.add_field( \"sparse\", DataType.SPARSE_FLOAT_VECTOR, external_field=\"sparse\", ) return schema Creating the dense-only collection succeeds: client.create_collection( collection_name=\"dense_ok\", schema=build_schema(), ) However, creating a new collection that includes the sparse vector field fails: client.create_collection( collection_name=\"hybrid_attempt\", schema=build_schema(include_sparse=True), ) The server returns: MilvusException: (code=1100, message=external collection hybrid_attempt does not support field type SparseFloatVector on field 'sparse': invalid parameter) The sparse vectors are already stored in the source files as map<int, float> , where each key represents a term ID and each value represents its weight. I am not using a BM25 function to generate sparse vectors. I am also defining the sparse field during initial collection creation, rather than adding it to an existing external collection. The error occurs during create_collection() , before the external data is read. Does Milvus 3.0.2 support mapping precomputed sparse vectors when creating an external collection? If so, what schema definition or Parquet representation is required to use them alongside dense embeddings for hybrid search?",
+    "developer": "Civic Fiction",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "67"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn9an0",
+  "sourceItemId": "1yn9an0",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn9an0/atomicchatnemochonknano95ba7bpreviewgguf_hugging/",
+  "detail": {
+    "longDescription": "These builds require [llama.cpp PR #35028 by ngxson](https://github.com/ggml-org/llama.cpp/pull/35028)\n\n|Variant|Size|\n|:-|:-|\n|MXFP4\\_MOE|53.38 GB|\n|Q4\\_K\\_M|59.05 GB|\n|Uncensored-MXFP4\\_MOE|53.38 GB|\n\n**Start with MXFP4\\_MOE** to keep the original packed expert weights. The remaining eligible matrices use Q8\\_0. Q4\\_K\\_M requantizes the MXFP4 experts to Q4\\_K and Q6\\_K, which makes the file larger. These are standard presets without an importance matrix.\n\n**Uncensored-MXFP4\\_MOE** is an experimental refusal-direction edit. We estimated a rank-one direction from English prompts at residual row 22, averaged across three streams, and applied it at strength 1.35 to 100 output projections before quantization. It can still refuse requests or produce unsafe or inaccurate answers. The short smoke tests below do not establish a reduction in refusals.",
+    "externalUrl": "https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "developer": "pmttyji",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "huggingface.co"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn1pxj",
+  "sourceItemId": "1yn1pxj",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yn1pxj/reproducing_recent_rl_papers_on_qwen435ba3b_117/",
+  "detail": {
+    "longDescription": "I continued my experiments with Qwen4-35B-A3B, leaving the architecture untouched (I added loops in my prior research) and running 7 controlled RL arms (80 steps, LoRA r=16, identical prompts) to reproduce a few recent RL papers and see what actually holds up.\n\nResults at 8192 tokens:\n\n\\- Base: 70.56% Math Avg (AIME25 58.3 / AIME26 58.3 / AMC23 95.0), HumanEval+ 88.41%\n\n\\- BDRL Plug-In (K=8): 74.72% Math Avg (60.0 / 66.7 / 97.5), HumanEval+ 87.80%\n\n\\- Adaptive-K BDRL: 75.28% Math Avg (63.3 / 70.0 / 92.5), HumanEval+ 85.37%\n\n\\- BDRL LOO (K=8, N=8): 71.25% Math Avg, HumanEval+ 85.37%\n\n\n\nThree things that stood out:\n\n1. Vanilla GRPO pushed 4096-token pass@16 to 70.0% (AIME25) and 100% (AMC23), yet dropped four-in-a-row reliability (pass\\^4) by -12.5 pp and -14.5 pp. BDRL Plug-In kept Base's pass@16 and pass\\^4 on AMC23 (96.7% / 83.7%).\n\n2. Even though LOO removes finite-sample bias, Plug-In beat it by +3.47 pp on math and +2.43 pp on code at N=8.\n\n3. Evaluating at T=1.0 instead of T=0.6 hurt both pass@16 (-3.3 pp) and pass\\^4 (-3.4 to -6.3 pp).\n\n\n\nI also ran two quick checkpoint probes without extra training. Merging FP32 LoRA into BF16 with stochastic rounding instead of round-to-nearest (73.6% of adapted weights fell below half a BF16 ULP) cut policy KL by 20% to 34%, yet didn't give free eval accuracy (+0.97 pp on pass@8, slight dip on pass@1). And projecting 3,840 AIME25 tokens onto the 1D (Base, OPSD) e-geodesic left a 91.2% orthogonal residual, showing BDRL isn't just temperature scaling in disguise (token-mean KL also had \\~0 correlation with accuracy separation, rho = -0.014).\n\n\n\nFull write-up and tables: [https://dissecting-ai.dev/writing/qwen4-rl-recipes-and-mcp](https://dissecting-ai.dev/writing/qwen4-rl-recipes-and-mcp)\n\n",
+    "developer": "Potential_Duty_6095",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

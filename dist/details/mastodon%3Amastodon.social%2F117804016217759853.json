@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117804016217759853",
+  "sourceItemId": "mastodon.social/117804016217759853",
+  "fetchedAt": "2026-12-18T02:45:48.902Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best10/posts/pt_01ma321t8be0hr01p64w91vxea",
+  "detail": {
+    "longDescription": "Goodbye Electron: Native desktop and web on Rune opencode.ai · 736 points · 412 comments · HN thread TL;DR OpenCode v2.6.0 drops Electron for its desktop app and embedded Web UI, rewriting them on Rune, a Rust-based native UI runtime with zero bundled Chromium at launch. The release claims up to 100x faster startup and as low as 40 MB CPU / 90 MB GPU in Task Manager, plus smaller installers, and bundles many features along with breaking changes to GUI plugins, browsers, and env vars. The HN thread (736 points, 412 comments) is mostly a broader debate about Electron, Rust, and AI-driven rewrites, with skepticism about the benchmark claims. The desktop app and embedded Web UI move from Electron and SolidJS to Rune, a Rust runtime; the release says it is up to 100x faster, uses as low as 40 MB CPU / 90 MB GPU in Windows Task Manager, and has installers up to 40% smaller. Claude models above 432k tokens now cap context at 432,000 and auto-compact near 367,200 to match Anthropic's default; direct OpenAI keys cap GPT-6.1+ Sol and Terra at 500k. Subagents can nest two levels by default, Tab tear-out and reopening closed windows are added, and the built-in browser runs in a sandbox with H.264/AAC/HEVC playback. Breaking changes: GUI plugins must move to the Psychoscript format (gui-experimental imports), web links open in the OS browser by default, the beta desktop channel is retired, and the Web UI needs newer browsers with WebAssembly JSPI. Desktop now requires macOS 13.0+, Windows 10 1803+, or Linux glibc 2.31+, and downloads a roughly 134–186 MB browser engine in the background when the browser is enabled. Discussion The thread quickly moves from the release itself to a broad argument about why desktop apps adopted Electron, whether Rust is the right replacement, and whether AI coding agents change the cost of native development. Many commenters welcome the move away from Electron and point to Tauri, Qt, Go and other native-leaning stacks, while others question the 100x figure, note that Rust builds are slow and disk-heavy, and say a Rust rewrite does not automatically reduce memory use. There are also complaints about accessibility regressions, OpenCode's stability and past security incidents, and the AI-generated feel of the project. The mood is mixed: admiring of the resource savings, but skeptical of the marketing language and the wider Rust hype. Electron's memory cost is worth ditching; native apps are long overdue (many): Many commenters say Electron wastes RAM and that AI-driven development makes native rewrites feasible. Several cite their own Tauri or native apps that run in tens of megabytes. Rust rewrites are slow to build and hard to maintain with agents (many): Commenters report 15–30 minute builds, large target directories, and disk pressure. Some recommend faster linkers, shared caches, or switching to Go, C#, or Zig instead. Benchmarks like 100x are misleading (some): One commenter found the published numbers only show roughly 14–15x on first paint and input readiness versus Electron, and noted the 255 MB startup footprint is not reflected in the 40 MB claim. Others say the cost of Tauri's system webview is also understated. Native rewrites may hurt accessibility and cross-platform consistency (some): Some worry that a from-scratch UI loses years of accessibility and platform-specific polish. Others counter that developers rarely prioritize accessibility regardless of framework, and that AI can help with it. The language matters less than the framework and the AI workflow (some): A subset argues that JavaScript was chosen for developer availability and tooling, and that performance depends on the framework and profiling, not the language alone. OpenCode's reliability and past security problems are a concern (a few): Several users describe bugs, disconnects, and unstable features in OpenCode, and one mentions a past security incident. Others say recent versions are stable and useful, particularly the web UI for remote servers. Links from the comments Repository guidance that one commenter cited as showing no unit tests (later corrected by others). The Rune project's new repository, which a commenter pointed to after the older repo was archived. An unofficial Rex client written in Rust on Rune, shared by a commenter. A shared Rust build cache and build-deduplication server recommended for agent-heavy Rust workflows. A Tauri issue cited as evidence that its memory accounting is worse than claimed. # Electron # Rust # OpenCode # desktopApps # AIAgents # Performance",
+    "developer": "@hndigest_best10@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

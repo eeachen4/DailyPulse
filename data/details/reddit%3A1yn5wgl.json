@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn5wgl",
+  "sourceItemId": "1yn5wgl",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yn5wgl/i_gave_an_ai_agent_kubectl_what_could_go_wrong/",
+  "detail": {
+    "longDescription": "Disclaimer: I'm not pitching any tool or a cool vibecoded SaaS project.  \n  \nI wanted to see if I could trust an AI agent to triage my Kubernetes cluster alerts and where (and how) it would fail.\n\nObviously, I didn't want to test where it fails in my prod cluster. Therefore, I've created a dummy shop app and a simulator that is breaking it in 9 different ways (OOM, wrong config etc). My agent receives the alert and reacts. I've used both Claude Opus and Haiku in 2 different setups with a \"bare loop\" (alert -> Claude API -> kubectl -> Claude Api -> report) and a wrote small harness.   \nIt's a small cluster with relatively simple errors instead of complex cascading issues. In all 180 runs both models have diagnosed the problem correctly. However, I still managed to see issues with the setup:\n\n1. Read-only RBAC is the obvious choice but it still can introduce an issue. Read-only doesn't mean safe to read. If someone puts a secret directly to pod/deployment spec, it might get send to model API and triage transforms to credential rotation.   \n2. Excessive guardrails sometimes can force model to assume stuff.   \n3. Unfiltered logs blows up context pretty fast (and also your bill).  \n4. Agents need an explicit \"inconclusive\" exit. Otherwise, they start inventing faults. \n\nWhat else? Any other hints/ideas? \n\nI have written more thoughts in a blog post: [https://pavels.im/ai-on-call](https://pavels.im/ai-on-call) and I'd really want to see what else do I miss as I want to start working on a tool for my cluster. It feels like the next big thing is to figure out what are the limits of Haiku vs Opus and maybe another cheap OSS model.",
+    "developer": "britva666",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

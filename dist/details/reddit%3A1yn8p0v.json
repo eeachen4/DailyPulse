@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn8p0v",
+  "sourceItemId": "1yn8p0v",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yn8p0v/ondevice_nordic_english_phonemic_asr_benchmark_15/",
+  "detail": {
+    "longDescription": "Put together a public benchmark for on-device ASR as a phone actually hears it: noisy cafe (3 dB), muffled pocket (4 dB), and home (6 dB) acoustics across English, Danish, Swedish, and Norwegian, plus an English-only board so English-focused models compete fairly.\n\nWeb leaderboard: https://autorecordmoments.com/benchmark/\nHugging Face Space: https://huggingface.co/spaces/mortenfc/phone-asr-bench\n\nEvery model runs on the exact same CrispASR q8_0/q4_k/q5_0 CPU build with word timestamps (-ojf), thermally gated at <=30 C on a Snapdragon 8 Elite phone (Nubia NX809J) for RTF and peak RSS, paired with a fixed blind diarizer (Silero VAD v5 + ReDimNet2+) and dedicated 30s speech-free noise clips to count invented words per minute.\n\nA few things that stood out across the 15 commercial-licence models:\n\nCohere Transcribe 2.0 Nano takes #1 on English-only (74.7, 0.041 RTF, 1.00 GB RAM, 15.4% WER), but on speech-free cafe noise it hallucinates 540 WPM (222.3 WPM mean across noise clips), whereas full Cohere 2.0 emits 0.0 WPM on cafe noise (12.7 WPM mean).\n\nOn Nordic languages (DA, SV, NB), base Cohere 2.0 and Granite 4.1/5.0 sit around 97-100% WER, TheStage Whisper Large-v3-Turbo hits 64.5% on Norwegian (35.0% 4-lang mean), and Qwen3-ASR 1.7B variants sit around 36.1-36.6% mean WER at ~3.2 GB RAM.\n\nFull disclosure: the current #1 on the 4-language board is my own fine-tune, mortenfc/cohere-transcribe-2-nordic (68.4/100, 18.5% 4-lang mean WER, 80.0% speaker attribution / 96.0% word timing, 0.158 RTF EN / 0.216 DA, 3.2 WPM noise hallucinations with 0.0 on all 9 Nordic noise clips after an anti-hallucination pass), ahead of mortenfc/rumble-2-flash-farfield (66.8, 23.1% WER, 1.45 GB RAM) and base Reson8/Rumble-2-Flash (66.8, 23.5% WER). Audio is synthesized from FLEURS + DEMAND + MIT IRs with zero training overlap, and all raw metrics are published so anyone can reweight the scores.",
+    "developer": "GermanCoatHanger",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

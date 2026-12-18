@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn7b6i",
+  "sourceItemId": "1yn7b6i",
+  "sourceUrl": "https://www.reddit.com/r/MachineLearning/comments/1yn7b6i/gated_relay_networks_duallag_delta_rules_for/",
+  "detail": {
+    "longDescription": "I gave an LLM an evolutionary gym, GPUs and the freedom to invent recurrent neural network architectures. Here's what came out of it.\n\nWe all know the value of linear attention - many of today's leading open-weight models use some combination of full attention and recurrent blocks, interleaved together like a sandwich. This allows them to in effect be much cheaper to train, and perhaps more importantly, retain their recall and associative reasoning capabilities.\n\nCurrent state-of-the-art architectures like Falcon architecture (Zhang *et al*., 2026, ByteDance) have shown substantial capability gains with a lag-1 delta-rule architecture. In essence, the lag-1 rule binds the previous token’s key to the current token’s value.\n\nhttps://i.redd.it/l2toltos958i1.png\n\nHere, in Gated Relay Networks (GRN), I essentially ensemble the lag-1 and lag-0 bits (hence \"dual-lag\"). Mechanistically, I show that both lags, when ensembled, boost performance and reduce perplexity. I call this \"relay\" because it essentially passes the keys like batons (not the most creative at naming, I know).\n\nhttps://i.redd.it/86d5vi6bb58i1.png\n\nBecause I'm doing this research on my own, I did this only on consumer hardware (think 4070/4080-tier), so my scaling is only up to 1B tokens for a 125M parameter model (i.e. \\~0.57x Chinchillas on non-embedding parameters). At this scale, I show a lower perplexity compared to Gated DeltaNet-2 (in which I used NVlabs official implementation). Retrieval also shows competitiveness with GDN-2, whilst still training behind the RoPE Transformer.\n\nhttps://i.redd.it/scr5vwx3c58i1.png\n\nI got Gemini to write up a Triton kernel as well, and it's clear that the training throughput remains remarkably flat even at longer sequence lengths! At a sequence-length of 65K tokens, I achieve in effect 3.05x token throughput compared to PyTorch's native SDPA + torch.compile().\n\nhttps://i.redd.it/6okzld19a58i1.png\n\nI think there is a case for dual-lag (or maybe even multi-lagged) architectures in future. Excitingly, this can even be potentially incorporated into other architectures like Google's Muir, or stacked onto other methods. Of course, this is beyond the scope (and compute) of my work at this point in time. I can't exactly be doing 5x Chinchillas for a multi-billion param model on a gamer GPU, LOL.\n\nAs mentioned at the start and perhaps most crazily, I discovered this architecture through an evolutionary search with a gym using GLM 5.3 Flash as the proposer mechanism. It dreams up candidates, mutates and cross-breeds them. I then take out the top candidates, test them on larger held-out sets to check if there's serious overfitting/reward hacking, improve on them and fix them. It's a surprisingly simple pipeline, but more on that next time (Bitter Lesson ftw).\n\nAs a result, there might be even better ways to combine the two lags together. I will be discussing more of this mechanism in future. Future work would also be seeing how this integrates with traditional attention-weaved layers, like the sandwich I was talking about.\n\nIf you'd like to read more in more technical detail, read my blog! The paper is also available and the code is MIT-licensed and on GitHub.\n\n\\[Blog\\] [https://hilbertlam.com/research/grn/](https://hilbertlam.com/research/grn/)\n\n\\[GitHub\\] [https://github.com/Chokyotager/GatedRelayNet](https://github.com/Chokyotager/GatedRelayNet)\n\nIf you like this work, a share/like would be very much appreciated! I would love to hear what you think as well!",
+    "developer": "ChocoParrot",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.MachineLearning"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

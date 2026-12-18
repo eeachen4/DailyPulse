@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn6w6m",
+  "sourceItemId": "1yn6w6m",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn6w6m/qwen435ba3b_q4_k_xl_70_ts_on_an_rx_7900_xt_16gb/",
+  "detail": {
+    "longDescription": "Hello everyone,\n\nI'm sharing my llama.cpp preset for running Unsloth's Q4\\_K\\_XL. Performance in the attached image. I didn't do much in the way of optimization beyond A/B testing the config knobs until I got bored. It's good enough for my usecase. YMMV.\n\nSystem specs:\n\n* Ryzen 7 7700X.\n* 16GB DDR5 6000 MT/s RAM (dual-channel).\n* RX 7900 XT 20GB GPU.\n\nllama.cpp is built from source (my current build is based on rev. `3be4d10d9`). Build command:\n\n    cmake -S . -B build -DCMAKE_EXE_LINKER_FLAGS=\"-fuse-ld=lld\" -DCMAKE_SHARED_LINKER_FLAGS=\"-fuse-ld=lld\" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_LTO=ON -DLLAMA_BUILD_TESTS=OFF -DAMDGPU_TARGETS=gfx1100 -DGGML_HIP=ON -DGGML_HIP_ROCWMMA_FATTN=ON -DGGML_CPU=ON && cmake --build build\n\n>Swap `-DAMDGPU_TARGETS=gfx1100` for your GPU target if you have a different one.\n\nModels preset:\n\n    [*]\n    ctx-size = 131072\n    parallel = 1\n    \n    # Pin the server to the physical cores (no SMT/Hyper-threading)\n    threads = 8\n    cpu-mask = 0xFF\n    \n    batch-size = 2048\n    ubatch-size = 1024\n    \n    cache-type-k = q8_0\n    cache-type-v = q8_0\n    flash-attn = true\n    kv-unified = true\n    kv-offload = true\n    load-mode = auto\n    n-gpu-layers = all\n    reasoning-preserve = 1\n    # Fail when context window fills up instead of silently discarding older tokens\n    no-context-shift = true\n    \n    temperature = 1.0\n    top-p = 0.95\n    top-k = 20\n    min-p = 0\n    presence-penalty = 0.0\n    frequency-penalty = 0.0\n    repeat-penalty = 1.0\n    \n    [unsloth/qwen4-35b-a3b]\n    load-mode = none\n    # Keep the engram and experts of the first 20 layers on the CPU side\n    override-tensor = per_layer_token_embd=CPU,blk\\.([0-9]|1[0-9])\\.ffn_.*_exps.=CPU\n    # VRAM cache allocated for hot experts\n    moe-cache-mib = 2048\n    \n    model = .../.../Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\n    ple = .../.../Qwen4-35B-A3B-engram-BF16.gguf_file\n    mmproj = .../.../mmproj-F16.gguf\n    mmproj-offload = false\n    image-max-tokens = 4096\n    \n    spec-type = draft-mtp\n    spec-draft-n-max = 2\n    spec-draft-p-min = 0.6\n\nMain knobs to tweak are:\n\n* `ctx-size`: Context size. If `kv-unified` is set (as is the case here), all parallel slots share the same pool. I.e. setting `parallel = 2` in this preset means the two slots will have a **total of** 131072, not 131072 each.\n* `batch-size` and `ubatch-size`: If you have VRAM headroom for the compute buffers and a powerful GPU. Helps prefill.\n* `threads` and `cpu-mask`: Set to the number of physical performance cores. `cpu-mask` is an [affinity mask](https://bitsum.com/tools/cpu-affinity-calculator).\n* `override-tensor`: The first expression (`per_layer_token_embd=CPU`) offloads engram to the CPU side. The second offloads the experts of the first 20 layers to the CPU side. Offload more if you have less VRAM, and less if you have more.\n* `moe-cache-mib`: Hot experts cache. Lower than 2GB is not very useful in my testing. Higher than 2GB may be beneficial if you have extra VRAM.\n\nFill in the model file paths and run using:\n\n    llama serve --models-preset <preset-file-from-above> --host <host> --port <port>\n\nNavigate to `http://<host>:<port>` in the browser, select qwen4, and say Hi!\n\n>*Note that this needs a dedicated PC (or more RAM than 16GB, or more VRAM to ease the load on RAM) otherwise nothing else can run alongside the server. The given parameters use the full 20GB VRAM and \\~13GB system RAM with not much left for anything else. I run it on a headless Linux box.*\n\nI saw a few people asking how to run this thing on potato specs, so hopefully this helps!",
+    "externalUrl": "https://i.redd.it/4ee77bo0v48i1.png",
+    "developer": "Healthy-Act3539",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

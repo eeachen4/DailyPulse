@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn86n2",
+  "sourceItemId": "1yn86n2",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn86n2/would_you_approve_python3_cleanuppy_if_three/",
+  "detail": {
+    "longDescription": "The command that usually grabs headlines is \"X agent (usually claude, but lately gemini has made the news too) ran rm -rf and deleted Y\".   \n  \nPersonally I had already taken precautions against that so I wasn't too afraid about it. Instead the one I find a lot more interesting than ***rm -rf i***s ***python3 cleanup.py.***\n\nAm I going to approve that? Depends. What's in cleanup.py? Is it still the script I wrote six months ago or did one of the other agents just \"fix\" it for me?\n\nI've been running Claude Code, Codex and OpenCode in parallel with both local and cloud models since early this year. The whole point of running several of them simultaneously is that I can get on with something else while they're working.\n\nSince February I've been building ModelWarden. It's a Rust proxy I run locally. There's a plugin for each of those CLIs that sends it the proposed tool call before it runs. I get to keep my usual logins.\n\nAlso, I don't particularly want to pay a second LLM to watch the first one do a git status. So most calls go through a set of rules and that's the end of it.\n\nWhen a command gets flagged(e.g ***python3*** ***cleanup.py*** ), ModelWarden intercepts the call, pauses the execution, sends the judge (a model of my choosing, local or cloud)) the script in the repo and show  what's in it without allowing execution of said script. If that script references two more, the judge can request them and have a complete view. \n\nLooking at 73 days of my own logs, about 88% of the 750,210 evaluated tool calls never woke a judge. Of the rest that did, about 0.21% required manual intervention.\n\nAnd yes, before someone inevitably suggests Docker, use Docker. But if I mount the repo read/write, cleanup.py can still delete the test I haven't added to Git yet. I'd quite like to keep that one as well.\n\nI plan to keep working on ModelWarden for the foreseeable future, and my main goal is to keep it harness- and model-agnostic so neither you nor I end up locked into any particular vendor.\n\nThe Community Edition on GitHub comes with all seven CLI plugins, local and remote MCP support and approvals in the terminal. No license key or telemetry. I also sell Pro and Enterprise, and there's a free build with a web dashboard.\n\nIf you run several agents on the same repo, what do you let them delete without asking you? I'm particularly interested in how you handle files Git knows absolutely nothing about(Quick heads-up, i might use your suggestions to improve MW).\n\nCommunity Edition source & plugins: [https://github.com/modelwarden/modelwarden-ce](https://github.com/modelwarden/modelwarden-ce)\n\nPersonal and professional editions, binaries & full comparison: [https://modelwarden.ai](https://modelwarden.ai)",
+    "developer": "sk1kn1ght",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.LocalLLaMA"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

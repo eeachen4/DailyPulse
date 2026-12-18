@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023082",
+  "sourceItemId": "80023082",
+  "sourceUrl": "https://stackoverflow.com/questions/80023082/getting-values-out-of-a-list-of-dictionaries",
+  "detail": {
+    "longDescription": "I am trying to count how many birds have been observed. I have a dictionary with 1 or 0 indicating whether a bird has been observed. I want to have a function that can go through the dictionary and count every instance of 1. This is my dictionary: { \"Accipitriformes\": { \"Accipitridae\": [ { \"Common Name\": \"Bald Eagle\", \"Observed\": 1 } ], \"Sagittariidae\": [ { \"Common Name\": \"Secretarybird\", \"Observed\": 0 } ] }, \"Anseriformes\": { \"Anatidae\": [ { \"Common Name\": \"Wood Duck\", \"Observed\": 0 }, { \"Common Name\": \"Hooded Merganser\", \"Observed\": 0 } ] }, \"Bucerotiformes\": { \"Upupidae\": [ { \"Common Name\": \"Common Hoopoe\", \"Observed\": 0 } ] }, \"Charadriiformes\": { \"Recurvirostridae\": [ { \"Common Name\": \"Black-winged Stilt\", \"Observed\": 0 } ] }, \"Coliiformes\": { \"Coliidae\": [ { \"Common Name\": \"Red-faced Mousebird\", \"Observed\": 0 } ] }, \"Columbiformes\": { \"Columbidae\": [ { \"Common Name\": \"Mourning Dove\", \"Observed\": 0 } ] }, \"Galliformes\": { \"Cracidae\": [ { \"Common Name\": \"Plain Chachalaca\", \"Observed\": 0 } ] }, \"Nyctibiiformes\": { \"Nyctibiidae\": [ { \"Common Name\": \"Common Potoo\", \"Observed\": 0 } ] }, \"Passeriformes\": { \"Bombycillidae\": [ { \"Common Name\": \"Cedar Waxwing\", \"Observed\": 0 } ], \"Cardinalidae\": [ { \"Common Name\": \"Northern Cardinal\", \"Observed\": 0 } ], \"Corvidae\": [ { \"Common Name\": \"Blue Jay\", \"Observed\": 0 } ], \"Cotingidae\": [ { \"Common Name\": \"Guianan Cock-of-the-rock\", \"Observed\": 0 } ], \"Fringillidae\": [ { \"Common Name\": \"American Goldfinch\", \"Observed\": 0 } ], \"Paridae\": [ { \"Common Name\": \"Tufted Titmouse\", \"Observed\": 0 }, { \"Common Name\": \"Black-capped Chickadee\", \"Observed\": 0 } ], \"Parulidae\": [ { \"Common Name\": \"Cerulean Warbler\", \"Observed\": 0 } ], \"Passeridae\": [ { \"Common Name\": \"House Sparrow\", \"Observed\": 0 } ], \"Sittidae\": [ { \"Common Name\": \"White-breasted Nuthatch\", \"Observed\": 0 } ], \"Sturnidae\": [ { \"Common Name\": \"European Starling\", \"Observed\": 0 } ] }, \"Pelecaniformes\": { \"Ardeidae\": [ { \"Common Name\": \"Green Heron\", \"Observed\": 0 } ] }, \"Piciformes\": { \"Picidae\": [ { \"Common Name\": \"Downy Woodpecker\", \"Observed\": 0 }, { \"Common Name\": \"Hairy Woodpecker\", \"Observed\": 0 } ] }, \"Podicipediformes\": { \"Podicipedidae\": [ { \"Common Name\": \"Pied-billed Grebe\", \"Observed\": 0 } ] }, \"Sphenisciformes\": { \"Spheniscidae\": [ { \"Common Name\": \"Emperor Penguin\", \"Observed\": 0 } ] } } Here is my code so far: df = pd.read_csv(\"bird_dictionary.csv\") bird_index = { order: contents.droplevel(0).to_dict() for order, contents in df.groupby([\"Order\",\"Family\"]).apply(lambda x: x[[\"Common Name\", \"Observed\"]].to_dict(orient=\"records\")).apply(list).groupby(level=0) } birds_seen = 0 def update_birds_seen(): birds_seen = 0 for order in bird_index: for family in bird_index[order]: for name in bird_index[order][family]: if bird_index[order][family][name['Observed']] == True: birds_seen+=1 print(f\"Birds Seen: {birds_seen}\") update_birds_seen() When the code is run, it gives this error IndexError: list index out of range Given the dictionary pasted, it should print that birds_seen = 1 . How do I access the Observed value in each list of dictionaries? Ideally, I'd like to keep my dictionary formatted as is, since I'll most likely be adding more columns to the initial CSV document with more information for each bird, so being able to access the species level values in bird_index is very important.",
+    "developer": "CToymaker",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-6"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "410"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

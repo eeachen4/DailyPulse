@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn3yvh",
+  "sourceItemId": "1yn3yvh",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yn3yvh/rotated_the_prod_db_password_like_the_runbook/",
+  "detail": {
+    "longDescription": "Did the quarterly rotation Tuesday, updated the secret, checked the app, all green. Thursday morning the old password finally got revoked and half of checkout started failing auth, because 40 pods were still running with the env var from when they started. In the postmortem the app team goes \"you should have restarted everything\" and our lead calls it a rotation failure on my side. The part that gets me is the runbook never says restart, and the deployments we already moved to the infisical operator redeployed on their own that same afternoon, so it didn't even cross my mind for the rest. Is \"rotate, then restart everything\" just assumed knowledge now? I followed the runbook.",
+    "developer": "Specialist_Agent3599",
+    "comments": 38,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "self.kubernetes"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

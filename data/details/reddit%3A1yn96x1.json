@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn96x1",
+  "sourceItemId": "1yn96x1",
+  "sourceUrl": "https://www.reddit.com/r/kubernetes/comments/1yn96x1/tracing_cloud_platform_contour_on_kubernetes_in/",
+  "detail": {
+    "longDescription": "A bug in the migration tool I'm building sent me down this hole. Translating a Service from one cloud to another, it read the current annotation for an internal load balancer but not the older ones EKS's and GKE's controllers still honor. So a Service meant to stay internal could come out public on the target cloud, with no error.\n\nThe fix was about 50 lines. Finding out what else I'd missed took a while.\n\nSo I went through every annotation, label, StorageClass parameter, taint, finalizer and custom resource kind that EKS, AKS and GKE read from objects in a managed cluster, and traced each one to its source.\n\nWhat I found:  \n\\- 1,486 cloud-specific keys across the three clouds  \n\\- 90 of them are Karpenter's, shared by EKS and AKS  \n\\- Almost none of the rest mean the same thing on two clouds\n\nMy argument: the keys a cloud reads are a map of what the platform can do, and you can build that map without creating a single resource.\n\nSearchable catalog (filter by platform and area, every key has an endnote with its source): https://setdrift.io/research/cloud-keys/\n\nDisclosure: I'm the founder of SetDrift, an open source (Apache-2.0) tool for capturing and moving workloads between EKS, AKS and GKE. The catalog is free and refreshed weekly.\n\nIf you spot a key I got wrong or missed, especially older ones still honored in the wild, I'd really like to hear it.",
+    "externalUrl": "https://setdrift.io/blog/tracing-cloud-platform-contour/",
+    "developer": "setdriftio",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "setdrift.io"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

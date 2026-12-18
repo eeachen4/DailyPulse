@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.26237",
+  "sourceItemId": "2612.26237",
+  "fetchedAt": "2026-12-18T02:45:48.902Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.26237",
+  "detail": {
+    "longDescription": "arXiv:2612.26237v1 Announce Type: new Abstract: A robot's tactical layer repeatedly faces the same small question: given one camera frame, a short state summary, and a closed set of legal actions, which action should run next, and should it run at all? Existing small multimodal decision models answer typed questions about a picture, but none scores a caller-supplied legal action set and turns that score into an execute-or-refuse decision checked against what actually happened when the action ran. We present decone, a rank-8 LoRA adapter and trainable candidate scorer on top of the frozen 0.8B dohnuts model, which wraps a frozen qwen backbone. In two forward passes, decone answers four questions about one legal set: which action to take, the probability it succeeds, the probability it is unsafe, and whether to execute, ask a larger model, ask a human, or abort. Temperatures and policy thresholds are fit once on a calibration split disjoint from evaluation data. Labels come from 8{,}319 keyframes drawn from proprioception alone across all 1,693 LIBERO episodes, split by episode. On 1{,}364 held-out test events, scored once, decone reaches action accuracy 0.852 (zero-shot base 0.015, majority 0.308), escalate accuracy 0.912 (always-act 0.831), and $p_{\\mathrm{success}}$ accuracy 0.946 (always-true 0.880). Per-head temperature scaling cuts expected calibration error on these heads from 0.061--0.077 to about 0.021. Under a fixed cost table, mean decision regret falls from 1.461 (zero-shot) to 0.407. The unsafe head has no positive label in this LIBERO release, so its accuracy of 1.000 is an artifact of a one-class label set, not evidence of danger detection. Code: https://github.com/ashish-fg/DecOne",
+    "developer": "Ashish Bhardwaj, Mithun Mukherjee, Pranav M. Pawar",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.HC"
+      },
+      {
+        "label": "第一作者",
+        "value": "Ashish Bhardwaj, Mithun Mukherjee, Pranav M. Pawar"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

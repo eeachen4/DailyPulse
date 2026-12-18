@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "reddit:1yn87v2",
+  "sourceItemId": "1yn87v2",
+  "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1yn87v2/qwen435ba3b_on_strix_halo_up_to_200_toks_on_code/",
+  "detail": {
+    "longDescription": "Wanted to share our setup for Qwen4-35B-A3B on Strix Halo. It writes code at around 200 tok/s, even at 175k context.\n\n  \n**How we measured**\n\nOne Ryzen AI Max+ 395, one server config, one request at a time. The prompts are from the public Strix Halo speed board (https://strix.jreb.nl), greedy, 128 tokens out. Prefill is about 3,900 tok/s at 175k.\n\n  \n**What it is**\n\nBuilt on Ciru MASTERCLASS v6.0 on Loom (big thanks to the Ciru folks). We added our FlashHead output head, our DFlash2 drafter, and a router that picks MTP or DFlash2 per request. The output is token for token the same as Ciru's on all six prompts.  \n  \n**Use it**\n\ncurl -fsSL [https://embedl.com/install.sh](https://embedl.com/install.sh) | sh\n\nembedl login\n\nembedl serve Qwen/Qwen4-35B-A3B/ryzen-ai-max-395:huggingface\\_int4\\_embedl\\_loom-hybrid -d --port 8000\n\n  \nYou get an OpenAI-compatible API on [http://127.0.0.1:8000/v1](http://127.0.0.1:8000/v1)\n\nModel page: [https://embedl.com/Qwen/Qwen4-35B-A3B/ryzen-ai-max-395/huggingface\\_int4\\_embedl\\_loom-hybrid?tab=run](https://embedl.com/Qwen/Qwen4-35B-A3B/ryzen-ai-max-395/huggingface_int4_embedl_loom-hybrid?tab=run)\n\n",
+    "externalUrl": "https://i.redd.it/jtsn0z9fk58i1.png",
+    "developer": "No-Dragonfly6246",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "域名",
+        "value": "i.redd.it"
+      },
+      {
+        "label": "采集",
+        "value": "公开归档降级"
+      }
+    ]
+  }
+}

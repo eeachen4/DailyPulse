@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50936318",
+  "sourceItemId": "50936318",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50936318",
+  "detail": {
+    "longDescription": "Hey HN, we&#x27;re Daniel and Mark. We build distributed systems that deliver market data to funds and trading desks. We built OpenSpans ( https:&#x2F;&#x2F;github.com&#x2F;openspans&#x2F;openspans ), an open-source router for agent traces. It&#x27;ll send spans with PII redaction, per-destination sampling&#x2F;filtering, and payload&#x2F;schema mapping to 40+ backends (Langfuse, Braintrust, Datadog, LangSmith, Arize Phoenix, ClickHouse, S3, Kafka, Slack, etc.). Why? We&#x2F;most teams we talked to instrumenting agents bumped into some combination of these issues: • Schema differences: Even when spans arrive as OTLP, every observability&#x2F;eval tool expects different attributes, batch shapes, or auth conventions. • Cost vs. signal: Sending 100% of noisy&#x2F;happy-path traces to expensive per-event or per-GB tools gets pricey fast, while dropping failed tool calls or high-cost runs is even less optimal. • PII &#x2F; prompt leakage: Raw prompts, completions, API keys, emails, or tokens shouldn&#x27;t go to every destination in the same form, but should be hashed&#x2F;stripped. How it&#x27;s put together: • Config &amp; validation: YAML config with ${env:...}, ${file:...}, and ${secret:...} references, plus openspans check (with --probe) and openspans test &lt;span.json&gt; to preview per-destination output before running traffic. • Testing: Real containerized smoke tests against a set of destinations running on the CI. • Written in Rust as a stateless single binary &#x2F; small container image (~28 MB distroless), with bounded in-memory queues, graceful drain on SIGTERM, per-destination queues&#x2F;retries&#x2F;circuit breakers, and Prometheus metrics. What we&#x27;re looking for feedback on: 1. What sampling or filtering rules do you actually wish existed when debugging agent runs? For example: &quot;keeping whole traces if any child span errors or exceeds cost&#x2F;latency&quot; 2. Which LLM&#x2F;APM&#x2F;data sink quirks are the most painful? We personally only used a couple of these, though happy to invest time &amp; energy into making sure that all of them are working well. Repo &amp; quickstart: https:&#x2F;&#x2F;github.com&#x2F;openspans&#x2F;openspans",
+    "externalUrl": "https://github.com/openspans/openspans",
+    "developer": "szemy2",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "5"
+      },
+      {
+        "label": "评论",
+        "value": "2"
+      }
+    ]
+  }
+}
