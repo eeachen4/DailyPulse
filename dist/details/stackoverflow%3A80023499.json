@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023499",
   "sourceItemId": "80023499",
+  "fetchedAt": "2026-12-19T02:39:16.916Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023499/why-does-a-partial-update-exceed-the-message-size-limit-when-a-full-upsert-succe",
   "detail": {
     "longDescription": "I am using Milvus 3.0.2 in standalone mode with RocksMQ and PyMilvus 3.0.2. My collection stores a vector, a large TEXT field, and a short VARCHAR field named note . I want to update the note without sending the entire text again. Inserting the complete record works. Performing a full upsert also works. However, a partial update containing only the primary key and the new note fails when the stored text is sufficiently large. Here is a simplified example: from uuid import uuid4 from pymilvus import DataType, MilvusClient MilvusClientclient = MilvusClient(uri=\"http://localhost:19530\") name = \"partial_update_\" + uuid4().hex[:8] schema = client.create_schema( auto_id=False, enable_dynamic_field=False, ) schema.add_field(\"id\", DataType.INT64, is_primary=True) schema.add_field(\"vector\", DataType.FLOAT_VECTOR, dim=2) schema.add_field(\"payload\", DataType.TEXT) schema.add_field(\"note\", DataType.VARCHAR, max_length=128) indexes = client.prepare_index_params() indexes.add_index( \"vector\", index_type=\"FLAT\", metric_type=\"L2\", ) client.create_collection( name, schema=schema, index_params=indexes, ) client.load_collection(name) row = { \"id\": 1, \"vector\": [0.1, 0.2], \"payload\": \"x\" * (2400 * 1024), \"note\": \"before\", } The insert succeeds, and I can retrieve the complete text using get() . However, the following partial update fails: client.upsert( name, data=[{\"id\": 1, \"note\": \"partial\"}], partial_update=True, ) The error is: code=1102 single partial update row exceeds max message size If I include all the original fields and perform a full upsert, the operation succeeds: client.upsert( name, data=[{**row, \"note\": \"full\"}], partial_update=False, ) I also tested the same operations with a smaller text payload of 256 KiB. In that case, both partial and full updates succeed. The configured pulsar.maxMessageSize is 2097152 , although the deployment uses RocksMQ. I expected the partial update to require a much smaller message because the request does not contain the large payload field. Does Milvus reconstruct the entire entity internally when performing a partial update? Why would the message size limit reject this operation while accepting a full upsert of the same entity?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "135"
+        "value": "168"
       },
       {
         "label": "状态",

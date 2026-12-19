@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80022990",
+  "sourceItemId": "80022990",
+  "sourceUrl": "https://stackoverflow.com/questions/80022990/why-python-doesn-t-recognize-modules-which-have-been-imported-by-an-imported-mod",
+  "detail": {
+    "longDescription": "As represented in the following codes, assuming I have a file “a.py” and a file “b.py” and “b.py” has imported successfully “c.py”. Why when importing “a.py” in “b.py”, Python doesn't recognize “c.py”?(\"a.py\"and\" c.py\" are in the same directory but they are not in \"b.py\" directory)The error occurs at b.py ( a script(not module)that import a.py) the error is \"ModuleNotFoundError: No module named 'c'\". when running a.py directly this error doesn’t occurs. see the full error traceback) b.py: # the code to import a.py import importlib.util # path is path of a.py path= \"a path\" mname = \"a\" spec = importlib.util.spec_from_file_location(mname, path) mod = importlib.util.module_from_spec(spec) spec.loader.exec_module(mod) a.py: #c.py file has been successfully imported in a.py (producing no error when # directly running the a.py file. The error occurs at # from c import x” (\"ModuleNotFoundError: No module named 'c'\") from c import x x() the full error traceback is: traceback (most recent call last): File \"b path\", last line, in <module> spec.loader.exec_module(mod) File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed File \"a path\", line 3, in <module> from c import x ModuleNotFoundError: No module named 'c'",
+    "developer": "Soroush Kalantari",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-4"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "406"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

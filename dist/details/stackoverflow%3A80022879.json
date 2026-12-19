@@ -6,19 +6,19 @@
   "detail": {
     "longDescription": "Can anyone think of a way to split/parse the string: 'Const0 True, Const1 \"text_val1\", Const2 [\"list_item1\", \"list_item2\"], Const3 {\"dict_key1\": \"dict_val1\"}, Const4 4, Const5 1+0j, Const6 [[\"L6aa\", \"L6ab\"], [\"L6ba\", \"L6bb\"]]' Into its separate component parts: Const0 True Const1 \"text_val1\" Const2 [\"list_item1\", \"list_item2\"] Const3 {\"dict_key1\": \"dict_val1\"} Const4 4 Const5 1+0j Const6 [[\"L6aa\", \"L6ab\"], [\"L6ba\", \"L6bb\"]] The code I currently have fails when it hits the comma inside the list item: args = 'Const0 True, Const1 \"text_val1\", Const2 [\"list_item1\", \"list_item2\"], Const3 {\"dict_key1\": \"dict_val1\"}, ' 'Const4 4, Const5 1+0j, Const6 [[\"L6aa\", \"L6ab\"], [\"L6ba\", \"L6bb\"]]' print(f\"{args=}\") for pair in args.split(\",\") if args else []: print(f\"{pair=}\") var, val = pair.split(maxsplit=1) The variable names (Const1...) can be any valid python variable names and the values after the names can be any valid Python literal or container. The reason for this particular argument string format is because this is part of https://pypi.org/project/CompilerDirectives/ and want to keep similar format to C #def constants.",
     "developer": "NickC",
-    "comments": 3,
+    "comments": 4,
     "stats": [
       {
         "label": "分数",
-        "value": "-2"
+        "value": "-1"
       },
       {
         "label": "回答",
-        "value": "3"
+        "value": "4"
       },
       {
         "label": "浏览",
-        "value": "494"
+        "value": "578"
       },
       {
         "label": "状态",

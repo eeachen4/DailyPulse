@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117809799009405455",
+  "sourceItemId": "mastodon.social/117809799009405455",
+  "fetchedAt": "2026-12-19T02:39:16.916Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01ma5p6mjqeq0tmmstn3eyqsz7",
+  "detail": {
+    "longDescription": "Redis confirms GitHub breach: Hijacked accounts hit signing key knoxcall.com · 108 points · 26 comments · HN thread TL;DR Redis confirmed on December 16, 2026 that attackers used stolen GitHub credentials of two Redis engineers to push 27 commits with secret-dumping GitHub Actions workflows into at least nine public repositories on December 14. One compromised build environment held the key that signs the Redis APT repository, so Redis rotated its Open Source signing key and issued new APT and RPM keys, which broke some Docker images and CI pipelines pinned to the old key. Entry point was a third-party test-results service on December 13, from which the attacker read stored credentials and then used GitHub tokens of two Redis engineers. The malicious workflows used toJSON(secrets) to dump every secret available to the job, so the exposure list (AWS/EC2 credentials, GitHub App keys, AI API tokens, a crates.io token, the APT signing key environment) grew as researchers checked repos. Redis disabled GitHub Actions across 208 repositories on December 15 and rotated keys at 18:00 UTC on December 16, with new keys generated in AWS KMS so private material no longer sits in a CI runner. Redis has not confirmed the signing key was copied, and says no tampered release was found, but that conclusion rests on log review rather than cryptographic proof. Aikido found the activity and reported it to Redis; the article links it to HashiCorp (December 5) and bex-co/bex (December 15) as similar CI-secrets incidents in the same month. Discussion The thread mostly treats the Redis breach as another example of CI/CD being the weak point for secrets and deployment rights. Commenters debate fixes such as workload identity federation, HSM-backed signing, one-time approval tokens, and separating build from deploy privileges. A large share of the discussion drifts into jokes about removing CI entirely, replacing humans or agents in rollout, and complaints about the article's AI-sounding prose. The mood is wry and skeptical rather than alarmed, with a few practical points about infrastructure design. CI/CD needs stronger identity and secret design (most): Commenters say long-lived secrets in CI are the core problem. Suggested fixes include workload identity federation, HSM or cloud key vaults that only expose signing operations, and no fixed secrets at all. Some note that few providers support these trust relationships well. Separate deploy and code-change responsibilities (many): Several argue that whoever can change code should not also be able to deploy or touch infrastructure. One commenter says CD should only push manifests rather than change systems directly, and asks whether staging and production share credentials. Require human approval per build or deploy (some): Some propose one-time tokens tied to the approver's security context, valid for exactly one build or deploy. Others go further and suggest removing CI/CD in favour of a dedicated human rollout team, though some of these replies are ironic. Reduce dependencies to reduce exposure (a few): One commenter argues that reimplementing small dependencies and self-hosting SaaS avoids supply-chain risk. This is a minority view and was raised without much support in the thread. Article prose and AI-written style are a complaint (a few): A few commenters criticise the article's wording as AI-generated and padded, and link the style to wider concerns about slop in the industry. Links from the comments Earlier HN discussion of this story, 428 points and 104 comments, posted two days earlier. # supplyChainSecurity # cicd # github # redis # signingKeys # secretsManagement",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

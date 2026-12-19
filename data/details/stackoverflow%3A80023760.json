@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023760",
+  "sourceItemId": "80023760",
+  "sourceUrl": "https://stackoverflow.com/questions/80023760/composite-in-query-using-sql-no-longer-works",
+  "detail": {
+    "longDescription": "I previously found a solution for executing composite IN queries with Postgres.js, as discussed in How can I use a composite IN query with Postgres.js? The following approach worked correctly in earlier versions: const pairs = [ [1, 2], [2, 3] ]; const result = await sql` SELECT * FROM my_table WHERE (col1, col2) IN ${sql(pairs.map(v => sql(v)))} `; However, after upgrading to Postgres.js 4.3.0, this approach no longer works and throws an error. The query is intended to generate SQL equivalent to: SELECT * FROM my_table WHERE (col1, col2) IN ((1, 2), (2, 3)); My use case involves DataLoader batch processing, where I need to match multiple column pairs simultaneously. Both columns must participate in the comparison, since neither column is necessarily fixed across all pairs. My questions are: Was there a breaking change in Postgres.js 4.3.0 that affects this way of constructing composite IN queries? Is there a new recommended way to safely construct composite IN queries using Postgres.js 4.3.0? Is it still possible to achieve this using sql() helpers without manually constructing SQL strings? I'd prefer to keep using a composite IN condition rather than switching to separate IN conditions or manually concatenating SQL strings. Additional information After investigating the issue, I found that Postgres.js 4.3.0 generates an invalid SQL query when using the previously suggested nested sql() helper approach. For example, the generated SQL looks like this: WHERE (muted, muter) IN ($1,$2),($3,$4),($5,$6) However, PostgreSQL expects: WHERE (muted, muter) IN (($1,$2),($3,$4)) The generated query is missing the parentheses surrounding the entire tuple list. Additionally, the parameters array contains unexpected empty array values between the actual pairs: [ [1, 93], [], [6, 93], [], [7, 93], [] ] This happens with the following code: const pairs = keys.map(key => [key.muted, key.muter]); const result = await sql` SELECT created_at, muted, muter FROM mutes WHERE (muted, muter) IN ${sql( pairs.map(pair => sql(pair)) )} `; This approach previously worked, but it now generates invalid SQL with Postgres.js 4.3.0. Is this an unintended regression in the SQL helper parsing/serialization logic, or has the expected way of constructing composite IN queries changed?",
+    "developer": "erkanunluturk",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "132"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

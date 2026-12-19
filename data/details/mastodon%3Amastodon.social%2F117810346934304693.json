@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117810346934304693",
+  "sourceItemId": "mastodon.social/117810346934304693",
+  "fetchedAt": "2026-12-19T02:39:16.916Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01ma5y5s9se0r9dq5zr81fga2m",
+  "detail": {
+    "longDescription": "LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels arxiv.org · 17 points · 2 comments · HN thread TL;DR LePallas is a Lean 4 framework that formally verifies TPU Pallas kernels at the Mosaic MLIR level, checking execution safety (tiling, VMEM rules, race-free DMA) and functional equivalence against JAX references. On 202 and 240 open-source kernels respectively, it certified 138 and 155, and confirmed violations in 26 and 39 of the uncertified ones. The story has 17 points and only 2 comments, so the discussion is thin. Targets defects in block tiling, output-block revisits, asynchronous DMA synchronization, and mismatches with JAX references in custom TPU Pallas kernels. Parses lowered Mosaic MLIR into an AST and proves kernels respect tiling and on-chip memory rules and have race-free DMA transfers, against a Lean 4 model of TPU grids, VMEM and DMA. Second workflow translates both the Mosaic MLIR kernel and the JAX reference into a common Lean 4 value model and proves they agree functionally and numerically. Safety workflow: 202 kernels supported, 138 certified, 64 uncertified, of which 26 confirmed to have violations. Equivalence workflow: 240 kernels supported, 155 certified, 85 uncertified, of which 39 confirmed to have violations. The paper was submitted to arXiv under cs.LG; the abstract is the only text available in the material provided. Discussion The thread is very small, with two top-level comments and no visible replies. Both comments are skeptical or practical rather than celebratory: one questions whether verifying at the Pallas level means anything when the lowering compilers below it lack fully specified semantics, and the other asks how much Lean proof effort each kernel requires. The overall mood is cautiously curious and doubtful. Verifying at Pallas level is pointless without compiler semantics (some): A commenter argues that after lowering to Mosaic, StableHLO and LLO, the guarantees only hold if the downstream compiler has well-defined semantics. They note that NVIDIA has the same problem because it keeps the right to change semantics between PTXAS versions, so higher-level proofs may not carry over. Proof effort may dwarf the kernel itself (some): A commenter asks how much Lean code is needed per kernel, suspecting the proofs are far larger than the kernels they verify. The paper material does not answer this question. # formalVerification # Lean4 # TPU # Pallas # compilers # machineLearning",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50957742",
+  "sourceItemId": "50957742",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50957742",
+  "detail": {
+    "longDescription": "I recently bought earbuds and spent a couple of hours reading review sites. Many of these sites have &#x27;best headphone&#x27; lists but they&#x27;re not necessarily best for what I care about. It inspired me to build metarank, which gathers together expert reviews like metacritic, and then weights the feature scores based on the search. I also wanted an opportunity to try out a decision model[1] to see what they are capable of. How it works: 1. For each product category an LLM reads a bunch of reviews across sites and compiles a list of category features 2. An LLM reads each review and scores each feature and extracts a quote to show as evidence for that score 3. Two Jev calls run per search: one chooses the category, and the second weighs the features and applies filters The search works pretty well for most kinds of query but there are a couple of limitations: - Not all the data about a product is available so if you ask for &#x27;pink headphones&#x27; you&#x27;ll just get results for headphones - Negatives don&#x27;t work reliably. e.g. &#x27;gaming headset with no mic&#x27; can still include results with microphones LLMs can handle the second limitation quite easily so if you want to use metarank with your own agents try this prompt: Use https:&#x2F;&#x2F;metarank.co&#x2F;llms.txt to help me buy a Christmas present. Tell me what product categories I can choose from and ask for my requirements Overall I&#x27;m impressed by how easy it was to use a decision model and how good the results are with relatively low effort Let me know what you think, and if you find any searches that are really bad, or any product categories you&#x27;d like me to add [1] https:&#x2F;&#x2F;typesafe.ai&#x2F;blog&#x2F;introducing-system-one-models-and-j... https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=49717558",
+    "externalUrl": "https://metarank.co/",
+    "developer": "brendanator",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

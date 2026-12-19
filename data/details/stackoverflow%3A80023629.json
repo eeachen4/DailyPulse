@@ -2,15 +2,16 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023629",
   "sourceItemId": "80023629",
+  "fetchedAt": "2026-12-19T02:39:16.916Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023629/how-to-place-value-labels-above-each-bar-in-a-grouped-bar-chart-pandas-unstack",
   "detail": {
     "longDescription": "I'm plotting conversion rates for two groups (A/B) on two platforms as a grouped bar chart. I want a percentage label above every bar. I tried plt.text in a loop, but the labels are placed at the center of each tick , so both labels of a group overlap in the middle instead of sitting above their own bar. Minimal example: import pandas as pd import matplotlib.pyplot as plt g = pd.DataFrame( {\"A\": [8.0, 20.0], \"B\": [6.0, 17.0]}, index=[\"Android\", \"iOS\"], ) g.plot(kind=\"bar\", rot=0) for i, (a, b) in enumerate(zip(g[\"A\"], g[\"B\"])): plt.text(i, a, f\"{a:.1f}%\", ha=\"center\", va=\"bottom\") plt.text(i, b, f\"{b:.1f}%\", ha=\"center\", va=\"bottom\") plt.title(\"Conversion by platform\") plt.xlabel(\"Platform\") plt.ylabel(\"Conversion, %\") plt.show() Expected: each bar has its own label directly above it (8.0% above the blue Android bar, 6.0% above the orange one, and so on). Actual: the two labels of each group are drawn at the same x position (the tick), so they overlap and are not aligned with their bars. What is the correct way to get the x-coordinate of each individual bar, or is there a built-in way to label bars in a grouped chart? I'm using Python 3.11 and matplotlib 3.8.",
-    "developer": "nxr",
+    "developer": "niixryniixry",
     "comments": 2,
     "stats": [
       {
         "label": "分数",
-        "value": "2"
+        "value": "3"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "107"
+        "value": "205"
       },
       {
         "label": "状态",

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117810318292489147",
+  "sourceItemId": "mastodon.social/117810318292489147",
+  "fetchedAt": "2026-12-19T02:39:16.916Z",
+  "sourceUrl": "https://feddit.org/post/39514412",
+  "detail": {
+    "longDescription": "I hammered this [https://github.com/ki4jgt/Apollo] out with Claude. I’ve had the\nbasic idea for a long time (heads, blockchains, bloom filters, etc), but it’s\nreally been bugging me as of late and I wanted to get it down – and potentially\nworking soon. It’s a flat-file social network/bulletin board. Benefits being: -\nYou can use any transport: sneakernet, IBSS, HTTP, LAN, WiFi-direct, BlueTooth -\nThe spec is purposefully vague and limited, so you can build on top of it (I was\nthink about building a gaming platform at one time atop it (checkers, chess, go,\netc)). - The transport commands are limited and concepts simple. I would like to\nbuild a couple things into it, but I need some genius layouts, because Claude\nbasically keeps coming up with most convoluted stuff it can fathom. I want a\nsimple way to let people know you’re following them, and allow them to follow\nyou back, without polluting your entire blockchain with follow requests, or your\nfriends’ My current thinking is a separate head chain for sending out follow\nannouncements, and then linking friends you already have in common. Something\nlike: { requester: <your hex key>, requestee: <their hex key>, acquaintances:\n[friends in common], prev_req: <cid> } The friends in common would then copy\nthat into their own request chains. I’m curious if that’s the best approach\nthough. I’m also wondering how to prevent someone from copying the same request\nover and over. Any suggestions would be appreciated. Thanks.",
+    "developer": "@ki4jgt@feddit.org",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      }
+    ]
+  }
+}
