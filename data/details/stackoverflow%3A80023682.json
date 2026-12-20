@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023682",
   "sourceItemId": "80023682",
+  "fetchedAt": "2026-12-20T02:25:16.068Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023682/how-to-get-ast-nodes-as-statements-in-typescript-7-1",
   "detail": {
     "longDescription": "My project uses the parser and visits nodes in the type of statements: for (const stmt of ts.createSourceFile(\"converted.cajs\", sourceCode, ts.ScriptTarget.ES2015, true) .statements) { // 6.x lower can access statements property. _visit(stmt); } In TypeScript 7.1, is there a way to retrieve statements? I tried: const sourceCode = ` const x = 42; console.log(x); `; using newFile = api.createSourceFile(\"calcium-code.json\", sourceCode); newFile.sourceFile.forEachChild((c) => { // parse the source code and start to visit nodes _visit(c); }); However, it seemed to visit in these nodes: SyntaxList: ObjectLiteralExpr: PropertyAssignment: ... ShorthandPropertyAssignment: ... PropertyAssignment: ... I'd like to walk the nodes as Array<Statement> like this: ExpressionStatement: Identifier: // x NumberLiteral: // 42 ExpressionStatement: Call: PropertyAccess: // console.log Identifier: // x",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "147"
+        "value": "160"
       },
       {
         "label": "状态",

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023887",
+  "sourceItemId": "80023887",
+  "sourceUrl": "https://stackoverflow.com/questions/80023887/how-to-prevent-loss-of-valid-pricing-data-across-a-multi-stage-llm-extraction-pi",
+  "detail": {
+    "longDescription": "I am working on an international service price comparison application. For confidentiality, I will use automotive repair services as an illustrative example, but the technical architecture and issues described below reflect the actual system. The application is already functional, but I am struggling with the reliability and consistency of its real-time data extraction pipeline. Technology stack Python backend Flutter frontend Serper API Playwright LLM API for structured data extraction GeoNames Firebase / Firestore Current architecture The user selects a city and a service category. The backend performs the following operations: Searches Google through Serper. Retrieves relevant provider websites and booking platforms. Prepares website content for LLM extraction. Extracts structured pricing information. Validates provider identity and source evidence. Resolves geographic locations. Publishes validated results to the frontend. The application works, but the results are inconsistent across different locations, languages and website structures. Main technical problems 1. Valid extracted data is rejected In one live benchmark, the system discovered 61 provider-specific pricing records across 19 independent businesses. The LLM correctly associated the provider, service and amount for 44 records. However, 43 records were rejected during publication, and no results were displayed to the user. Some exclusions were related to source eligibility rules, while other benchmarks revealed technical validation failures. 2. Multilingual geographic matching A provider's original address contains: 仙台市青葉区 The LLM returns the normalized city name: Sendai The geographic validation layer requires a literal match against the original source before normalization, causing valid records to be rejected. 3. Commercial conditions are lost Consider an illustrative service price: JPY 330 per unit Mandatory JPY 8,800 base charge Both values are present in the retrieved source. However, the final result sometimes displays only the unit price and omits the mandatory base charge. Similar issues occur when a package price is incorrectly represented as a per-unit price. 4. Inconsistent evidence identifiers The LLM returns a treatment or service location identifier together with source-block IDs supporting that location. The validation layer compares identifiers from different namespaces, resulting in false rejections despite overlapping source evidence. 5. Inefficient discovery scheduling The scheduler sometimes spends a significant proportion of its retrieval allowance processing irrelevant websites, duplicate pages or branches in other cities. Meanwhile, already retrieved pages containing valid prices remain unprocessed. Previous attempts I have tested two different implementations: A conventional multi-stage extraction and validation pipeline. A provider-first pipeline with structured source records. The second implementation reduced empty LLM responses from approximately 58% to 31%, but delivered fewer correct results to the frontend. Both approaches continue to experience information loss between processing stages. Technical constraints Live web discovery is required. Serper must remain the search provider. The LLM performs semantic interpretation. Python handles technical validation, evidence binding, geographic normalization and delivery. Every displayed price must be traceable to its original source. Hardcoded provider-specific exceptions are not acceptable. Question How should I structure provider identities, commercial records, geographic locations and source evidence so that their relationships remain intact throughout a multi-stage Python and LLM extraction pipeline? In particular, what is the appropriate way to normalize multilingual entity names and locations while preserving their original evidence references? I want to avoid unnecessary validation layers that reject correct information, without compromising data accuracy or accepting unsupported records.",
+    "developer": "Raluca",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-4"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "111"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

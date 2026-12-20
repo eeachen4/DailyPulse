@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117815812524765445",
+  "sourceItemId": "mastodon.social/117815812524765445",
+  "fetchedAt": "2026-12-20T02:25:16.068Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01ma8dpx52e9g8bw13phrc49sg",
+  "detail": {
+    "longDescription": "SSHush – a policy-aware SSH agent sshu.sh · 18 points · 7 comments · HN thread TL;DR SSHush is an early-preview, open-source SSH agent for macOS 26 that asks for Touch ID approval before any process uses an SSH key, showing the requesting app, process chain, target server (checked against its pinned host key) and repository. It supports existing keys, Secure Enclave keys and YubiKey PIV keys, and lets users limit each key to specific servers. There are no prebuilt downloads; users build it from GitHub, and it has not had a security audit. Shows the caller (including process chain and code signers), the target server, and the repository before each signing request, with the purpose on screen while waiting for Touch ID. Recognizes Claude Code, Codex and Cursor Agent by name, even when they run git through a shell, and can require a prompt every time. One Touch ID approval can cover a terminal session or app until the Mac locks, optionally scoped to one repository; requests from VMs or containers always prompt. Per-key rules restrict each key to assigned servers; requests for other hosts are refused before the key is used. Supports ordinary Ed25519 keys encrypted to the Secure Enclave, non-exportable Secure Enclave keys, and YubiKey PIV keys with PIN and touch; uses the standard agent protocol and sets up Git commit signing. Requires an Apple silicon Mac on macOS 26+, Xcode 26 or Command Line Tools, and Rust; the project states it has not had a security audit. Discussion The thread is short and mostly about alternatives and the tool's provenance. Early commenters praise the idea and point to Secretive, an existing Secure Enclave agent that can also require Touch ID, and one notes that remote sudo prompts can be forwarded to it. A commenter says they set up a similar tool and found it lacks the request metadata SSHush shows. The mood is mixed: one commenter dismisses the app as AI-generated, and another replies that most software is now AI-generated, so the concern is not especially resonant. No one in the thread has reported running SSHush itself. Wish the 1Password SSH agent had this context (a few): One commenter says the described features, such as per-request context and server scoping, are what they want from 1Password's agent. Secretive already covers this need (some): A commenter argues that Secretive offers Secure Enclave keys with Touch ID prompts before connections, and suggests forwarding remote sudo prompts to the agent as an additional layer of protection. Dismissal because the app looks AI-generated (a few): One commenter doubts anyone sane would trust an AI-generated app for SSH keys; a reply says most software is now AI-generated anyway. Existing tools like ssh-add with -t and -h suffice (a few): A commenter suggests running separate agents per process and using ssh-add's lifetime and host restrictions instead of a new tool. Surprise at how many tools access keys (a few): A user who tried Secretive says it made them realize how often tools try to use their keys. # ssh # macos # security # secureEnclave # yubikey # openSource",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

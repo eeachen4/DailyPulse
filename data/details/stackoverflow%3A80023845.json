@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023845",
+  "sourceItemId": "80023845",
+  "sourceUrl": "https://stackoverflow.com/questions/80023845/i-have-some-problems-with-numpy-concatenate-typeerror-only-integer-scalar-arr",
+  "detail": {
+    "longDescription": "As I'm working with a kind of big code (N body problem), I couldn't paste the whole thing. Here is the minimum reproducible part of the problem I have. pvs is a numpy array containing multiple ndarrays. here is the input edit (I displayed how pvs is defined) pvs = np.array([ np.zeros((4, N)), # Soleil np.zeros((4, N)), # Mercure np.zeros((4, N)), # Vénus np.zeros((4, N)), # Terre np.zeros((4, N)), # Mars np.zeros((4, N)), # Jupiter np.zeros((4, N)), # Saturne np.zeros((4, N)), # Uranus np.zeros((4, N)), # Neptune ]) # x0, y0, vx0, vy0 corps = [ [0, 0, 0, 0], # Soleil [0.47, 0, 0, 9.95], # Mercure [0.72, 0, 0, 7.38], # Vénus [1, 0, 0, 6.281991687112502], # Terre [1.5237, 0, 0, 5.0867271316753815], # Mars [5.2, 0, 0, 2.74], # Jupiter [9.36, 0, 0, 2.04], # Saturne [19.18, 0, 0, 1.26], # Uranus [30.1, 0, 0, 1.145], # Neptune ] # filling the initial conditions for i in range(len(corps)): pvs[i][:, 0] = corps[i] print(pvs[0][:, 1], pvs[1][:, 0]) print(np.concatenate(pvs[0][:, 0], pvs[1][:, 0])) The output: [0. 0. 0. 0.] [0.47 0. 0. 9.95] Traceback (most recent call last): File \"/home/omar/Documents/Licence Physique/L3 Physique 2026-2027/S5/Methodes numerique 2/Proper_N_boby problem.py\", line 70, in <module> print(np.concatenate(pvs[0][:,0],pvs[1][:,0])) ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: only integer scalar arrays can be converted to a scalar index like I can add the up, multiply them but not concatenate them!",
+    "developer": "Omar Osman Mahamoud",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "181"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

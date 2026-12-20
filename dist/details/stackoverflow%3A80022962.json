@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80022962",
   "sourceItemId": "80022962",
+  "fetchedAt": "2026-12-20T02:25:16.068Z",
   "sourceUrl": "https://stackoverflow.com/questions/80022962/how-to-reliably-map-pinned-annotation-coordinates-across-responsive-viewports",
   "detail": {
     "longDescription": "I'm building a browser-based visual review tool where users capture full-page screenshots of a live web page (via a browser extension) and pin comment markers onto specific UI elements. Right now, storing raw `(x, y)` pixel coordinates works fine when viewing the exact same desktop capture, but breaks or drifts when: 1. The page height changes dynamically (e.g., lazy-loaded images or accordions expanding after capture). 2. Reviewers inspect the same page across different viewport widths (desktop vs. mobile). What is the standard approach for anchoring pinned notes to a page reliably? Specifically: - Should I store a combination of a resilient CSS/DOM selector path plus relative offsets (`offsetX / elementWidth`, `offsetY / elementHeight`), or fall back to percentage coordinates on the captured image canvas? - How do existing visual annotation tools handle elements that shift or don't exist in mobile breakpoints? Any architectural patterns or edge cases to watch out for would be appreciated.",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "160"
+        "value": "162"
       },
       {
         "label": "状态",
