@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023971",
+  "sourceItemId": "80023971",
+  "sourceUrl": "https://stackoverflow.com/questions/80023971/passing-arguments-to-widgets-in-tkinter",
+  "detail": {
+    "longDescription": "I need to create a number of widgets in a tkinter GUI which mostly all contain the same code except for 1 or 2 parameters. As an example I am posting below an example checkbutton widget solely to help me make the point: from tkinter import * def display(): if(x.get()==1): print(\"Checkbox y has been pressed!\") else: print(\"Checkbox y has been cleared\") window = Tk() x = IntVar() python_photo = PhotoImage(file='anchor.png') check_button = Checkbutton(window, text=\"enter option\", variable=x, onvalue=1, offvalue=0, command=display, font=('Arial',20), fg='#00FF00', bg='black', activeforeground='#00FF00', activebackground='black', padx=5, pady=10, image=python_photo, compound='left') check_button.place(x=posX, y=posY) Currently if I need to display 6 checkboxes I am replicating the above code 6 times. This is making the code look complex and cumbersome. In reality the only things that are changing are the values: y, posX and posY. When I try to pass an argument in the command statement above e.g. \"command = display(1),\" and alter the function display to \"def display(y):\" I am getting a response which I have yet to understand. Any suggestions please?",
+    "developer": "xuraax",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-5"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "103"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

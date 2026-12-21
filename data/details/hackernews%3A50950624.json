@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50950624",
+  "sourceItemId": "50950624",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50950624",
+  "detail": {
+    "longDescription": "Hello, HN. I&#x27;m Lourenço, and Squaresphere is a self-hostable webmail client written in Go, with the objective of serving the same purpose as Roundcube. I&#x27;ve started this project a couple months ago (first git commit is from 8&#x2F;October), because I had qualms with having PHP apps on my server, exposed to the internet - and this was something that I felt even before the deluge of PHP CVEs. I was able to replace most of them, but there was one where I couldn&#x27;t find a good replacement for: Roundcube. Now, I was using Roundcube because I manage an e-mail instance for 5+ years now. And some of the people there aren&#x27;t really keen on having a local e-mail client, for one reason or the other. So, having a webmail client is a necessity for providing access. But it shouldn&#x27;t mean that I had to keep a semi-open door for hackers. And, yes: nginx was sitting in front of it, and fail2ban (and later reaction) were configured to just be very trigger happy with rogue IPs probing it. Still, I had seen enough from PHP to know that I was one late update away from SHTF. At the same time, I had started a new job, and time was short. And while I&#x27;m a decent Go programmer, I was curious with how the cheap LLMs would perform on a task like this: the domain is pretty set in stone, there&#x27;s a fair bit of prior art to compare their implementation with, and I could provide them with a test playground. So, yes: this project was almost entirely coded by either Deepseek-v4.1-Flash and GLM-5.3-Flash. I provided them with ample guidance, a bit of _taste_, and review. I&#x27;ve also been dogfooding this for a while, and uncovered a lot of bugs and quirks in their implementation. With this out of the way... Why I think this project is interesting relates with what I wanted: a single binary, to make deployments easy; frontend is written in HTMX with some small extra JS snippets, all imbued in the binary; it can run against Postgresql (preferably) or Sqlite; hardened systemd unit for that extra bit of protection by default. Squaresphere can also make use of external CardDAV and CalDAV servers that you, qua sysadmin, also host. I know I do, and that&#x27;s why it is built-in. The reason why I&#x27;m sharing this is simple: this might be useful for other people in the same situation, i.e., small time sysadmins that are scared shitless of running PHP in prod. Now, I&#x27;ve tested this against a Dovecot+Postfix+Radicale stack, which is what I have; and while I tried to force adherence to the RFCs (with some deviations where I thought it made sense), I haven&#x27;t tested it against anything else - but be warned that this requires a &quot;modern&quot; IMAP server, with CONDSTORE and UIDPLUS. Also, the UI while functional, keyboard first, and accessible, could use some help (I suck at frontend, and it was the biggest issue with developing this project with LLMs). This is, of course, open source (MIT), but realistically lol, who knows? Canonical repo is on my self-hosted Git forge: https:&#x2F;&#x2F;git.assilvestrar.club&#x2F;lourenco&#x2F;squaresphere I also have a mirror on Github, if it makes it easier to report stuff: https:&#x2F;&#x2F;github.com&#x2F;lourencovales&#x2F;squaresphere Thank you for coming to my TED tal-- Show HN. Cheers.",
+    "developer": "lvales",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "4"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117821553507206191",
+  "sourceItemId": "mastodon.social/117821553507206191",
+  "fetchedAt": "2026-12-21T02:39:20.997Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01mab188enekn9zgqmp0nmq3pc",
+  "detail": {
+    "longDescription": "Mixture-of-Loops Transformer arxiv.org · 10 points · 1 comments · HN thread TL;DR The arXiv paper introduces Mixture-of-Loops Transformer (MoLT), a looped transformer design that reuses shared layers across loops while passing key-value memory between them, with a U-shaped variant (U-MoLT) meant to balance expressivity and efficiency. The authors report gains over OLMo3 in 400B-token pretraining and in continued pretraining of Qwen3.5-0.8B-Base, plus near-parity inference latency with a non-looped model. The thread has only one comment, which links the code. MoLT has two variants: MoLT-R keeps the residual stream across loops for expressivity, while MoLT-KV restarts from embeddings and reads preceding-loop memory KV for efficiency. MoLT-KV removes same-position cross-loop dependence, which with loop forcing enables single-traversal Mixture-of-Loops decoding beyond the training loop horizon. U-MoLT separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. Reported results: 1.7x validation cross-entropy token efficiency at 700M parameters versus OLMo3 after 400B tokens of pretraining. On a 3B MoE model, U-MoLT improves 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, U-MoLT lowers CE on all 11 domains with 1.4x mean token efficiency; inference latency is 996.6 ms versus 1,000.6 ms for non-looped OLMo3 on ~113M models. Discussion The comment thread is nearly empty: a single comment from frozenseven points to the official code repository on GitHub. There is no substantive debate, so the discussion is neutral and informational, centred on where to find the implementation. Links from the comments Official code repository for Mixture-of-Loops Transformer, linked by frozenseven. # LoopedTransformers # LanguageModels # Pretraining # MachineLearning # Efficiency",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117819998110666763",
+  "sourceItemId": "mastodon.social/117819998110666763",
+  "fetchedAt": "2026-12-21T02:39:20.997Z",
+  "sourceUrl": "https://defcon.social/@darkeye/117819997945598941",
+  "detail": {
+    "longDescription": "Attached: 1 image\n\n\"This technique seems to be powerful and simple.\" That is how the author of a new Phrack 73 article sums up a Docker container escape through the vDSO, once the attacker has the primitives it needs.\n\nHow it works, in short:\n1. Start with a kernel memory-corruption bug reachable from inside a container (the author used an unnamed 0-day).\n2. Remap the vDSO, the read-only library the kernel puts in every process, over a page table entry the attacker controls.\n3. Flip the write bit and overwrite vDSO code: it now runs across the host, as root.\n\nThe author reports 95%+ reliability over 500,000+ runs, on more than one distribution, with no changes between kernel versions.\n\nThe setting that blocks it, CONFIG_MSEAL_SYSTEM_MAPPINGS (Linux 6.15+), conflicts with checkpoint/restore and was not enabled by any distribution the author checked.\n\nSave this for your next kernel hardening review.\n\n#Linux #ContainerSecurity #Docker #KernelSecurity #ThreatIntel\n\nhttps://blog.haveibeenransom.com/post/phrack-73-docker-container-escape-vdso-d905b6829fe4",
+    "developer": "@darkeye@defcon.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "DEF CON Social"
+      }
+    ]
+  }
+}

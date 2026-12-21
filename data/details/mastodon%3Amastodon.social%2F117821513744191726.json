@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117821513744191726",
+  "sourceItemId": "mastodon.social/117821513744191726",
+  "fetchedAt": "2026-12-21T02:39:20.997Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01mab0nqwmetms8tr44x7p3xh3",
+  "detail": {
+    "longDescription": "Anthropic's Rattle Language Architecture Systematically Bricks ML Work macintog.github.io · 17 points · 8 comments · HN thread TL;DR A post titled as an audit claims Anthropic's newly open-sourced Rattle programming language (released December 17, 2026) is deliberately designed to block or slow machine learning work, citing 59,147 source files and listing seven 'structural classes' of obstacles such as subnormal-float handling, a missing vpdpbusd path, banned mmap, and AI-gated proofs. The article is long, heavily formatted, and reads as unedited AI-generated text; the commenters are overwhelmingly skeptical of its method and conclusions. The post audits anthropics/rattle at commit 3237c149 and says it finds no overt tampering: Apache 2.0 license, no network access in the Bazel build, no phone-home calls. It argues the obstacles are architectural: no f16/bf16/fp8 in core, scalar SIMD int-to-float casts, and FTZ/DAZ forced off, which the post says causes 10x to 100x subnormal slowdowns. It claims rattle_join forces --unproved for shared libraries, so Python/PyTorch .so extensions and CUDA/ROCm FFI lose verification and inline assembly. It says mmap, mlock, O_DIRECT, NUMA calls and fork/shmget are excluded in verified code, and that large tensor allocations can hit Linux's VMA limit near 64 GiB. It frames the release as tied to Anthropic's December 18 'Expanding our safeguards on AI research' post, which announced default blocks on training research for the next Opus model. The post's own contents show it is long, cites line numbers, and is largely unverified by the author; no human reading of the kernel is claimed. Discussion The thread is small and mostly dismissive. Commenters focus less on the technical claims than on the method: many argue that the audit was prompted to find adversarial intent and that the text itself looks like unedited LLM output, citing phrases like 'load-bearing pillar' and the heavy prose style. A few commenters report their own experiences with Claude degrading ML work, but the tone overall is skeptical, with some hostility toward Anthropic in general. Audit is LLM output with confirmation bias (many): Commenters say that asking an LLM to assume adversarial intent guarantees it will produce supporting findings, and that the write-up shows little human review or editing. Writing quality signals unreviewed AI text (many): Several note the mannered prose and the leftover phrasing, arguing that if the author did not fix obvious wording they likely did not check the technical claims either. Bugs are not evidence of sabotage (some): One commenter argues that finding bugs in a new codebase says nothing about intent, since most code has bugs and the audit did not separate defects from deliberate obstruction. Anecdotal Claude degradation on ML work (a few): One commenter reports seeing Claude output lose 3-4% performance on their own ML work and getting lost on others' code, though they do not link this to Rattle. Anthropic is distrusted in general (a few): A minority uses the thread to criticize Anthropic and its researchers broadly, with little engagement on the technical content. # Rattle # Anthropic # MachineLearning # CompilerDesign # AIGeneratedContent # LLMAudit",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

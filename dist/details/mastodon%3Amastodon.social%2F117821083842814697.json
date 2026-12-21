@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117821083842814697",
+  "sourceItemId": "mastodon.social/117821083842814697",
+  "fetchedAt": "2026-12-21T02:39:20.997Z",
+  "sourceUrl": "https://hachyderm.io/@undolog/117821083479116218",
+  "detail": {
+    "longDescription": "Attached: 2 images\n\nAn SVG displacement map inside backdrop-filter: that's what bends the page behind Mantine Glass 1.0.0, my new Mantine extension, inspired by Apple's Liquid Glass.\n\nThe displacement lives in the bezel, a strip along the edge, where the page folds inward; the middle stays flat, so whatever sits on the glass stays readable. dispersion splits red, green and blue there, blue bending most, and that's where the coloured edge comes from 🌈\n\nOnly Chromium runs an SVG filter inside backdrop-filter. CSS.supports alone says yes in engines that parse it and then ignore it, so detection checks the engine too. Safari, Firefox and every browser on iOS (all WebKit there) won't run it behind an element, but they do run the same filter as a plain filter... so that's the way in. Pass the element behind the glass as scene, and Glass puts an inert, aria-hidden copy of it under the glass and filters that, kept in line as the page scrolls or the glass moves. Chromium ignores the prop and keeps bending the live page.\n\nThe trade-off: that part of the DOM exists twice, so keep the scene to what's behind the glass. An animation inside it runs out of step in the copy, and for that case mode=\"frosted\" is the better pick.\n\nNo scene means the frosted tier: a stronger veil over a stronger blur, no edge drawn where nothing bends. The server renders it too, so hydration sees the same markup.\n\nGlass.Lens needs no engine check: it bends a backdrop you pass (an image, markup), with offsets and zoom, Safari and Firefox included.\n\nAlso in the box:\n• specular: the rim light and an inner glow follow the pointer, a lamp above the page or a fixed angle; one shared listener for every glass, nothing running between events, nothing under reduced motion\n• polymorphic: a div, a button, a link or a Tabs.List\n• useGlassFilter() builds the same filter for your own rounded elements, and backdropSupported tells your fallback when to step in\n• tint with theme colours, autoContrast, responsive radius, bezel and frost, the Styles API, forced colours\n\nMantine 9, React 19.\n\nTutorial, a glass toolbar from install to scene: https://www.youtube.com/watch?v=4FjcKc89rSU\nDocs and live demos: https://gfazioli.github.io/mantine-glass/\n\n#Mantine #React #CSS #WebDev #OpenSource",
+    "developer": "@undolog@hachyderm.io",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "Hachyderm.io"
+      }
+    ]
+  }
+}
