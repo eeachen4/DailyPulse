@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.30404",
+  "sourceItemId": "2612.30404",
+  "fetchedAt": "2026-12-22T04:12:49.153Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.30404",
+  "detail": {
+    "longDescription": "arXiv:2612.30404v1 Announce Type: new Abstract: World models predict how an environment evolves under different actions, enabling planning, policy learning, and evaluation in simulation. Interactive applications require world models to generate new observations with low latency as actions arrive. Causal video world models process few new latent tokens per denoising pass, so individual operators expose little parallelism and waits at operator boundaries become significant. The tensor shapes and dependencies of each pass are known before rollout and repeat across chunks. We present CueKernel, a persistent GPU megakernel that plans the whole denoising pass ahead of time. CueKernel defers normalization scaling to the projections that consume it and schedules frame conditioning alongside independent tasks. For each candidate number of streaming multiprocessors (SMs), it partitions attention and builds worker queues for the full forward pass. We replay these queues to predict denoising time and identify candidate SM budgets for a target frame rate. On an H100, CueKernel speeds up denoising and cache updates by $1.30$--$1.37\\times$ over torch.compile across three world-model families. In ten-minute tests with three-camera MiniWorld, CueKernel sustains 15 FPS with 42% fewer SMs than torch.compile (56 instead of 96). Across seven H100 workloads, queue replay reduces the worst-case error in predicting denoising time by 45.9% relative to a stage-based wave model with the same hardware calibration. In closed-loop trials with the $\\pi_{0.5}$ robot policy and Uranus, CueKernel simulates 15.2s of interaction in 14.08s and increases throughput from 198 to 256 rollouts per GPU-hour compared with torch.compile.",
+    "developer": "Yangming Zhang, Jian Xu, Miao Yin",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.DC"
+      },
+      {
+        "label": "第一作者",
+        "value": "Yangming Zhang, Jian Xu, Miao Yin"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

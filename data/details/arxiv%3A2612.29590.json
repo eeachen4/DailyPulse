@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.29590",
+  "sourceItemId": "2612.29590",
+  "fetchedAt": "2026-12-22T04:12:49.153Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.29590",
+  "detail": {
+    "longDescription": "arXiv:2612.29590v1 Announce Type: new Abstract: Scheduling a large graph of dependent tasks on a small pool of machines is a foundational problem in distributed and high-performance computing, with applications in cloud job scheduling, compiler operator placement, and computation-graph execution on accelerators, among others. It is hardest when tasks vastly outnumber machines, where communication, not computation, dominates makespan. Most schedulers treat the cost of moving data between machines as fixed and known in advance. Under contention this fails. When data transfers compete for shared resources, the cost of communication is no longer fixed but depends on the scheduler's own earlier placements. A value function trained under static costs therefore mispredicts the makespan actually achieved, and the error grows as contention increases. SCHEMA is a reinforcement-learning framework built around this effect. It casts scheduling as a hierarchical Markov decision process whose two levels, selecting a task, then its machine, are pointer networks that attend over the current frontier, keeping inference tractable on graphs with more than sixteen thousand tasks. Rather than a fixed cost table, communication is modeled as an environment of capacity-limited communication tiers whose occupancy grows as tasks are placed; SCHEMA predicts the tier each data transfer would use under current load and exposes this to the policy alongside structural graph features. Trained with PPO and evaluated on four workloads from 90 to 16,208 tasks against nine classical and learned baselines, SCHEMA matches the strongest schedulers on small graphs, and its margin over the strongest baseline grows with graph size, reaching 18% on the largest workload. Ablation studies attribute independent gains to the congestion-aware environment, the tier-estimation features, and the hierarchical policy, and removing any one lengthens the largest schedule by more than 50%.",
+    "developer": "Asiye Baghbani, Mohamed Chaaben, Bradley Venables, Louis-Philippe Hamelin",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.DC, cs.LG"
+      },
+      {
+        "label": "第一作者",
+        "value": "Asiye Baghbani, Mohamed Chaaben, Bradley Venables, Louis-Philippe Hamelin"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

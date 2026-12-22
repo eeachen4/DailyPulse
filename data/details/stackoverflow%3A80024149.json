@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024149",
+  "sourceItemId": "80024149",
+  "sourceUrl": "https://stackoverflow.com/questions/80024149/yfinance-is-inconsistent-with-yesterdays-ohlc-data",
+  "detail": {
+    "longDescription": "I've just started with yfinance and have run into an issue for which I cannot find any information online. I'm trying to download OHLC data for multiple instruments and am getting inconsistent results if the duration parameter of the yf.download function is changed. Working case : If I use yf.download with a period of 1d , I am able to see yesterday's OHLC data for the selected instrument. Issue : However, if I use yf.download for any period greater than 1d , it returns OHLC data for all days except (yesterday), for which it returns NaN for OHLC data (but, for some reason, it still provides proper information for Volume). The expectation is that OHLC data is also returned for (yesterday) and--as can be seen in the above working case--the data is available to be retrieved. See all data retrieved in the below sample for the date of 2026-12-21. Sample code to replicate issue: import yfinance as yf import datetime print(datetime.datetime.now()) print(yf.download('reliance.ns', period = '12mo')) print(yf.download('reliance.ns', period = '5d')) print(yf.download('reliance.ns', start = '2025-12-22', end = '2026-12-22')) #for above line replace with relevant dates to replicate (yesterday) print(yf.download('reliance.ns', period = '1d')) Output received on running code: 2026-12-22 06:39:19.237624 [*********************100%***********************] 1 of 1 completed Price Close High Low Open Volume Ticker RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS Date 2025-12-22 1568.149536 1570.239847 1558.096044 1566.258256 10184852 2025-12-23 1563.471069 1573.624198 1560.883060 1573.624198 7506564 2025-12-24 1551.028687 1568.448147 1546.449881 1565.461954 8815745 2025-12-26 1552.024048 1553.815812 1547.146696 1547.544758 2311495 2025-12-29 1538.486694 1550.929166 1536.495899 1547.743942 5972105 ... ... ... ... ... ... 2026-12-15 1271.000000 1289.900024 1270.300049 1285.599976 15662739 2026-12-16 1240.000000 1273.500000 1238.000000 1268.500000 11259477 2026-12-17 1244.000000 1247.199951 1227.300049 1241.099976 18112153 2026-12-18 1246.000000 1261.000000 1239.199951 1247.900024 14151721 2026-12-21 NaN NaN NaN NaN 12268583 [246 rows x 5 columns] [*********************100%***********************] 1 of 1 completed Price Close High Low Open Volume Ticker RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS Date 2026-12-15 1271.0 1289.900024 1270.300049 1285.599976 15662739 2026-12-16 1240.0 1273.500000 1238.000000 1268.500000 11259477 2026-12-17 1244.0 1247.199951 1227.300049 1241.099976 18112153 2026-12-18 1246.0 1261.000000 1239.199951 1247.900024 14151721 2026-12-21 NaN NaN NaN NaN 12268583 [*********************100%***********************] 1 of 1 completed Price Close High Low Open Volume Ticker RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS Date 2025-12-22 1568.149536 1570.239847 1558.096044 1566.258256 10184852 2025-12-23 1563.471069 1573.624198 1560.883060 1573.624198 7506564 2025-12-24 1551.028687 1568.448147 1546.449881 1565.461954 8815745 2025-12-26 1552.024048 1553.815812 1547.146696 1547.544758 2311495 2025-12-29 1538.486694 1550.929166 1536.495899 1547.743942 5972105 ... ... ... ... ... ... 2026-12-15 1271.000000 1289.900024 1270.300049 1285.599976 15662739 2026-12-16 1240.000000 1273.500000 1238.000000 1268.500000 11259477 2026-12-17 1244.000000 1247.199951 1227.300049 1241.099976 18112153 2026-12-18 1246.000000 1261.000000 1239.199951 1247.900024 14151721 2026-12-21 NaN NaN NaN NaN 12268583 [246 rows x 5 columns] [*********************100%***********************] 1 of 1 completed Price Close High Low Open Volume Ticker RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS RELIANCE.NS Date 2026-12-21 1235.5 1247.599976 1229.199951 1244.599976 12268583 Additional information : For information: I'm running yfinance version 1.9.0. This issue replicates for instruments in various exchanges (e.g.: SON1.F , BLDN.L , 0P0001KVC4.TO ) This issue is not faced when querying for instruments on the NYSE (e.g.: AAPL , GOOG ) I'd deeply appreciate any insight. Thanks!",
+    "developer": "UnremarkableUnicorn",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "44"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

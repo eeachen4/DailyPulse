@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80023927",
   "sourceItemId": "80023927",
+  "fetchedAt": "2026-12-22T04:12:49.153Z",
   "sourceUrl": "https://stackoverflow.com/questions/80023927/how-can-i-preserve-utm-parameters-and-gclid-through-a-form-submit-in-javascript",
   "detail": {
     "longDescription": "Visitors land on our PPC page with a query string such as ?utm_source=google&utm_medium=cpc&utm_campaign=spring&gclid=abc123 . The page I am testing has a lead form on it which needs to submit those campaign values along with the name and email fields. My current code copies the parameters into hidden inputs on page load: const params = new URLSearchParams(window.location.search); for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid']) { const field = document.querySelector('input[name=\"' + key + '\"]'); if (field && params.get(key)) { field.value = params.get(key); } } This works when the visitor submits the form on the same page view. The problem is the edge cases: The visitor clicks through to a privacy or terms page and then returns, so window.location.search no longer contains the parameters. The visitor returns later in a new session with different UTM values, and I am not sure whether first-touch or last-touch values should win. What is the reliable pattern here? Should I store the values in sessionStorage on first load and read them back into the hidden fields, and if so, how do I avoid overwriting stored first-touch values with empty parameters on later page views? Expected result: the form submission always includes the UTM parameters and click ID from the ad click that brought the visitor to the page. Actual result: they are lost as soon as the visitor navigates away and back without the query string.",
@@ -18,11 +19,11 @@
       },
       {
         "label": "浏览",
-        "value": "93"
+        "value": "130"
       },
       {
         "label": "状态",
-        "value": "已回答"
+        "value": "未回答"
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023219",
+  "sourceItemId": "80023219",
+  "sourceUrl": "https://stackoverflow.com/questions/80023219/how-do-i-avoid-nested-for-loops-in-this-isochrone-model-fitting",
+  "detail": {
+    "longDescription": "I have a task to make a chi squared function for model fitting isochrones to cluster stars in the M67 cluster. I have made a series of cuts called 'maskin' to separate the field stars ('maskout'). The teacher gave us a code to make the model isochrones look nicer (less blocky). This is what my code currently looks like for the chi squared but it's just too slow to compute a big number of model ages for and I am not proficient enough in python to understand how to make a code faster (well, other than that stack for loops is usually very slow but I can't think of other ways to write the code) ntimes = 500 # put the number of model ages for which you want to calculate the chi2 targettimes = np.linspace(2e9,6e9,ntimes) # put a resonable age range for the fit color = gaia_bp_rp star_mask = ( maskin & (color >= 0.7) & (color <= 1.3) & (gaia_g >= 12) & (gaia_g <= 16) ) chisquares = np.zeros(ntimes) count = 0 for targettime in targettimes: MMSeries, MGSeries, MRPSeries, MBPSeries, MBPRPSeries = AS5002.series_from_MESA_Gaia( targettime, mesa_LOG_files,DM,Ebv,FeonH,A0,interp='cubic') fine_mass = np.linspace(MMSeries[0],MMSeries[-1],1000) funct_G = interpolate.CubicSpline(MMSeries,MGSeries,axis=0) fine_MGSeries = funct_G(fine_mass) funct_RP = interpolate.CubicSpline(MMSeries,MRPSeries,axis=0) fine_MRPSeries = funct_RP(fine_mass) funct_BP = interpolate.CubicSpline(MMSeries,MBPSeries,axis=0) fine_MBPSeries = funct_BP(fine_mass) fine_MBPRPSeries = fine_MBPSeries-fine_MRPSeries chi2 = 0 for i in range(len(gaia_g[star_mask])): x = gaia_bp[star_mask][i] y = gaia_g[star_mask][i] z = gaia_rp[star_mask][i] # find the closest point in the isochrone to the star for k in range(len(fine_MBPRPSeries)): dist = (fine_MBPSeries[k] - x)**2 + (fine_MGSeries[k] - y)**2 + (fine_MRPSeries[k] - z)**2 if k == 0: min_dist = dist else: if dist < min_dist: min_dist = dist chi2 += np.sum(min_dist) chisquares[count]=chi2 count += 1 print(\"Best fit age:\", targettimes[np.where(chisquares==(min(chisquares)))]) plt.plot(targettimes/1e9,chisquares) plt.xlabel(\"Cluster Age [Gyr]\") plt.ylabel(\"$\\chi^2$\") plt.show() Here is my best attempt at a minimal reproducible example targettimes= np.linspace(2e9,6e9,500) chisquares = np.zeros(ntimes) count = 0 for targettime in targettimes: timefunc= extractfiles(targettime,mesa_LOG_files) #some function dependent on the target time list4 = interpolate.CubicSpline(timefunc,axis=0) #some array dependent on the target time list5 = interpolate.CubicSpline(timefunc,axis=0) #some array dependent on the target time list6 = interpolate.CubicSpline(timefunc,axis=0) #some array dependent on the target time chi2 = 0 for i in range(len(list1)): x = list1[i] y = list2[i] z = list3[i] # find the closest point in the isochrone to the star for k in range(len(list4)): dist = (list4[k] - x)**2 + (list5[k] - y)**2 + (list6[k] - z)**2 if k == 0: min_dist = dist else: if dist < min_dist: min_dist = dist chi2 += np.sum(min_dist) chisquares[count]=chi2 count += 1",
+    "developer": "eyad mardini",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-8"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "320"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

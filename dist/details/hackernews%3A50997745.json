@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50997745",
+  "sourceItemId": "50997745",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50997745",
+  "detail": {
+    "longDescription": "I have been working on a custom inference engine for the past month called White Whale. It targets the same Diffbot EXL3 3bpw checkpoint of DeepSeek V4.1 Flash as my tuned vLLM stack ( https:&#x2F;&#x2F;github.com&#x2F;theogravity&#x2F;deepseek-flash-v4.1-dual-rtx-... ), with the goal of outperforming it, and it is now ready for production use. https:&#x2F;&#x2F;github.com&#x2F;theogravity&#x2F;white-whale It is built from scratch in Rust and the latest CUDA, and it has a custom dashboard that reports an absurd amount of metrics so you can see exactly how it performs. I wanted to answer one question: can someone with very limited knowledge of inference engines build one from scratch with frontier LLMs and outperform vLLM? With the help of Fable, Opus and Astra, I was able to. Who knows if this will be possible again as there&#x27;s news that Anthropic is restricting use of their models for LLM-related work. I also built some demos with it; see the showcase: https:&#x2F;&#x2F;github.com&#x2F;theogravity&#x2F;white-whale&#x2F;tree&#x2F;main#showcas... What it targets: - 2x RTX PRO 6000 Blackwell - 256 GB RAM; 192 GB and 128 GB configurations are supported (slower cold prompts) - Anthropic, OpenAI and DeepSeek-compatible endpoints (I use it through LiteLLM with the Anthropic endpoint) Results against the vLLM stack (same GPUs, same checkpoint, same prompts): - Up to 2.2x faster decode (603 vs 276 tok&#x2F;s, one session at 32k context) - 902 tok&#x2F;s with six sessions at once, and faster in all 30 decode tests (+25% to +118%) - 400k-token context, six sessions: 687 vs 507 tok&#x2F;s (+36%) - Cold prefill 3-9% faster (up to 16.1k tok&#x2F;s) - Six cold 400k-token prompts all answered 20% sooner (156 s vs 195 s) - Cached prompts return about 3x sooner (0.12 s vs 0.40 s on a 505k-token re-send) - Agent tool turns reach the first token 19-22% sooner - Same quality: GSM8K 99.0 vs 98.5%, HumanEval 98.2 vs 97.6%",
+    "externalUrl": "https://github.com/theogravity/white-whale",
+    "developer": "theogravity",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "2"
+      },
+      {
+        "label": "评论",
+        "value": "2"
+      }
+    ]
+  }
+}

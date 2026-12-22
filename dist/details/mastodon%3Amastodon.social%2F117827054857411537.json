@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117827054857411537",
+  "sourceItemId": "mastodon.social/117827054857411537",
+  "fetchedAt": "2026-12-22T04:12:49.153Z",
+  "sourceUrl": "https://critters.gay/notes/av1igrzcmov42v9j",
+  "detail": {
+    "longDescription": "hey does anyone have a backup script they recommend? im pretty close to writing my own but its good to ask around\n\nmy use case is #project_teapot, which is a multi-user linux box for general web services. the priorities are that it should be cheap to build and easy to maintain, for one sysadmin and a half dozen other users.\n\nmy current plan:\n- store all persistent data in a custom top-level directory, like \"/data\".\n- whenever you need to store something elsewhere, create a symlink that points to /data\n- store a list of all such symlinks at /data/symlinks.txt\n- to make a backup:\n  - generate a name from today's date and time\n  - locate the most recent backup, if any\n  - rsync clone the entire /data drive to /backup, and link-dest against the previous backup\n- to restore:\n  - check that /data is currently empty. refuse to restore if it isn't.\n  - rsync copy the most recent snapshot back into /data.\n  - re-create the links from symlinks.txt.\n\ni can probably knock this out myself in python but does anyone see any problems with it?\n\n(ai users do not interact, it would defeat the purpose of this project)\n\n#selfhosting #programming",
+    "developer": "@nycki@critters.gay",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "critters.gay"
+      }
+    ]
+  }
+}

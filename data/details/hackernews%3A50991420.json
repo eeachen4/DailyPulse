@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:50991420",
+  "sourceItemId": "50991420",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50991420",
+  "detail": {
+    "longDescription": "Hi HN, I&#x27;m Rabbi, a solo developer in Dhaka. Over the last 5-6 years, I have mostly worked with several e-commerce companies as a mobile developer. Over that time I saw the need for a push automation tool, and the frustration of implementing one. Either you integrate two tools (analytics and push notifications) separately and connect them via webhooks, or you use an all-in-one tool. But those can lock you in, so moving to another platform might break your whole push notification system. Also, many of these tools come with pricing that mostly enterprises can afford. I also tried building this in-house for a job. It becomes a huge headache. Sometimes it becomes a larger project than the business itself, and you have to keep fixing the edge cases you find. Over the last year or so, I&#x27;ve built Harkstar to solve this. Harkstar is both (analytics + push management) in one single product. You send events from your app (using our SDKs for Android, iOS, React Native and Flutter, or the REST API from any HTTP client). And these events give you two things: 1. Analytics - You track every activity you care about in our dashboard. You get live events, insights, funnels and retention. 2. An automated push marketing platform - You take these events and build user segments based on your criteria (someone did x but didn&#x27;t do y in n days, or anything like that) to send push notifications to your users. You can send a one-off broadcast campaign (right away or scheduled), an automated push after an event (a cart abandoned or booking incomplete nudge), or a recurring one (a win-back or retention push after n days of inactivity). For something like a cart reminder, it checks again just before sending, so someone who already bought doesn&#x27;t get it. You can also connect Claude, Cursor or any AI that supports MCP to our MCP server, and let the AI do the event analysis and plan campaigns for you based on the data. It can only draft them. A person has to approve a draft in the dashboard before it can be sent. Some details HN might care about: - Push goes through your own Firebase project (iOS included, via your APNs key), so messages are never charged. Pricing is by events only: free up to 500k a month, then $40 for 5M. - Quiet hours in each user&#x27;s timezone, frequency caps, and opt-outs by category are built in. Transactional messages, like receipts, skip them. - Built with Elixir&#x2F;Phoenix, Postgres and ClickHouse. I chose Elixir&#x2F;Phoenix because the ingest endpoints have to handle a lot of requests, and most of the underlying work, like writing data, running campaigns and sending pushes, runs as concurrent tasks or queues. So Elixir&#x2F;Phoenix felt right to me because of its built-in supervision. And I chose ClickHouse because it made more sense to me for storing event-based data, and it also felt very familiar to me. You need a free account to try it. If you don&#x27;t want to wire up your own app, there are small demo shop apps that already send the events, with steps to set up an abandoned-cart push: React Native: https:&#x2F;&#x2F;github.com&#x2F;HarkstarHQ&#x2F;harkstar-react-native-starter Flutter: https:&#x2F;&#x2F;github.com&#x2F;HarkstarHQ&#x2F;harkstar-flutter-starter It&#x27;s new and I&#x27;m one person, so I&#x27;d really value your honest feedback: on the pitch, the docs, or anything that breaks.",
+    "externalUrl": "https://harkstar.com/",
+    "developer": "rabbihossain",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

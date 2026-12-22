@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80023218",
+  "sourceItemId": "80023218",
+  "sourceUrl": "https://stackoverflow.com/questions/80023218/ideas-for-how-to-keep-this-while-loop-running-while",
+  "detail": {
+    "longDescription": "What ideas do you all have for how to keep this While loop running once a user chooses a correct song choice? My best idea so far was to set user_input = \"\" (an empty string) since it evaluates to false. I've placed this user_input = \"\" inside the second if statement inside the while loop. code below: albums = [ (\"Welcome to my Nightmare\", \"Alice Cooper\", 1975, [ (1, \"Welcome to my Nightmare\"), (2, \"Devil's Food\"), (3, \"The Black Widow\"), (4, \"Some Folks\"), (5, \"Only Women Bleed\"), ] ), (\"Bad Company\", \"Bad Company\", 1974, [ (1, \"Can't Get Enough\"), (2, \"Rock Steady\"), (3, \"Ready for Love\"), (4, \"Don't Let Me Down\"), (5, \"Bad Company\"), (6, \"The Way I Choose\"), (7, \"Movin' On\"), (8, \"Seagull\"), ] ), (\"Nightflight\", \"Budgie\", 1981, [ (1, \"I Turned to Stone\"), (2, \"Keeping a Rendezvous\"), (3, \"Reaper of the Glory\"), (4, \"She Used Me Up\"), ] ), (\"More Mayhem\", \"Imelda May\", 2011, [ (1, \"Pulling the Rug\"), (2, \"Psycho\"), (3, \"Mayhem\"), (4, \"Kentish Town Waltz\"), ] ), ] user_input = \"\" while not user_input: print(\"Please choose your album (invalid choice exits): \") album_numbers_list = [] song_numbers_list = [] for album in enumerate(albums): album_number, album_info = album album_numbers_list.append(int(album_number + 1)) album_name, artist, year, songs = album_info print(album_number + 1, album_name, sep=\": \") user_input = int(input()) if user_input in album_numbers_list: val_to_search = user_input - 1 print(\"Please choose your song: \") album_choice = albums[val_to_search][3] for (track_number, track_title) in album_choice: song_numbers_list.append(track_number) print(track_number, track_title, sep=\": \") user_input = int(input()) if user_input in song_numbers_list: song_to_search = user_input - 1 (song_number, song_to_play) = album_choice[song_to_search] print(f\"Playing {song_to_play}\") print(\"=\" * 40) user_input = \"\" else: print(\"That is not a valid choice\") break else: print(\"That is not a valid choice\") break",
+    "developer": "PolymathCarlos",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-8"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "306"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}
