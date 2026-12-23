@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.31663",
+  "sourceItemId": "2612.31663",
+  "fetchedAt": "2026-12-23T03:40:30.037Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.31663",
+  "detail": {
+    "longDescription": "arXiv:2612.31663v1 Announce Type: new Abstract: A resource leak occurs when a system resource -- such as a socket, file handle, or database connection -- is not disposed. Previous work on the Resource Leak Checker (RLC) has shown how to modularly verify the absence of leaks for individual resources. However, RLC cannot verify resource management through resource collections, where resource objects are stored in mutable collections such as lists or sets, added and removed over time, and finally disposed in bulk. Such patterns arise, e.g., in resource pools and server lifecycle management. This paper presents a modular static analysis that checks that resource collections in real-world Java programs are leak-free, without requiring changes to the programming model. Our analysis design is based on three ideas: a collective obligation abstraction that treats a collection as carrying the disposal responsibility for its current contents; exact ownership of resource collections, which prevents untracked aliases from performing mutations that introduce new disposal obligations; and analysis of certified disposal loops, which checks that bulk-disposal code disposes all relevant elements. Our approach also handles owning collection fields, whose disposal responsibility is tied to the lifetime of the enclosing object. We formalize these ideas in a core model and sketch a soundness proof. We implemented our approach in Acrylic, a modular static checker for Java. We evaluated it on a dataset of 100 minimized Java programs derived from open-source repositories. Acrylic achieves 65% precision and 100% recall on this dataset. We also compared Acrylic with RLC on four open-source projects from the original RLC evaluation: Acrylic avoided RLC's false positives on resource collections and found leaks that RLC missed. Across both evaluations, we filed 32 upstream pull requests for leaks reported by Acrylic, of which 20 have been merged.",
+    "developer": "Sascha Kehrli, Sanjay Malakar, Michael D. Ernst, Martin Kellogg, Manu Sridharan",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.PL, cs.SE"
+      },
+      {
+        "label": "第一作者",
+        "value": "Sascha Kehrli, Sanjay Malakar, Michael D. Ernst, Martin Kellogg, Manu Sridharan"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

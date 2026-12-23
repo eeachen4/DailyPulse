@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024259",
+  "sourceItemId": "80024259",
+  "sourceUrl": "https://stackoverflow.com/questions/80024259/why-does-my-script-using-angr-only-try-to-input-empty-strings",
+  "detail": {
+    "longDescription": "I'm currently trying to solve a CTF-like problem in the context of a university reverse engineering course. In this problem, a binary running on a server (to which we're able to connect via ssh) expects a password and prints a flag if the password is correct. I downloaded a copy of this binary, and static analysis with Ghidra has revealed to me some amount of information on the expected password, such as: the maximum length of the password some of the characters of the password However, I also learned that this binary does some pretty complicated byte manipulation on its inputs, and it would likely take me a very long time to untangle it all by hand. I thought concolic testing would be an efficient way to solve this problem, and so after sifting through some documentation and examples, I came up with the following python script using angr : #!/usr/bin/env python3 import angr from angr import claripy import logging logging.getLogger(\"angr\").setLevel(logging.INFO) proj = angr.Project(\"./da5id\") # \"d5vid\" is the name of the binary flag = claripy.BVS(\"flag\", 128 * 8) # the password's maximum length is 128 bytes initial_state = proj.factory.entry_state( args=[\"./da5id\", \"flag\"], add_options={ angr.options.SYMBOL_FILL_UNCONSTRAINED_MEMORY, angr.options.SYMBOL_FILL_UNCONSTRAINED_REGISTERS } ) # I know that the password must start with \"Iheartpwnage\" initial_state.add_constraints(flag.get_byte(0) == angr.claripy.BVV('I')) initial_state.add_constraints(flag.get_byte(1) == angr.claripy.BVV('h')) initial_state.add_constraints(flag.get_byte(2) == angr.claripy.BVV('e')) initial_state.add_constraints(flag.get_byte(3) == angr.claripy.BVV('a')) initial_state.add_constraints(flag.get_byte(4) == angr.claripy.BVV('r')) initial_state.add_constraints(flag.get_byte(5) == angr.claripy.BVV('t')) initial_state.add_constraints(flag.get_byte(6) == angr.claripy.BVV('p')) initial_state.add_constraints(flag.get_byte(7) == angr.claripy.BVV('w')) initial_state.add_constraints(flag.get_byte(8) == angr.claripy.BVV('n')) initial_state.add_constraints(flag.get_byte(9) == angr.claripy.BVV('a')) initial_state.add_constraints(flag.get_byte(10) == angr.claripy.BVV('g')) initial_state.add_constraints(flag.get_byte(11) == angr.claripy.BVV('e')) sim = proj.factory.simgr(initial_state) # find \"access error\" because this is the error that should throw when the binary tries to read the flag file that doesn't exist on my local machine # avoid any message containing the word \"token\" because those are all messages saying that the input is incorrect, such as \"token format error\" sim.explore( find = lambda s: b\"access error\" in s.posix.dumps(2), avoid = lambda s: b\"token\" in s.posix.dumps(2) ) if sim.found: print(f\"[+] Success! Solution is: {sim.found[0].posix.dumps(0)}\") else: raise Exception('Could not find the solution') However, when I try to run this from my python interpreter, something weird happens: > ipython3 In [1]: %run ./solver.py --------------------------------------------------------------------------- Exception Traceback (most recent call last) File ~/Documents/virtual-samurai/level09/solver.py:45 43 print(f\"[+] Success! Solution is: {solution_state.posix.dumps(0)}\") 44 else: ---> 45 raise Exception('Could not find the solution') Exception: Could not find the solution In [2]: sim Out [2]: <SimulationManager with 2 deadended> In [3]: sim.deadended[0].posix.dumps(0) Out[3]: b'' In [4]: sim.deadended[1].posix.dumps(0) Out[4]: b'' For some reason, despite me specifying that the input must start with \"Iheartpwnage\", my script seems to only attempt two empty inputs before exiting. I would expect a poorly written script in terms of logic to simply hang or take billions of years to return, but exiting immediately after 2 empty inputs is incomprehensible to me. Why is this happening? Am I maybe taking the wrong approach? Is there another, more efficient way to solve my problem?",
+    "developer": "&#198;ther",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "5"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "167"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.32288",
+  "sourceItemId": "2612.32288",
+  "fetchedAt": "2026-12-23T03:40:30.037Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.32288",
+  "detail": {
+    "longDescription": "arXiv:2612.32288v1 Announce Type: new Abstract: Edge GPUs increasingly host concurrent deep neural network (DNN) inference applications in separate processes, but GPU contention can cause individual inference requests to miss the latency deadlines specified by their service-level objectives (SLOs). Temporal scheduling controls when an inference's GPU commands advance, whereas spatial allocation controls the GPU capacity assigned to its command stream. As delaying command release consumes deadline slack while allocating more GPU capacity shortens execution time, meeting per-request SLOs under contention requires jointly coordinating temporal and spatial resources. Yet enforcing SLOs transparently across independent inference processes creates a visibility gap: global coordination requires per-inference boundaries and progress, whereas preserving existing application and inference-backend execution paths leaves the scheduler with only stream-ordered CUDA commands. We present ElasticSched, an SLO-aware scheduler that jointly controls command release and per-stream GPU capacity across processes while leaving those execution paths unchanged. To achieve this, ElasticSched buffers intercepted CUDA commands in per-stream queues to recover inference boundaries and progress, then combines this progress with capacity-latency profiles to estimate remaining time under candidate allocations and compare it with the remaining SLO budget. Evaluation of various workloads on an NVIDIA Jetson Orin shows that ElasticSched improves deadline hit rate by up to 31.9 percentage points over the best-performing temporal-only baseline while preserving best-effort throughput, with 1.5-4.3% inference-latency overhead and CPU consumption of 5.7% for process-local clients and 0.15% for the centralized scheduler.",
+    "developer": "Yuhui Li, Jiannong Cao, Ziheng Qin, Zhaorui Zhang, Mingjin Zhang",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.DC"
+      },
+      {
+        "label": "第一作者",
+        "value": "Yuhui Li, Jiannong Cao, Ziheng Qin, Zhaorui Zhang, Mingjin Zhang"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

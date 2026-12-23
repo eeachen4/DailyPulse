@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024307",
+  "sourceItemId": "80024307",
+  "sourceUrl": "https://stackoverflow.com/questions/80024307/window-audiocontextg-gain-setvalueattime",
+  "detail": {
+    "longDescription": "// ==UserScript== // @name Game Hack (External) // @namespace cheat // @version 1.0 // @description Cheat for own HTML game // @match *://*/* // @run-at document-idle // @grant none // ==/UserScript== (function() { 'use strict'; if (!document.getElementById('c')) return; window.__hAtkFlag = false; window.__inStart = false; const _hypot = Math.hypot; Math.hypot = function(...a) { if (window.\\__hAtkFlag) return 0; return \\_hypot.apply(Math, a); }; const _rnd = Math.random; Math.random = function() { if (window.\\__inStart) return 0.9; return \\_rnd(); }; ['go', 'restart'].forEach(id => { const el = document.getElementById(id); if (!el) return; const orig = el.onclick; el.onclick = function(...a) { window.\\__inStart = true; try { return orig && orig.apply(this, a); } finally { window.\\__inStart = false; } }; }); function fire(id) { const el = document.getElementById(id); if (!el) return; if (id === 'atk') window.\\__hAtkFlag = true; try { el.dispatchEvent(new Event('pointerdown', { bubbles: true, cancelable: true })); } finally { if (id === 'atk') window.\\__hAtkFlag = false; } } setInterval(() => fire('atk'), 450); setInterval(() => fire('mis'), 3100); setInterval(() => { const m = (document.getElementById('mission') || {}).textContent || ''; if (m.includes('تعامل بزن') && !m.includes('مخفی')) fire('use'); }, 250); console.log('External hack ON'); })(); <script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js\"></script>",
+    "developer": "امیدرضا امیری",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-1"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "23"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

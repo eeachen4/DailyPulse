@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.32772",
+  "sourceItemId": "2612.32772",
+  "fetchedAt": "2026-12-23T03:40:30.037Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.32772",
+  "detail": {
+    "longDescription": "arXiv:2612.32772v1 Announce Type: new Abstract: Machine learning compilers must preserve program behavior across sequences of graph transformations and device-specific transformations. Testing these transformations requires inputs that satisfy their triggering conditions, survive earlier lowering steps, and expose failures when embedded in larger computations. We present Varia, a white-box, pass-targeted differential testing approach instantiated for XLA. Varia generates programs in StableHLO, a portable compiler interface that closely mirrors XLA's internal HLO optimization pipeline. It combines snippets lifted from pass unit tests with snippets generated from source-derived requirements, and composes them through insertion, signature extension, and chaining. Our configuration-aware execution exercises option-gated passes, while differential checks compare StableHLO and explicitly translated HLO across CPU, CUDA, and XLA's interpreter, supplemented by compile-only checks. With a budget of 32,200 computation graphs per configuration, Varia covers up to 204,950 XLA source lines and triggers 138 of the 161 target passes (85.7%). Under matched language-model configurations, Varia achieves up to 63.8% higher line coverage and triggers up to 53 more passes than WhiteFox, a source-guided LLM-based fuzzer. Compared with NNSmith, a constraint-based graph generator, it achieves up to 79.0% higher line coverage and triggers up to 78 more passes. Across the project, Varia found 58 unique XLA program failures and identified 51 transformation passes that caused numerical discrepancies. Eight program failures involved memory-safety issues, including heap use-after-free and out-of-bounds reads and writes. We have responsibly disclosed these findings to Google. These results highlight the value of testing translation, transformation passes, and backend execution together to improve ML compiler reliability and security.",
+    "developer": "Chenxi Hou, Zhihao Yao, Hui Peng",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.SE"
+      },
+      {
+        "label": "第一作者",
+        "value": "Chenxi Hou, Zhihao Yao, Hui Peng"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

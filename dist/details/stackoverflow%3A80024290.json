@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024290",
+  "sourceItemId": "80024290",
+  "sourceUrl": "https://stackoverflow.com/questions/80024290/converting-bytearray-to-integer",
+  "detail": {
+    "longDescription": "I am working on a project with an ESP32 as a BLE server and my Windows 11 laptop as a client. What I am currently trying to do is get the value of the millis() function (divided by 1000) from the ESP32 (millis() returns the milliseconds since ESP32 powered on) displayed on my laptop. The python code I currently have is this: (note: the names of my variables contain lux because I intend to make the ESP32 a Luxometer) import asyncio from bleak import BleakClient import time LUXOMETER_ADDRESS = \"AC:EB:E6:D3:48:CE\" CHARACTERISTIC_LUX_VALUE_UUID = \"51b9758c-53a3-4785-9ce5-868f6ec2574a\" async def main(): # Σύνδεση του laptop (πελάτη) με τον ESP32 (εξυπηρετητή) async with BleakClient(LUXOMETER_ADDRESS) as client: print(\"[i] Connected to Luxometer via BLE\") # Αίτημα για ανάγνωση του χαρακτηριστικού CHARACTERISTIC_LUX_VALUE_UUID κάθε 1 δευτερόλεπτο while(True): current_lux = await client.read_gatt_char(CHARACTERISTIC_LUX_VALUE_UUID) print(current_lux) res_1 = int.from_bytes(current_lux, \"big\") print(res_1) time.sleep(1) asyncio.run(main()) The results I'm getting are these: bytearray(b'N\\x07\\x00\\x00') 1309081600 bytearray(b'O\\x07\\x00\\x00') 1325858816 bytearray(b'P\\x07\\x00\\x00') 1342636032 However, I'm expecting these: bytearray(b'N\\x07\\x00\\x00') 1870 bytearray(b'O\\x07\\x00\\x00') 1871 bytearray(b'P\\x07\\x00\\x00') 1872 I'm not sure how I can convert the bytearrays into the expected decimals. Could anyone help me? For reference, this is the C++ code on my ESP32 that is responsible for sending the data over BLE: uint32_t currentSecs = millis()/1000; pCharacteristic_LUX_VALUE->setValue(currentSecs);",
+    "developer": "Manos Stg",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "132"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

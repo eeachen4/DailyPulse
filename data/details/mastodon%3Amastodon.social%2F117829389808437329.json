@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117829389808437329",
+  "sourceItemId": "mastodon.social/117829389808437329",
+  "fetchedAt": "2026-12-23T03:40:30.037Z",
+  "sourceUrl": "https://infosec.exchange/@hasamba/117829389783982042",
+  "detail": {
+    "longDescription": "----------------\n\n🛠️ Tool: Kogarasu Host\n===================\n\nKogarasu Host is an open-source digital forensics workspace intended for incident responders. It brings Windows artifacts, Linux logs, disk images and memory captures into one case, with findings traceable to their original evidence. The project also describes report export in English and French.\n\nCase workflows\n\nThe source describes a single workspace for reviewing different evidence types rather than separate cases for each source. Search and timeline overviews are part of the analyst workflow. Version 0.18.1 adds the ability to save cases and sessions from those overviews.\n\nThe release also preserves YARA edits during loading and saving. The supplied description does not specify the full YARA workflow, supported rule formats or scan coverage, so those details should not be inferred from the change note.\n\nRecovery and archives\n\nVersion 0.18.1 retains fully verified recovery outputs when a recovery operation is stopped. The release notes also state that JPEG thumbnails and PNG metadata are preserved inside recovered images. The supplied material does not describe which recovery methods or image sources are covered by that behavior.\n\nCase archives now preserve imports awaiting publication, including portable source directories. Grid filters distinguish source columns from provenance fields with the same name and accept signed numeric limits. These are specific workflow changes rather than claims about broader parser coverage.\n\nDeployment\n\nHost runs in Docker on Windows, Linux and macOS and provides a browser interface for one local analyst. The published image targets linux/amd64. On Apple Silicon, the documented command adds --platform linux/amd64 and runs the image under emulation.\n\nThe example binds port 8080 to 127.0.0.1, keeping the interface on the local workstation. Cases are stored under $HOME/kogarasu-cases, while presentation plug-ins use the named volume kogarasu-plugins. On Windows PowerShell, the source uses ${HOME} for the case mount; PowerShell 5.1 also requires omitting the trailing && echo from the example.\n\nFor Ubuntu and Debian, the supplied quick start can install the distribution's docker.io package if Docker is absent, enable the service and start the container. It requires APT, sudo and systemd. Its startup message confirms that the container launched, not that the application is ready.\n\nScope and verification\n\nThe project is licensed under AGPL v3. The provided description does not establish the completeness of artifact parsing, performance on large cases or forensic validation against independent tools. The tool has not been independently tested for this summary. The single-analyst model and amd64 image are concrete deployment constraints in the supplied documentation.\n\n🔹 Kogarasu #DFIR #Docker #tool\n\n🔗 Source: https://github.com/23R0534ZXT/kogarasu",
+    "developer": "@hasamba@infosec.exchange",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "Infosec Exchange"
+      }
+    ]
+  }
+}

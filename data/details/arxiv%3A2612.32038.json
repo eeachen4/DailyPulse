@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.32038",
+  "sourceItemId": "2612.32038",
+  "fetchedAt": "2026-12-23T03:40:30.037Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.32038",
+  "detail": {
+    "longDescription": "arXiv:2612.32038v1 Announce Type: new Abstract: Large language models (LLMs) increasingly exceed GPU memory capacity, making CPU-memory offloading an attractive approach for inference. Unified Virtual Memory (UVM) enables transparent data migration without explicit application-level memory management. However, traditional UVM fails to exploit the high-bandwidth NVLink-C2C interconnects of emerging CPU--GPU superchips due to two fundamental mismatches: excessive software overhead relative to data transfer time and insufficient migration parallelism to utilize the available bandwidth. We present FlashUVM, a UVM-based memory-management system that combines persistent pinned CPU-memory backing with transparent demand paging for efficient LLM inference on CPU--GPU superchips. The GPU-dominated, read-mostly nature of LLM inference enables FlashUVM to trade inexpensive CPU memory capacity for reduced page-fault-handling latency. By preparing memory resources ahead of time, FlashUVM shifts expensive memory-management operations from the fault-handling critical path to initialization, fundamentally simplifying demand paging. Furthermore, FlashUVM exploits spatial locality to aggregate and pipeline migrations, and recurring page-fault patterns to anticipate future memory demands without application-level hints. Implemented on NVIDIA GH200, FlashUVM delivers an average of 3.68$\\times$ the steady-state interconnect bandwidth of existing UVM-based systems and reduces time per output token by 44.4\\% on average across four MoE models compared with existing baselines while running inference engines.",
+    "developer": "Renjie Cai, Yanying Lin, ChengZhong Xu, Shutian Luo",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.DC"
+      },
+      {
+        "label": "第一作者",
+        "value": "Renjie Cai, Yanying Lin, ChengZhong Xu, Shutian Luo"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

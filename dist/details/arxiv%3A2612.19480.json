@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.19480",
+  "sourceItemId": "2612.19480",
+  "fetchedAt": "2026-12-23T03:40:30.037Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.19480",
+  "detail": {
+    "longDescription": "arXiv:2612.19480v2 Announce Type: replace-cross Abstract: The Rust programming language is increasingly popular for its static safety guarantees, which rely on strict aliasing rules. However, real-world Rust code frequently uses \"unsafe\" blocks and C/C++ foreign function interfaces (FFI) that can violate these rules and cause undefined behavior. While interpreters like Miri can detect such violations, their high overhead and limited FFI compatibility hinder testing in the multilanguage legacy systems where Rust is rapidly being adopted. We present BorrowSanitizer (BorSan), an LLVM-based sanitizer that detects Tree Borrows violations via native instrumentation. BorSan lowers minimal Rust type information into LLVM IR, inserts instrumentation to track pointer provenance, and prunes allocation metadata at runtime using hybrid deferred reference counting. In evaluations comparing BorSan with Miri, MiriLLI, and CapsLock, BorSan is 5.6$\\times$ faster than Miri in wall-clock time with 74% less memory$\\unicode{x2014}$reproducing 96% of the original Tree Borrows violations$\\unicode{x2014}$and over 2.1$\\times$ faster than CapsLock with 42% less memory, reproducing every Tree Borrows violation found by CapsLock and MiriLLI. On real-world code, BorSan uncovered 124 previously unreported instances of undefined behavior, including new cross-language Tree Borrows violations in Hurl, CXX, Bun, and AWS's LibCrypto bindings$\\unicode{x2014}$demonstrating that native instrumentation scales rich, allocation-level aliasing models to production systems.",
+    "developer": "Ian McCormack, Molly MacLaren, Rafayel Amirkhanyan, Ryan Hung, Shinhae Kim, Jonathan Aldrich, Joshua Sunshine",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.SE, cs.PL"
+      },
+      {
+        "label": "第一作者",
+        "value": "Ian McCormack, Molly MacLaren, Rafayel Amirkhanyan, Ryan Hung, Shinhae Kim, Jonathan Aldrich, Joshua Sunshine"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}
