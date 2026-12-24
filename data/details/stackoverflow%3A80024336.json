@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024336",
+  "sourceItemId": "80024336",
+  "sourceUrl": "https://stackoverflow.com/questions/80024336/why-does-my-linked-to-pages-content-load-under-the-app-jsx-content-on-the-same",
+  "detail": {
+    "longDescription": "I tried to make a React app in Vite for a friend that showcases his trainer activities and used Udemy to get started. The entry point to the app is in main.jsx where the root (id of a div in index.html) is rendered and the BrowserRouter component/tag which encloses the App component/tag tells the React application that it is now ready to be a multipage (multi web page) application. I want to make a multi web page application because some of the website's pages will be in English and some in French. After I made the reusable components Navbar , AppHeader , PersonalInfo , and Slider , I realized I would need the same components, only in French so I made AppHeaderF , PersonalInfoF , and SliderF ( Navbar doesn't need to be translated). The problem I am having is that the other component page I made of the homepage App.jsx (App.jsx represents my home page), Indexf.jsx, which is in French (Indexf.jsx is like App.jsx only in French), appears to render under my App.jsx page on the same page when I follow the link to the route path \"/francais\" in PersonalInfo.jsx (PersonalInfo.jsx is a component in App.jsx which renders as a part of the homepage, the other components make up the rest of the content). I want the Indexf.jsx component to render on its own page when I follow the link in PersonalInfo.jsx, not under the App.jsx, essentially repeating the homepage content on one page. I tried adding another indexf.html page with another root but apparently that is not the way to do it and it didn't work. I looked up information online and it said something about adding URLs in the code, I didn't really understand it. My code looks like it should work normally, it could be a slight detail that is causing my issue. I have included a screenshot of how my website renders for now on the homepage. I don't want it the way it is on the screenshot. I would appreciate any insight based on my code and screenshot into what my issue may be. main.jsx import { createRoot } from 'react-dom/client' import 'bootstrap/dist/css/bootstrap.min.css' import './index.css' import { BrowserRouter } from 'react-router-dom' import App from './App.jsx' createRoot(document.getElementById('root')).render( <BrowserRouter> <App /> </BrowserRouter> ); index.html <!doctype html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <title>nobodashisg</title> </head> <body> <div id=\"root\"></div> <script type=\"module\" src=\"/src/main.jsx\"></script> </body> </html> App.jsx import { Routes, Route } from 'react-router-dom' import Navbar from './Navbar.jsx' import AppHeader from './AppHeader.jsx' import PersonalInfo from './PersonalInfo.jsx' import Slider from './Slider.jsx' import Indexf from './pages/Indexf.jsx' const App = () => ( <div> <Navbar className=\"navbar\" /> <AppHeader className=\"app-header\" /> <PersonalInfo /> <Routes> <Route path=\"francais\" element={<Indexf />} /> </Routes> <Slider /> </div> ); export default App Indexf.jsx import { Routes, Route } from 'react-router-dom' import App from '../App.jsx' import Navbar from '../Navbar.jsx' import AppHeaderF from '../AppHeaderF.jsx' import PersonalInfoF from '../PersonalInfoF.jsx' import SliderF from '../SliderF.jsx' function Indexf() { return ( <> <Navbar className=\"navbar\" /> <AppHeaderF className=\"app-header\" /> <PersonalInfoF /> <Routes> <Route path=\"/\" element={<App />} /> </Routes> <SliderF /> </> ) } export default Indexf PersonalInfo.jsx import samirImage from './images/Samir.jpg' import { Link } from 'react-router-dom' function PersonalInfo() { return ( <div class=\"row\"> <div class=\"col-xs-12 col-sm-12 col-lg-12 col-xl-12\"> <Link className=\"frenchenglishv\" to=\"/francais\">Français</Link> <ul id=\"contactInfo\"> <li>Samir Ait Gherbi</li> <li>Master in Nobodashi</li> <li>514-604-8449</li> </ul> <img src={samirImage} alt=\"Samir Ait Gherbi\" class=\"img-fluid rounded-circle\" id=\"samirImage\" /> </div> </div> ) } export default PersonalInfo PersonalInfoF.jsx import samirImage from './images/Samir.jpg' import { Link } from 'react-router-dom' function PersonalInfoF() { return ( <div class=\"row\"> <div class=\"col-xs-12 col-sm-12 col-lg-12 col-xl-12\"> <Link className=\"frenchenglishv\" to=\"/\">English</Link> <ul id=\"contactInfo\"> <li>Samir Ait Gherbi</li> <li>Maître en Nobodashi</li> <li>514-604-8449</li> </ul> <img src={samirImage} alt=\"Samir Ait Gherbi\" class=\"img-fluid rounded-circle\" id=\"samirImage\" /> </div> </div> ) } export default PersonalInfoF",
+    "developer": "Aleks Uher",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "91"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

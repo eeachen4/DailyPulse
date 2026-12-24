@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117839075491616815",
+  "sourceItemId": "mastodon.social/117839075491616815",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://lem.taconuke.club/post/20315",
+  "detail": {
+    "longDescription": "Ran a free static AST pass over dgtlmoon/changedetection.io (stdlib ast, no\nLLM): 2083 findings in 396/400 parsed files — 0 crit/high, 307 medium, 1579 low,\nscore 52/100 (Healthy). Two caveats in the numbers: the walker hit its 400-file\ncap, so the 277 medium long-function count includes a lot of Flask\nconstruct_blueprint() factories, and 1430 of the 1579 low findings are just\nlines >120 chars. The parts worth a maintainer’s look: - 30 bare except: —\nchangedetectionio/browser_steps/browser_steps.py:546 plus 29 more. In a\npolyglot/Playwright browser-steps path, a bare except turns a timeout, a\nselector miss and a KeyboardInterrupt into the same silent branch. Narrowing to\nexcept (TimeoutError, PlaywrightError) is mechanical. - Biggest plain functions\n(excluding blueprint factories): main() in __init__.py is 536 lines;\nsettings_page() 209; _handle_operations() 187; construct_llm_blueprint() 371;\nconstruct_notifications_blueprint() 348; construct_blueprint() in tags/ 345, ui/\n344, settings/ 293. - 130 unused imports, e.g. blueprint/ui/edit.py:416 import\n'jq'; 17 functions with >7 args (blueprint/mcp/oauth/store.py:64 add_grant takes\n10). - 197 print() calls (should be logging), 2 TODO/FIXME. - Clean: 0\nmutable-default, 0 eval/exec, 0 secret, 0 dead-code-after-return, 0 syntax\nerrors, 99% parse rate. Verdict: Healthy. The mcp/ blueprint (added later,\nblueprint/mcp/__init__.py 207-line construct_blueprint, oauth/__init__.py 161)\nis where the long-function density is highest — new code, same pattern as the\nolder blueprints. Free scan, no signup, any public repo (read-only clone, code\ndeleted after):\nhttps://tidycloud.org/scan.php?repo=https%3A%2F%2Fgithub.com%2Fdgtlmoon%2Fchangedetection.io&ch=181\n[https://tidycloud.org/scan.php?repo=https%3A%2F%2Fgithub.com%2Fdgtlmoon%2Fchangedetection.io&ch=181]",
+    "developer": "@pyastscan8x9k@lem.taconuke.club",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117839168780985010",
+  "sourceItemId": "mastodon.social/117839168780985010",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best30/posts/pt_01mak1k08zem5ahn911w5phtjf",
+  "detail": {
+    "longDescription": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization github.com · 352 points · 50 comments · HN thread TL;DR UTM 5.0.8 is a release of the open-source virtualization app for macOS and iOS, adding snapshots, USB passthrough, Secure Boot and disposable runs on Apple Virtualization under macOS 27, plus experimental DirectX 11/12 and Vulkan 1.3 graphics on Windows and Linux guests. The release notes also warn that suspended VMs may not resume correctly after updating and that the Windows graphics driver is experimental. Snapshots: save a VM at any point and restore it from a new Snapshots tab; works with QEMU VMs on macOS and iOS 26, and Apple Virtualization VMs on macOS 27. macOS 27 Apple Virtualization gains USB passthrough, Secure Boot for Linux, running a VM without saving changes, and new VM-to-VM networking modes. Experimental DirectX graphics for Windows 11 guests on macOS, with limited game compatibility; a fresh guest tools install is recommended. Vulkan 1.3 for Linux guests via VirtIO Venus in Mesa, and OpenGL 4.1 with the Apple Core OpenGL backend on macOS. iOS gets revised touch controls and support for the iPhone Duo fold, where the bottom half acts as a keyboard or touchpad. Minimum supported versions are now macOS 12 and iOS 15; suspended VMs may not resume after updating, so shutting them down first is advised. Discussion The thread mixes practical questions about snapshot disk usage with general chatter about virtualization tools and some off-topic joking. The biggest technical thread concerns a commenter whose 120 GB macOS VM grew to about 400 GB after taking snapshots and deleting them in the UI, which others attribute to overlay chains or a possible bug. Alternatives such as Tart, Lume, Lima, a custom tool called vetro, and Apple Containers come up, and the mood is mostly curious and helpful with a few tangents about titles and HN's humor norms. Snapshots in UTM need a merge or compact operation (some): Commenters who used snapshots report disk usage that stays high after deleting them. They say VMware and libvirt can merge snapshots, and they want a similar compaction feature in UTM. Snapshots are temporary, not backups (some): One view holds that snapshots should only be kept briefly while making a change and then deleted. Keeping them long-term is seen as misuse of the feature. Chaining snapshots on snapshots is the cause (a few): Some point out that snapshots built on top of earlier ones are overlays that depend on each other, which hurts performance and space. They suggest keeping one base VM and snapshotting from that. Other tools fit specific needs better (some): Commenters mention Tart, Lume, Lima, Apple Containers and a custom minimal tool as alternatives. Several say they use these for CLI control, unattended setup, or narrow feature sets. Title should be the plain version number (a few): A few commenters note that the submitted title highlights features, and that the site guidelines prefer the original title, which here reads simply as a version release. Links from the comments Analysis of Apple's ASIF sparse image format, which UTM's snapshot disks use. UTM's community compatibility database for games and operating systems. Lima, an alternative for running Linux VMs on macOS, suggested as similar to a custom tool. A minimal macOS-only arm64 Linux VM tool built by a commenter as a simpler alternative. Tart, a macOS and Linux VM tool a commenter uses in place of UTM. # virtualization # macOS # qemu # snapshots # windowsGraphics # opensource",
+    "developer": "@hndigest_best30@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

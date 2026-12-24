@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.36030",
+  "sourceItemId": "2612.36030",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.36030",
+  "detail": {
+    "longDescription": "arXiv:2612.36030v1 Announce Type: new Abstract: Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history. A chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks in the current chunk and for the entire preceding chunk. While predicting masked tokens, the denoiser writes final-layer KV that all reader layers share when attending to distant chunks. These distant states can carry context from before the chunk that produced them. Both clean and noisy views traverse the backbone during training. Restricting clean attention to each chunk reduces the number of query-key pairs. The denoiser writes distant KV from randomly masked reference text during training, while generation reuses the KV computed just before each sampled block's final reveal. With the query, mask and other KV fixed, the upper bound on a head's response to replacing distant clean KV scales with the KV discrepancy and the attention mass on distant tokens. At a tight cache budget, SelfBlock retains more history and achieves lower held-out denoising loss, while the largest budgets favor BD3LM. These findings suggest that SelfBlock could make block diffusion more practical for long-context applications where cache memory limits how much prior text a model can retain.",
+    "developer": "Jiuxiang Gu, Wenzhuo Xu, Jing Shi, Jason Kuen",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.CL, cs.LG"
+      },
+      {
+        "label": "第一作者",
+        "value": "Jiuxiang Gu, Wenzhuo Xu, Jing Shi, Jason Kuen"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

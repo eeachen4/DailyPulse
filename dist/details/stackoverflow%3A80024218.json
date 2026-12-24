@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80024218",
   "sourceItemId": "80024218",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
   "sourceUrl": "https://stackoverflow.com/questions/80024218/how-do-i-create-a-commit-from-staged-files-using-luagit2-libgit2-bindings-for-l",
   "detail": {
     "longDescription": "I'm currently working on a REST API in Lua 5.3 that needs to perform some basic Git operations (init, add, commit, log, restore, etc.). One of the requirements is to use libgit2, so calling Git commands via os.execute() or io.popen() is not an option. I'm using libgit2/luagit2 and I've run into a problem while trying to implement commits. Creating a repository and staging files seems straightforward enough: local git = require(\"git2\") local repo = assert(git.Repository.open(\"/tmp/project\")) local index = assert(repo:index()) assert(index:add_bypath(\"README.md\")) assert(index:write()) Now I want to commit these changes. From what I understand, when using libgit2 directly in C, I would do something like this: git_oid tree_id; git_tree *tree; git_index_write_tree(&tree_id, index); git_tree_lookup(&tree, repo, &tree_id); Then pass the resulting tree to git_commit_create() along with the other arguments. The problem is that I can't find an equivalent of git_index_write_tree() in luagit2. I've checked both the documentation and the source code . There is an Index:read_tree() method, but apparently no Index:write_tree() . I've also looked at Tree.lookup(repo, id) , but that requires an existing tree OID, which is exactly what I'm trying to obtain. There's another thing I don't quite understand about Commit.create() . Looking at its implementation, it seems to require at least one parent commit: parents[0] = ${parent}; How am I supposed to create the very first commit in a newly initialized repository if there's no parent yet? I know I could modify the bindings myself, but before doing that I'd like to make sure I'm not missing something obvious. Is there a way to create a commit from the current index, including the initial commit, using the existing luagit2 API without writing additional C bindings? I've also opened an issue on GitHub regarding this.",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "110"
+        "value": "128"
       },
       {
         "label": "状态",

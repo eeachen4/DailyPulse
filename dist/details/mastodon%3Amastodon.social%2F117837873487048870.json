@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117837873487048870",
+  "sourceItemId": "mastodon.social/117837873487048870",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01majeqsk4en0ted9a6p8kf7vv",
+  "detail": {
+    "longDescription": "Firecracker vs. GVisor for AI Agent Sandboxes e2b.dev · 62 points · 32 comments · HN thread TL;DR E2B's article argues that Firecracker microVMs give AI agent sandboxes a full, separate Linux kernel, making them the better choice for agents that run Docker or unpredictable toolchains, while gVisor suits Kubernetes, hosts without KVM, and NVIDIA GPU workloads. It compares both runtimes on compatibility, attack surface, 2026 vulnerabilities, startup figures and provider adoption, and ends with a test showing that a background process survives E2B pause and resume. Firecracker gives each sandbox its own guest Linux kernel behind KVM hardware virtualization; gVisor's Sentry is a user-space Go reimplementation of 295 of 385 amd64 syscalls, with no guest kernel. gVisor runs without KVM (systrap works in VMs) and supports NVIDIA T4, A100, A10G, L4 and H100 through nvproxy; Firecracker GPU passthrough is only a developer preview in v1.19.0 and blocks snapshots while attached. Running Docker inside gVisor needs extra flags such as --net-raw and --allow-packet-socket-write, and ext4 block filesystems cannot be mounted inside; Firecracker runs Docker unmodified given the right guest kernel. Both runtimes had host-exposing vulnerabilities in 2026 (PwnEscape and CVE-2026-122192 for Firecracker; CVE-2026-96812 and a systrap/directfs chain for gVisor), and both projects shipped fixes. Firecracker's published 125 ms boot time excludes process start, configuration, networking and application startup, and the article recommends measuring time to first command output on each provider. Providers split: E2B, AWS Lambda, Fly.io and Vercel use Firecracker, while GKE Sandbox, Anthropic's code execution and OpenAI's higher-risk tasks use gVisor. Discussion The thread mostly debates which isolation technology suits multitenant agent sandboxes, with many commenters agreeing that Firecracker or other VM-based approaches are more isolated than gVisor and podman-style containers. Several replies come from people who build or sell sandboxes (AWS Nitro, E2B, Cloudflare-based tools, smolvm, Cloud Hypervisor projects), so the tone is technical and often promotional, though it stays fairly civil. A recurring side thread covers secret handling: commenters note that keeping API keys away from the agent matters as much as kernel isolation. Firecracker or VM isolation is the right choice for agents (most): Commenters argue that a separate guest kernel minimizes shared-kernel exposure, which containers lack. Several cite Firecracker's use in AWS Lambda and its security update pace as evidence. gVisor is used mainly because bare metal or nested KVM is unavailable (many): tptacek and others say gVisor is chosen out of necessity rather than as the best isolation, since Firecracker needs bare metal or nested virtualization, which is riskier. Cloud Hypervisor is more flexible than Firecracker (some): Users who need nested KVM, Windows guests, or broader virtio support prefer Cloud Hypervisor. Others reply that it shares much code with Firecracker and mainly differs in hardware support and update speed. gVisor works well for simple, fixed workloads (some): One commenter who tested many container runtimes on GitHub Actions found gVisor the least troublesome security-enhanced option, about 5% slower, though Kata was more complete for full Docker engines. Secret isolation matters more than kernel isolation (a few): Some argue the real risk is agents leaking or misusing credentials, so keeping secrets outside the sandbox through a proxy or control plane is the bigger concern. Podman and plain containers are too weak for untrusted code (a few): Commenters note that podman exposes the host kernel directly, so any local privilege escalation is a risk, though one user says a local coding agent is an acceptable use. Links from the comments tptacek's earlier Fly.io post comparing gVisor and Firecracker isolation Cloud Hypervisor project site, recommended as a flexible alternative smolvm, a libkrun-based microVM tool for local developer sandboxes Commenter's project exploring microVMs and gVisor for sandboxing agents # sandboxing # firecracker # gvisor # aiAgents # containerSecurity",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

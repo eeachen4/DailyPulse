@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117838698815035566",
+  "sourceItemId": "mastodon.social/117838698815035566",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best10/posts/pt_01majtr535e1y8818mv2rfcr73",
+  "detail": {
+    "longDescription": "Shellvetica eieio.games · 928 points · 129 comments · HN thread TL;DR Shellvetica is a Unix-like shell and text environment built entirely inside a TrueType/OpenType font file, with no JavaScript on the page. Typing commands such as ls, echo, cat, grep, ed and even python into the font produces their output as glyph substitutions, with state held in invisible glyphs and a virtual in-memory filesystem. The project by Nolen (eieio) was posted on Hacker News and drew 928 points and 129 comments. The font uses OpenType contextual alternate (calt) substitutions, about 45k invisible glyphs to store state, and up to 20 substitution passes, per the author. Chrome supports about 16k replacement rules; the author uses roughly 14k of them. Newlines must be typed as space followed by backslash, because a real Enter key breaks the single-line string the font rewrites. Supported features include redirection, exit codes, wildcards, variables, command substitution, arithmetic, and brace expansion, per the included man page. Files exist only in an in-memory virtual filesystem; the author chose not to use HarfBuzz WebAssembly hooks, calling that cheating. Commenters noted a companion project, Doom running in a font by cemiu, which uses only glyph substitution and colour glyphs. Discussion The thread is mostly delighted and amused, with many one-line reactions calling the project unhinged, insane or wonderful. The substantive part explains how it works: commenters dig into OpenType GSUB/calt rules, the difference between TrueType hinting bytecode and text shaping, and whether fonts are Turing complete. A large security subthread asks whether font shaping opens an attack surface, citing past font-parser CVEs and browser sandboxing, and some jokes about it. Several people report trying it in Chrome, Pages or LibreOffice and hitting the newline issue. Impressive, delightful and absurd; a joy to see (most): Most commenters react with admiration or laughter, calling it unhinged, a great achievement, or a fun diversion. Many simply ask for more, such as Doom in a font. Fonts can run logic via shaping, but it is not real scripting (many): Several explain that the work is done by OpenType calt/GSUB substitution rules acting as a finite state machine, not by code running in the font. Some note hinting bytecode is a separate mechanism. Font-based code is a real security risk (some): Some argue that fonts parsed by browsers and OS text stacks have a long CVE history, so executable font logic is worrying. Others reply that the font only changes display and that copy-paste still yields the underlying text, while sandboxing limits the damage. Security worry is overblown; the attack surface is limited (some): Replies argue the simulation has only in-memory files and no system calls, and that attackers already have easier tools. Attackers controlling the font could mislead visually, but that is not new. Practical limits and usability complaints (a few): Commenters note Enter breaks sessions, long sessions run out of memory in some editors, and Safari struggles. One dislikes the Courier-style look under a Helvetica-style name. Links from the comments llama.ttf, a font that runs an LLM via WebAssembly, mentioned as a related extreme example. A Doom-in-a-font project built with only glyph substitution and coloured glyphs, per a commenter. Write-up on the Addition Font, cited by the author as an inspiration. Fontemon write-up on building a state-machine game inside a font and whether fonts are Turing complete. Talk analysing CVE-2011-3402, a font-parsing vulnerability in Windows, cited in the security discussion. # fonts # shell # OpenType # retroComputing # security # webDev",
+    "developer": "@hndigest_best10@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "arxiv:2612.37100",
+  "sourceItemId": "2612.37100",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://arxiv.org/abs/2612.37100",
+  "detail": {
+    "longDescription": "arXiv:2612.37100v1 Announce Type: new Abstract: Developers increasingly write and maintain natural language descriptions of what they want and accept the code an LLM generates, much as developers stopped inspecting machine code once they trusted their compilers. In this scenario, the prompt becomes the main artifact of development, and tests should be judged by what they exercise of the prompt. Yet today, tests are often judged by how much of the generated code they execute, not by which behavior of the prompt they exercise. A traditional compiler preserves a map from source code to machine code, such as a line table, which makes coverage computation and debugging possible. An LLM provides no such map from the generated code back to the prompt. We thus study whether an LLM can provide this map itself directly while it generates the code: a prompt map from the generated code to the individual requirements in the prompt. With a prompt map, an ordinary test run can report which requirements the tests exercise. However, the value of such a map depends on whether it is faithful. We test this with mutation: we alter a requirement in the prompt and regenerate the code, and a test that detects the alteration should execute the code that the map attributes to that requirement. Across three models and two benchmarks, generating prompt maps does not significantly change pass@1, except for one model on one benchmark, where it improves. Tests that detect an altered requirement execute its mapped code in 89-92% of cases. Based on the maps, we find that coverage-guided testing increases prompt-level regression detection rates from 22.2% to 32.6% on HumanEval+ and from 16.7% to 18.2% on LiveCodeBench. For fault localization, identifying the altered prompt location requires inspecting, on average, only 1.93 lines on HumanEval+ and 3.94 lines on LiveCodeBench.",
+    "developer": "Tobias Kiecker, Cedric Richter, Lars Grunske",
+    "stats": [
+      {
+        "label": "作者",
+        "value": "1"
+      },
+      {
+        "label": "分类",
+        "value": "cs.SE"
+      },
+      {
+        "label": "第一作者",
+        "value": "Tobias Kiecker, Cedric Richter, Lars Grunske"
+      },
+      {
+        "label": "网站",
+        "value": "arXiv.org"
+      }
+    ]
+  }
+}

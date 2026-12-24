@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024447",
+  "sourceItemId": "80024447",
+  "sourceUrl": "https://stackoverflow.com/questions/80024447/instantiating-object-that-uses-pydantic-basemodel",
+  "detail": {
+    "longDescription": "I am trying to write a Python script that uses a local LLM to assign tags to images. I'm passing the following AnalysisResult object to the Ollama provider and it is responding in this format with the list of tags: from pydantic import BaseModel from typing import List class TagData(BaseModel): \"\"\" Information for a single tag assigned to an image during image analysis \"\"\" tag: str index: int confidence: float class AnalysisResult(BaseModel): \"\"\" Represents the tags assigned to an image when being analyzed by the vision model \"\"\" tags: List[TagData] This works fine. But now, I want to give the user the option to add additional TagData objects to the list in the event the LLM missed one. I'm trying to do this like this: to_add = input(\"Please indicate which tags to add by their index in a comma-separated list: \").split(',') to_add = [int(x) for x in to_add] for index in to_add: tag_data = TagData(tags[index], index, 1.0) result.tags.append(tag_data) print(f\"tags after adding: {result.tags}\") But this gives the following error: TypeError: BaseModel.__init__() takes 1 positional argument but 4 were given So, I tried adding an __init__ in the TagData itself: def __init__(self, tag: str, index: int, confidence: float): super().__init__() self.tag = tag self.index = index self.confidence = confidence But this gave the following error: pydantic_core._pydantic_core.ValidationError: 9 validation errors for AnalysisResult tags.0.tag Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.0.index Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.0.confidence Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.1.tag Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.1.index Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.1.confidence Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.2.tag Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.2.index Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing tags.2.confidence Field required [type=missing, input_value={}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/missing I've tried a number of other things, various combinations of the number of parameters, passing in a dictionary, using **kwargs in the __init__ , but nothing will work. I'm new to Python and Pydantic so am finding this a struggle.",
+    "developer": "MRichards",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "124"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

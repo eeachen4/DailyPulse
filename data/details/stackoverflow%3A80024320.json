@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024320",
+  "sourceItemId": "80024320",
+  "sourceUrl": "https://stackoverflow.com/questions/80024320/tesseract-js-7-how-to-improve-accuracy-on-phone-photos-of-business-cards-with-i",
+  "detail": {
+    "longDescription": "I'm building an offline-first PWA that reads business cards from phone camera photos and extracts the shop name, phone, city and address. Cards are in English, or English plus one of Hindi, Tamil, Bengali or Kannada. Plain English cards mostly work. Accuracy drops on cards with: Indian scripts, especially small or decorative text light text on a dark strip (e.g. gold on maroon) logos and pictures between the text blocks shadows or glare Tech stack React 19, Vite 8, vite-plugin-pwa 2 tesseract.js 7.0.0 in the browser, tesseract-core-simd-lstm , OEM 1 Default language data: eng , hin , tam , ben , kan Canvas 2D for image processing Tested on: [phone model, OS, browser version] Limitations Must work with no internet, so no cloud OCR Must run in a mobile browser, not a native app Limited memory: an offline speech model is used in the same app Extra downloads should stay small (language data is about 2-3 MB each) A card should take only a few seconds to read What I do now Fix EXIF rotation and shrink the photo to 2000 px on its longest side Convert to grayscale, scale to at most 1500 px wide, and even out local contrast using the mean and standard deviation around each pixel Invert areas that look like light text on a dark background Run OCR with PSM 6 (code below) For an Indian-language card, run it again with eng only If no phone number is found, retry with PSM 11 If the result looks like junk, try 90, 180 and 270 degrees import { createWorker } from \"tesseract.js\"; const worker = await createWorker(\"kan+eng\", 1, { workerPath, corePath }); await worker.setParameters({ tessedit_pageseg_mode: \"6\" }); const { data } = await worker.recognize(cleanedBlob, {}, { text: true, blocks: true }); I don't currently crop the card, correct its perspective, or detect text regions before OCR. Question For this kind of layout, how should I split the card into text regions before calling recognize() , so that each region gets a suitable page segmentation mode and a single language? Can this be done with Tesseract.js's own layout output, or does it need a separate text detection step in the browser?",
+    "developer": "Vishnupriya R",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-4"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "89"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117839090296055509",
+  "sourceItemId": "mastodon.social/117839090296055509",
+  "fetchedAt": "2026-12-24T03:47:14.993Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01mak0eekre7f9cfwtk9fq69bk",
+  "detail": {
+    "longDescription": "Deterministic GPU training and inference with integers instead of floats github.com · 25 points · 5 comments · HN thread TL;DR The author presents Nocklayer, a prototype that runs transformer inference and training entirely in Q16.16 fixed-point integer math, using Nock as the contract layer and hand-written SPIR-V shaders on the GPU. The README reports bit-identical SHA-256 hashes between CPU and GPU, and between Apple A18 Pro and NVIDIA Tesla T4, for Qwen2.5-0.5B inference and a 2-layer model trained on TinyShakespeare, with validation perplexity within about 1% of a Float64 reference. All 11 forward and backward operators (matmul, rmsnorm, softmax, rope, silu, gelu, add, mul, plus silu, softmax and rmsnorm backward) are written as pure-integer SPIR-V 1.3 kernels validated with spirv-val for Vulkan 1.2. Real-model inference on Qwen/Qwen2.5-0.5B-Instruct ran with 100% CPU and GPU SHA-256 parity across all steps, with 0 overflows and a residual-stream peak at 4.82% of INT32_MAX. Training uses int64 Q32.32 master weights in a pure-integer AdamW, with power-of-two gradient scaling to keep small gradients from underflowing Q16.16. On a 300-step TinyShakespeare run, the Q16.16 model reached validation perplexity 11.621 versus 11.766 for Float64, and the final trained weight hash matched across Apple and NVIDIA machines. Decode on the Apple A18 Pro GPU ran about 3.6x faster than its CPU path (966 ms/token vs 3,436 ms/token); the author notes that wrapping overflow, tables built in host float64, and untested AMD and Intel GPUs remain open caveats. Discussion The thread is short, with five comments, and is mostly speculative and curious rather than critical of the implementation. Commenters discuss whether determinism helps alignment research and model serving, and whether the imprecision of floating point is itself part of why models generalize. The mood is interested and exploratory, with little engagement with the specific benchmarks or the SPIR-V code. Determinism could help with alignment and reproducibility research (some): One commenter argues that without deterministic computation it is hard to study alignment problems, since results cannot be reproduced reliably. Another sees fixed-point and eliminating floating-point loss as opening new options for model architecture and serving infrastructure. Reduced precision may be part of what makes models useful (a few): One commenter suggests that the loss of precision helps models generalize and forget, so exact arithmetic might remove something valuable. A reply agrees in part but argues that better-targeted forgetting or regularization would be a more direct fix than relying on precision loss across the stack. Dithering noise may help training (a few): A commenter with signal-processing background notes that adding dither to the least significant bits is common in recursive filters to avoid limit cycles and local extrema, and suggests similar jitter might help LLM training too. # deterministicML # fixedPoint # GPU # Vulkan # SPIRV # machineLearning",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

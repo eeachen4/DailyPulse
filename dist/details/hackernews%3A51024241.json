@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51024241",
+  "sourceItemId": "51024241",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51024241",
+  "detail": {
+    "longDescription": "Played some time ago with parallel agent execution. And, obviously, started with worktrees, convenient way to work with a few instances of repository. I have already local git setup, so it was quite natural to use local worktrees. And agents put into a docker sandbox. Unfortunately, I didn&#x27;t realised the problem at that point :) After few days of tests, when 8 parallel processes run I noticed something is wrong. And reason is so stupid. Half of the million files were watched, and most of them node_modules. fseventsd ate 16 GB of memory, watchman read almost 1 TB. Put all worktrees in docker volume and problem gone. Did have such not too funny experiments? What kind off problem did you have, which can save time for others?",
+    "developer": "mmaksym",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "1"
+      }
+    ]
+  }
+}
