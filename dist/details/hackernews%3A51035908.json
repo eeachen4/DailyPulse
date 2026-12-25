@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51035908",
+  "sourceItemId": "51035908",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51035908",
+  "detail": {
+    "longDescription": "Hi HN, I had trouble building a workflow with Kotlin coroutines, where a large amount of data on a single machine goes through multiple processing stages. Each stage was usually I&#x2F;O-bound and had its own throughput optimizations. Observability was an issue for throughput, deadlocks, exceptions and cleanup. I wanted to combine three things: - Kotlin coroutines for lightweight concurrent execution - A DAG programming model for describing processing pipelines - Independent concurrency and batching configurations for individual processing stages. Existing solutions seemed either quite large or bare coroutines. So this hopefully closes the gap a little. Strom provides: - A small library with no dependencies other than Kotlin coroutines - DAG-based pipeline definitions consisting of stages and channels - A focus on high throughput instead of low latency - Channels are typed, provide backpressure using capacity and function as work queues - Structured concurrency and cancellation, with cleanup callbacks - Separate declaration and repeatable execution - Execution snapshots for inspecting pipeline state at any time - An optional Micrometer integration The artifacts are available on GitHub and Maven Central. The code is under MIT License. I&#x27;d particularly appreciate feedback on the API design, execution model and whether this abstraction is useful to other Kotlin developers. Cheers, Fabian",
+    "externalUrl": "https://github.com/strom-kt/strom",
+    "developer": "fafl",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "4"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

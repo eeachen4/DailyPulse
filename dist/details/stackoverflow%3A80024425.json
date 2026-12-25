@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80024425",
   "sourceItemId": "80024425",
+  "fetchedAt": "2026-12-25T03:26:30.672Z",
   "sourceUrl": "https://stackoverflow.com/questions/80024425/can-python-net-load-a-precompiled-netstandard2-1-assembly-using-a-clr-runtime-bu",
   "detail": {
     "longDescription": "I am investigating how to execute an existing C# class library targeting netstandard2.1 inside a Linux environment where Python is available but a system-wide .NET SDK/runtime is not available. I understand that .NET Standard is an API specification rather than a runtime, so the assembly needs a compatible CLR implementation. I have been looking at Python.NET: https://pythonnet.github.io/pythonnet/ Python.NET provides interoperability between CPython and the .NET CLR, but it does not implement the CLR itself. I also found the dotnetcore2 package on PyPI: https://pypi.org/project/dotnetcore2/ It packages the .NET Core 3.1.23 runtime. Since .NET Core 3.1 implements .NET Standard 2.1, and Python.NET supports CoreCLR 3.1 or later, I am interested in whether these components can work together. My intended execution flow would be: CPython | v Python.NET | v Bundled CoreCLR runtime | v Precompiled netstandard2.1 assembly My questions: Can Python.NET initialize CoreCLR directly from a runtime bundled inside a Python package such as dotnetcore2 ? How should dotnet_root and runtime_config be configured when the runtime is not installed system-wide? Can CoreCLR 3.1 load a precompiled netstandard2.1 assembly and its compatible dependencies through this approach? Is there a better way to bundle Mono or CoreCLR for this use case without requiring administrator permissions? I am not trying to execute a .NET Standard DLL as a standalone application. I understand that I need a runtime host. The objective is to load and invoke the existing library without changing its target framework. I would also appreciate knowing whether this is a viable approach only for precompiled assemblies or whether it can be extended to compile the original C# source project as well.",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "-2"
+        "value": "-3"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "122"
+        "value": "189"
       },
       {
         "label": "状态",
