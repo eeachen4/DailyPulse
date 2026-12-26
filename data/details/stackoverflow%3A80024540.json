@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80024540",
   "sourceItemId": "80024540",
+  "fetchedAt": "2026-12-26T03:24:28.718Z",
   "sourceUrl": "https://stackoverflow.com/questions/80024540/a-question-on-joining-to-strings-join-or-adding-to-them",
   "detail": {
     "longDescription": "The program below aims to take a string, for example '100000', and add commas where appropriate into a new string as I am aware strings are immutable (in our case, it should output '100,000'). When I try and \"join\" the characters to our 'new_string' it does not work for some reason, new_string.join(x) However adding to the new_string works as expected. Why does it behave differently? string = \"100000\" new_string = '' for i in range(len(string)): j = i+1 if (j % 3 == 0) and (j != len(string)): new_string.join(string[i:j] + ',') else: new_string.join(string[i:j]) print(new_string) # Empty, why? # However if we try it this way.. string = \"100000\" new_string = '' for i in range(len(string)): j = i+1 if (j % 3 == 0) and (j != len(string)): new_string += string[i:j] + ',' else: new_string += string[i:j] print(new_string) # This works. Why does string.join() output differently to string += x?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "202"
+        "value": "265"
       },
       {
         "label": "状态",

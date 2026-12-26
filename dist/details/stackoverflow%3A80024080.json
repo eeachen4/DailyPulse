@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024080",
+  "sourceItemId": "80024080",
+  "sourceUrl": "https://stackoverflow.com/questions/80024080/what-is-the-difference-between-link-prefetch-navigation-and-link-prefetch",
+  "detail": {
+    "longDescription": "In Next.js 16.5, <Link> introduced a new prefetch=\"navigation\" option to prefetch cached content that await navigation() would otherwise defer until click. I am trying to understand how prefetch=\"navigation\" differs from prefetch={true} in practice specifically, whether prefetch=\"navigation\" still respects uncached dynamic data boundaries while prefetch={true} prefetches the entire route payload, or if they behave identically for routes using cacheComponents: true . next.config.ts : import type { NextConfig } from 'next'; const nextConfig: NextConfig = { cacheComponents: true, }; export default nextConfig; app/page.tsx : import Link from 'next/link'; export default function HomePage() { return ( <main style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}> <Link href=\"/details\" prefetch=\"navigation\"> Go to Details (prefetch=\"navigation\") </Link> <Link href=\"/details\" prefetch={true}> Go to Details (prefetch=true) </Link> </main> ); } app/details/page.tsx : import { Suspense } from 'react'; import { navigation } from 'next/server'; async function DeferredCachedSection() { 'use cache'; await navigation(); return ( <p>Deferred cached section rendered at: {new Date().toISOString()}</p> ); } export default function DetailsPage() { return ( <main> <h1>Details Page</h1> <Suspense fallback={<p>Loading deferred section...</p>}> <DeferredCachedSection/> </Suspense> </main> ); } Running a production build ( next build && next start ), both links trigger background prefetch requests in the Network tab when visible in the viewport. Removing prefetch=\"navigation\" (using default <Link> ) defers DeferredCachedSection until the link is actually clicked. what is the exact behavioral difference between <Link prefetch=\"navigation\"> and <Link prefetch={true}> when the target route contains await navigation() and uncached dynamic segments? When should prefetch=\"navigation\" be preferred over prefetch={true} ? Versions: Next.js: 16.5.0 React: 19.3.1 Node.js: 20.19.6",
+    "developer": "Omprakash S",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "217"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}
