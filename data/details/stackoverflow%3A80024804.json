@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024804",
+  "sourceItemId": "80024804",
+  "sourceUrl": "https://stackoverflow.com/questions/80024804/modulenotfounderror-no-module-named-chardet",
+  "detail": {
+    "longDescription": "I get this error: ModuleNotFoundError: No module named 'chardet' On line this line: from pdfquery import PDFQuery In the project properties - external libraries I have: Pydev PYTHON PATH I have included: C:\\users\\myusername\\src\\pdfquery\\pdfquery C:\\users\\myusername\\AppData\\Local\\Programs\\GIMP\\lib\\python2.7\\site-packages\\pip\\_vendor\\chardet I checked python version: Python 3.15.3 (tags/v3.15.3:3c3c05e, Dec 8 2026, 12:38:11) [MSC v.1952 64 bit (AMD64)] on win32 I uninstalled and reinstalled pdfquery using pip3 I uninstalled and reinstalled chardet using pip3 It suggests adding 'C:\\Users\\myusername\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\Scripts to the path so I did that. No Joy. Here is chardet in piplist: >pip list Package Version Editable project location ------------------ ----------- --------------------------- cffi 2.1.1 chardet 7.8.0 PyDev version: 13.0.1.202502081502 LiClipse 12.0.1.202502081502 What else can I try? EDIT: I installed chardet by running pip through Python: python -m pip install chardet Successfully installed chardet-7.8.0 which led to this error: from pdfminer.psparser import PSLiteral ModuleNotFoundError: No module named 'pdfminer' So then: python -m pip install pdfminer Successfully installed pdfminer-20191125 pycryptodome-4.8.1 which led to this error: from pyquery import PyQuery ModuleNotFoundError: No module named 'pyquery'. Did you mean: 'pdfquery'? So then: python -m pip install pyquery Successfully installed cssselect-1.6.0 lxml-6.2.1 pyquery-2.1.0 which led to this error: import six ModuleNotFoundError: No module named 'six' So then: python -m pip install six Successfully installed six-1.17.0 from .pdftranslator import PDFQueryTranslator ImportError: attempted relative import with no known parent package So then I tried: python -m pip install PDFQueryTranslator ERROR: Could not find a version that satisfies the requirement PDFQueryTranslator (from versions: none) ERROR: No matching distribution found for PDFQueryTranslator python -m pip install pdftranslator ERROR: Could not find a version that satisfies the requirement pdftranslator (from versions: none) ERROR: No matching distribution found for pdftranslator Progress but not there yet.",
+    "developer": "Al Lelopath",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-3"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "57"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117853796331997598",
+  "sourceItemId": "mastodon.social/117853796331997598",
+  "fetchedAt": "2026-12-27T02:53:04.635Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01maspefazerb83k6vw1xqqcr5",
+  "detail": {
+    "longDescription": "Superintelligence 1: 72.9M SOTA frontier reasoning language model github.com · 122 points · 85 comments · HN thread TL;DR A single developer released Superintelligence 1, a 72.9M-parameter decoder-only transformer trained on 20B tokens, with code, data sources and weights on GitHub and Hugging Face. The project claims state-of-the-art results among sub-100M models and beats several much larger older models on GSM8K, MATH-500, ARC and other benchmarks, using single-answer scores and self-reported comparisons. The Hacker News thread is mostly skeptical of the name and the framing, with some interest in the architecture and small-model experiments. Superintelligence 1 (v1.1.0) has 72.9M parameters, 20 layers, d_model 512, and a 2048-token context, and is trained on 20B tokens in a two-phase curriculum. The model card claims it beats models up to 2,400x larger, including GPT-3 175B and LLaMA-1 13B, on GSM8K, with 18.95% single-try accuracy (23.58% with 8-try voting). On MATH-500 it reports 4.00% single-try and 7.20% maj@8; on ARC-Challenge 27.30%, SciQ 79.40%, HellaSwag 31.79%, WinoGrande 50.91% and PIQA 58.71%. Architecture features include Block Attention Residuals, sandwich RMSNorm, GQA with QK normalization, hybrid sliding-window and global attention, and the NorMuon optimizer. Post-training uses SFT on math, science and chat data with selectable reasoning effort (none, low, medium, high), followed by SAPO/GRPO-style reinforcement learning rounds. The repo provides training code, data loaders, GGUF builds and a vLLM plugin, and an lm-eval command to reproduce the benchmark numbers. Discussion The thread is largely skeptical and often sarcastic. Much of it is about the name \"Superintelligence\" being absurd and misleading, and about the framing: critics say the \"trained on 20B tokens\" claim omits the SFT and RL stages, that the comparisons use old and much weaker baselines (ignoring newer small models like Qwen 3 or SmolLM2 variants), and that GSM8K-style benchmarks may be overfit. Some commenters tested the model and found its output mostly incoherent, while others defended it as a fun, honest small-scale experiment that is useful for architecture research. A separate sub-thread debates Karpathy's idea of a small reasoning core paired with external memory, and whether words like \"reasoning\" are being used correctly. The name and claims are misleading or oversold (most): Many find \"Superintelligence\" and \"frontier\" absurd for a 73M model. They also say the first sentence hides that the 20B tokens cover only pretraining, and that benchmark comparisons against old models are cherry-picked. Small models are a valid experiment worth looking at (many): Several commenters say building tiny models helps test architectures cheaply and that the released code and data make it worth checking. They frame it as a fun project rather than a breakthrough. Outputs are nonsensical in practice (some): People who ran it report incoherent answers, slow CPU speed of about 2 tokens/s, and unrelated responses to simple prompts like 2+2 or asking how to make meth. Small reasoning core plus external memory is the likely direction (some): Commenters connect the model to Karpathy's reasoning-core idea, retrieval systems, and models with bolted-on memory. They argue separating facts from reasoning is promising, though some dispute the terminology. Benchmarks may be overfit or compressed (a few): Some suspect benchmaxxing, noting that GSM8K is grade-school arithmetic and that the model may have memorized benchmark-like data. The authors' comparisons are seen as unverified. Impressed by the solo effort (a few): A minority defends the developer as doing something hard alone and says the criticism is excessive for a hobby project. Links from the comments Karpathy on the Dwarkesh podcast discussing the small reasoning core idea. Link on LLM arithmetic and whether models have learned to do math. Similar deep-and-thin small reasoning model from PleIAs. Small reasoning model trained on a single CPU core, suggested as a combination. Inference-on-chip demo cited as an example of why small capable models matter. # smallLanguageModels # benchmarks # reasoningModels # opensource # machineLearning",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}
