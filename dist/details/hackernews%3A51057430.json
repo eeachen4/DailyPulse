@@ -2,12 +2,13 @@
   "schemaVersion": 2,
   "id": "hackernews:51057430",
   "sourceItemId": "51057430",
+  "fetchedAt": "2026-12-28T03:17:37.737Z",
   "sourceUrl": "https://news.ycombinator.com/item?id=51057430",
   "detail": {
     "longDescription": "Hello, I want to share a project I&#x27;ve been working on called Scuro, it&#x27;s a lightweight security-focused microVM engine for Linux and Scuro Desktop, an optional desktop client for Linux and Windows (WSL2). Today I&#x27;m releasing the first alpha, it includes CPU support with one additional step for building the GPU kernel (NVIDIA only). I developed it in private and started with fresh repos for the public release. Originally, this was going to be a tool I could use to help manage personal side projects in isolation, but as it became more complex, I figured I should see how far I could take it then share it as open source. The goal was to be able to run untrusted code locally inside a sandbox that had full access to my GPU, encrypted storage, secrets management, and secure routing. A good example is running a harness inside a secure sandbox on one machine, and serving the model from a separate secure sandbox on a different machine with secure routing between them over a local network. As it turns out, this is harder to accomplish than it seems on the surface, at least in a secure and reliable way. My initial idea to keep the project from getting too heavy was to stick to the Go standard library, no third party dependencies, rely heavily on trusted existing utilities like QEMU and SSH. The alpha includes hybrid post-quantum TLS on Scuro&#x27;s own channels, dual-signed images, and Landlock-sandboxed disk imports. The optional desktop client uses Wails. It requires the core Scuro engine to be installed. The Windows desktop client uses Scuro through WSL2. I don&#x27;t have a strong preference between using CLI, dashboards, desktop apps or using an agent, I jump between them all, so I wanted to have all of them available. The core focus was the CLI, dashboard, and MCP. Scuro supports JSON output to make everything machine readable, which made adding a lightweight desktop client later on much easier. Very little code needed to be added to the core engine to support the optional desktop client. I&#x27;ve created a companion website https:&#x2F;&#x2F;scuro.io with information about the design and functionality, please visit for more detailed technical explanations and guidance on usage. I focused on making the core functions like creating, booting, setting up SSH, copying files, and managing access extremely simple and fast. Using the native kernel and base image, it&#x27;s very easy to get up and running. You can import OCI containers, or import an existing VM disk and use it as-is, or have Scuro install its agent to enable more functionality. After a new release installation, a single upgrade command handles kernels, images, and existing VMs. There was significant effort purely focused on quality of life. There is a recipes section on the site to make building policy files easier and a projects feature for easily setting up routing between VMs. I&#x27;m very happy with the result of this effort and want to share a bit about how it was accomplished. I focused primarily on the scope, components, architecture, interfaces, and testing. I leveraged several provider and local models to support implementation, testing, hardening, and documentation. Here are some of the models used: Provider Models: Gemini Neon&#x2F;Hydrogen + Astra 6.3&#x2F;Sol 6.2 + Fable 5.2&#x2F;Opus 5.6 Local Models: Mistral 5 Nano + Qwen 3.8 Flash Next I&#x27;m going to continue working on this project indefinitely and hope others find it valuable enough for their tasks that they also want to contribute. I am limited to only Intel CPUs and consumer NVIDIA GPU hardware for testing, that is why the GPU features currently only support NVIDIA cards. I&#x27;m looking forward to seeing where this goes, and I&#x27;m hopeful it will allow more users to work securely at home without needing to spend as much time maintaining their own complex security tooling and workflows. Thanks for your time! Scuro.io: https:&#x2F;&#x2F;scuro.io Scuro: https:&#x2F;&#x2F;github.com&#x2F;frizzoot&#x2F;Scuro&#x2F; Scuro Desktop: https:&#x2F;&#x2F;github.com&#x2F;frizzoot&#x2F;Scuro-Desktop&#x2F;",
     "externalUrl": "https://github.com/frizzoot/Scuro",
     "developer": "frizzx",
-    "comments": 2,
+    "comments": 3,
     "stats": [
       {
         "label": "积分",
@@ -15,7 +16,7 @@
       },
       {
         "label": "评论",
-        "value": "2"
+        "value": "3"
       }
     ]
   }

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80024795",
   "sourceItemId": "80024795",
+  "fetchedAt": "2026-12-28T03:17:37.737Z",
   "sourceUrl": "https://stackoverflow.com/questions/80024795/phone-auth-sms-failing-with-503-from-identitytoolkit-sendverificationcode",
   "detail": {
     "longDescription": "I have a problem with Firebase Phone Auth: signInWithPhoneNumber fails with 503 from accounts:sendVerificationCode I'm using Firebase Phone Authentication for a long time, but since about December 24, 2026, SMS verification with has stopped working in my web app. It worked before that date without any code changes on the client side. Setup Firebase JS SDK 13.3.0 (modular API, loaded from gstatic.com ) Phone provider enabled in Authentication > Sign-in method SMS region policy (Identity Platform): Allow, Israel (IL) Region of the rest of the project: me-west1 Invisible RecaptchaVerifier created with window.auth and a div container const auth = getAuth(app); const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' }); const confirmation = await signInWithPhoneNumber(auth, '+972501234567', verifier); What happens The request to identitytoolkit.googleapis.com/v1/accounts:sendVerificationCode returns 503 (Service Unavailable) . The SDK then throws FirebaseError: Firebase: Error (auth/error-code:-39). The console also logs Failed to initialize reCAPTCHA Enterprise config. Triggering the reCAPTCHA v2 verification. before the 503. I'm not sure whether this is related. This is a copy of my chrome Console: index.html:5911 sendOtpCode error: FirebaseError: Firebase: Error (auth/too-many-requests). at createErrorInternal (assert.ts:171:7) at _fail (assert.ts:79:17) at _performFetchWithErrorHandling (index.ts:247:22) at async _verifyPhoneNumber (phone.ts:421:23) at async Object.signInWithPhoneNumber (phone.ts:146:5) at async Proxy.sendOtpCode (index.html:5894:46) sendOtpCode @ index.html:5911 index.html:5870 Failed to write log to Firestore: FirebaseError: Missing or insufficient permissions. (anonymous) @ index.html:5870 Promise.catch logErrorToFirestore @ index.html:5870 sendOtpCode @ index.html:5939 What I already checked Phone provider is enabled, and Israel is in the allowlist. Google Cloud Service Health shows no incident for Identity Platform in the relevant period. The same code path worked before Dec 24. Questions Is anyone else seeing sendVerificationCode 503 or auth/error-code:-39 since around Dec 24? Is there a known change in SMS sending or reCAPTCHA enforcement for Identity Platform that could explain this? Is there a configuration step I'm missing for the invisible verifier?",
@@ -10,7 +11,7 @@
     "stats": [
       {
         "label": "分数",
-        "value": "-4"
+        "value": "-5"
       },
       {
         "label": "回答",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "50"
+        "value": "92"
       },
       {
         "label": "状态",

@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80024770",
   "sourceItemId": "80024770",
+  "fetchedAt": "2026-12-28T03:17:37.737Z",
   "sourceUrl": "https://stackoverflow.com/questions/80024770/simple-python-script-to-scan-through-a-folder-defined-within-a-virtual-mapped-dr",
   "detail": {
     "longDescription": "I'm trying to write a Python script that would receive from the user the name of a folder that sits within a virtual mapped drive (say D:) and will pass this information to a function that scans the contents of the provided folder and prints on console, one by one, the names of the files found within that folder. This functionality is needed as part of an application (also written in Python) that presents to the user a menu with a variety of commands. My last attempt follows: import os import subprocess def list_files_via_dos(folder_path: str) -> None: \"\"\"Executes a DOS FOR loop via subprocess to print every file in the given folder.\"\"\" # Ensure the path is cleanly formatted for Windows normalized_path = os.path.normpath(folder_path.strip().strip('\"')) if not os.path.exists(normalized_path): print(f\"Error: The path '{normalized_path}' does not exist or the drive is not mapped.\") return # Construct the DOS command. # 'cmd /c' runs the command and terminates. # 'for %F in (\"path\\*\") do @echo %~nxF' loops over files (ignoring directories by default) # and prints only the filename and extension (%~nxF). dos_command = f'for %F in (\"{normalized_path}\\\\*\") do @echo %~nxF' try: subprocess.run( [\"cmd.exe\", \"/d\", dos_command], check=True, text=True ) except subprocess.CalledProcessError as e: print(f\"Command execution failed with return code {e.returncode}\") if __name__ == \"__main__\": # Example input: Z:\\Projects\\Logs user_folder = input(\"Enter the full path of the folder on the mapped drive (e.g., Z:\\\\FolderName): \") list_files_via_dos(user_folder) When running the program and entering d:\\Test_Dir\\ I get the following: D:\\>py MyAlbums\\Test_Include_File-3.py Enter the full path of the folder on the mapped drive (e.g., Z:\\FolderName): d:\\Test_Folder\\* Error: The path 'd:\\Test_Folder\\*' does not exist or the drive is not mapped. What am I doing wrong?",
     "developer": "FDavidov",
-    "comments": 2,
+    "comments": 3,
     "stats": [
       {
         "label": "分数",
@@ -14,11 +15,11 @@
       },
       {
         "label": "回答",
-        "value": "2"
+        "value": "3"
       },
       {
         "label": "浏览",
-        "value": "157"
+        "value": "260"
       },
       {
         "label": "状态",

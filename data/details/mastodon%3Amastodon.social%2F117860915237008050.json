@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117860915237008050",
+  "sourceItemId": "mastodon.social/117860915237008050",
+  "fetchedAt": "2026-12-28T03:17:37.737Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01mawy1f8qe12v5v9jz2ef7z48",
+  "detail": {
+    "longDescription": "Everything Wrong With Anubis('s default configuration) hackerdude.tech · 28 points · 4 comments · HN thread TL;DR A blog post argues that Anubis, the self-hosted proof-of-work bot shield used by many open source projects, does little to stop scrapers in its default configuration. The author says it mostly burdens legitimate users, is trivial for dedicated scrapers to solve, and does not rate-limit, though it can work when configured with higher difficulty. Commenters mostly defend Anubis as a tool that enables rate limiting rather than replacing it. Anubis's default challenge only triggers for user agents containing Mozilla, so scrapers using curl, wget, requests or Node fetch are not challenged by default. The proof-of-work challenge is said to be solved by modern scrapers at difficulty up to 53 (default is 4), and a single GPU could solve default challenges in under a second. Anubis issues a challenge once per session and does not implement rate limits, so after the challenge a scraper can keep the same throughput. Using data from Konstantin Ryabitsev at kernel.org , scrapers got past difficulty 4 and 5, while difficulty 6 takes average devices 10 to 40 seconds and stopped the scrapers. The author shows a short Python script and a Selenium script that pass the default challenge, and says the official Anubis site itself is challenged regardless of heuristics. The author questions why scrapers use browser-based approaches and give up after 30 seconds rather than pulling git repositories directly. Discussion The thread is short and split between defenders and critics of the article's tone. The top comment argues that Anubis was never meant to be a rate limiter but a cheap way to make existing rate limits work against botnets that rotate cookies and fake browser user agents. Another commenter adds that scrapers use many residential proxies, each making few requests, so per-IP rate limiting fails. A third commenter objects to the author's condescending style and explains that the Mozilla user-agent rule exists to catch bots that spoof generic browser strings, not to target Firefox. The mood is critical of the article's tone, with the technical points mostly accepted as partly valid. Anubis is a helper for rate limiting, not a rate limiter (many): Commenters say Anubis makes existing rate limits work by making cookies and tokens costly to replace. Botnets can clear cookies and fake user agents, so Anubis adds friction on top of rate limiting that operators already run. Distributed residential scraping defeats per-IP rate limits (some): One commenter explains that scrapers spread requests across thousands of residential IPs, each under the limit, so the server is overloaded in parallel. Throttling initial connections is seen as a way to limit simultaneous expensive requests, with rate limiting still needed afterward. Article's tone is condescending and unhelpful (some): One commenter finds the author's 'smarter than you' style tiring. The commenter also says the Mozilla user-agent rule targets bots that spoof generic user agents, not Firefox users. Difficulty 6 is the practical threshold reported (a few): One commenter cites the kernel.org data: scrapers got past difficulties 4 and 5, while difficulty 6 takes average devices 10 to 40 seconds. This supports the article's claim that higher difficulty works in practice. # Anubis # webScraping # botMitigation # rateLimiting # selfHosted",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

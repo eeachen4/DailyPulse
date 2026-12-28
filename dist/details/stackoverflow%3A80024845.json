@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024845",
+  "sourceItemId": "80024845",
+  "sourceUrl": "https://stackoverflow.com/questions/80024845/error-when-trying-to-play-video-with-tkvideoplayer",
+  "detail": {
+    "longDescription": "I've been playing around with the different ways to play a video in python - tkvideoplayer, opencv, pythonvlc, etc. - and the only one I can't get working is tkvideoplayer - it keeps giving me an error message. I've verified the video file I'm trying to play is fine - if I open it in VLC it plays with no problem. Here's my code: import tkinter as tk from tkVideoPlayer import TkinterVideo #*********************************** # User hit space while video playing #*********************************** def control_playback(video): print(\"In control_playback...\") if video.is_paused(): video.play() else: video.pause() #*********************************** # Main program #*********************************** if __name__ == \"__main__\": # Video entry selected - play it vid_window = tk.Tk() vid_window.resizable(False, False) vid_window.overrideredirect(True) vid_window.geometry(\"320x170\") vid_window.bind('<Escape>', lambda e: vid_window.destroy()) # Create our custom title bar vid_title_bar = tk.Frame(vid_window, bg='gray', relief='raised', bd=2) vid_title_bar.pack(fill=tk.X) vid_title_label = tk.Label(vid_title_bar, text=\"Space to pause/resume, ESC to exit\", bg='gray', fg='white') vid_title_label.pack(side=tk.LEFT, padx=10) video = TkinterVideo(master=vid_window, scaled=True, consistant_frame_rate=False) #video = TkinterVideo(vid_window, True) vid_window.bind('<space>', lambda e: control_playback(video)) vid_window.focus_set() video.pack(expand=True, fill=\"both\") video.load(\"video_20261211083805.mp4\") video.play() vid_window.mainloop() Here are the versions of the various bits that I have installed: python - 3.13.1 av - 19.1.0 tkvideoplayer - 3.0 ffmpeg - 1.4 And here's the error message I'm getting: Error: Exception in thread Thread-1 (_load): Traceback (most recent call last): File \"C:\\Users\\johnmcd\\AppData\\Roaming\\Python\\Python313\\site-packages\\tkVideoPlayer\\tkvideoplayer.py\", line 118, in _load self._video_info[\"framerate\"] = int(stream.average_rate) ~~~^^^^^^^^^^^^^^^^^^^^^ TypeError: int() argument must be a string, a bytes-like object or a real number, not 'av.rational.AVRational' During handling of the above exception, another exception occurred: Traceback (most recent call last): File \"C:\\Python313\\Lib\\threading.py\", line 1041, in _bootstrap_inner self.run() ~~~~~~~~^^ File \"C:\\Python313\\Lib\\threading.py\", line 992, in run self._target(*self._args, **self._kwargs) ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File \"C:\\Users\\johnmcd\\AppData\\Roaming\\Python\\Python313\\site-packages\\tkVideoPlayer\\tkvideoplayer.py\", line 121, in _load raise TypeError(\"Not a video file\") TypeError: Not a video file Any suggestion? I'm leaning towards a package version mismatch version, but I can't seem to find a definitive answer on what versions I should be using.",
+    "developer": "John",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "125"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}
