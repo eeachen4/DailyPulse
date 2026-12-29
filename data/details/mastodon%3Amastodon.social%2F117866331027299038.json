@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117866331027299038",
+  "sourceItemId": "mastodon.social/117866331027299038",
+  "fetchedAt": "2026-12-29T04:57:19.204Z",
+  "sourceUrl": "https://hachyderm.io/@undolog/117866330983297104",
+  "detail": {
+    "longDescription": "My sort gave San Marino one dot on the server, and the dot next to it in Firefox. Same code, same map 🧮\n\nThe map is Mantine Dot Map, a component I just released for React. The dots are plain SVG, drawn on the server and then again in the browser, and the two have to match: when an attribute differs, React keeps the server's and never patches it. In production it doesn't even warn you.\n\nA country that no dot falls on takes the nearest one, and San Marino is exactly as far from two. For a tie like that, my comparator returned 1 whichever way round the pair came. That leaves the order to the engine's own sort, and Node and Firefox don't sort the same way inside. Neither was wrong. My comparator was.\n\nI compared 448 grids: 190 came out different between Node and Firefox. Now a tie goes to the dot with the lower index, and all 448 are identical in Node, Chromium, WebKit and Firefox. It was fixed before 1.0.0, so no release ever had it.\n\nIf you sort by distance, decide what happens to a tie, and check it outside Node too. Tests that run only there can't see this one.\n\nThe land is Natural Earth, public domain, stored at half a degree a cell. The tutorial shows how to set it up:\n\nhttps://www.youtube.com/watch?v=fiFuft4PUhE\n\n#Mantine #React #JavaScript #SVG #WebDev",
+    "developer": "@undolog@hachyderm.io",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "0"
+      },
+      {
+        "label": "网站",
+        "value": "Hachyderm.io"
+      }
+    ]
+  }
+}

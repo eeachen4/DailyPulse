@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024962",
+  "sourceItemId": "80024962",
+  "sourceUrl": "https://stackoverflow.com/questions/80024962/ptautogui-pixel-seems-to-think-its-taking-in-3-arguments",
+  "detail": {
+    "longDescription": "I'm trying to make a bot that can beat minesweeper, but a version I don't have direct control over besides the mouse, so I need to use the pixel function to know what each number is. I currently have the following code: import pyautogui as pag import time def clearTile(n): x, y = (leftSide+rightStep*(n%(length+1)), topSide+downStep*(n//(height+1))) pag.click(x, y) print(x, y) grid[n] = pag.pixel(x, y) length, height = (16, 16) mines = 40 leftSide, topSide = (558, 244) rightStep, downStep = ((1366-558)/15, (1052-244)/15) pag.click(2000, 5) grid = [] for yfbtf in range(height): for ygtfbht in range(length): grid.append(\"#\") grid.append(\"|\") clearTile(length+2) print(grid[length+2]) But whenever I run it, I get this on the console: 611.8666666666667 297.8666666666667 Traceback (most recent call last): File \"C:/Users/[name]/Downloads/Python/Minesweeper plus solver.py\", line 24, in <module> clearTile(length+2) File \"C:/Users/[name]/Downloads/Python/Minesweeper plus solver.py\", line 8, in clearTile grid[n] = pag.pixel(x, y) File \"C:\\Users\\[name]\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\pyscreeze\\__init__.py\", line 757, in pixel color = windll.gdi32.GetPixel(hdc, x, y) ctypes.ArgumentError: argument 2: TypeError: Don't know how to convert parameter 2 I have read the error message, and I think it thinks I'm giving it 3 arguments, even though I've printed them and it's clearly only 2, so have no idea how I'd fix the issue with that in mind.",
+    "developer": "5anz",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-6"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "235"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024925",
+  "sourceItemId": "80024925",
+  "sourceUrl": "https://stackoverflow.com/questions/80024925/typeerror-list-indices-must-be-integers-or-slices-not-systemrandom",
+  "detail": {
+    "longDescription": "Soy nuevo en este foro y también en programación. Estoy haciendo un sistema de generación procedural simple pero tengo un problema y es que me da este error al utilizar random.randint al utilizarlo en fila y col (columna): Traceback (most recent call last): File \"main.py\", line 16, in <module> hola.mundo(pantalla) ~~~~~~~~~~^^^^^^^^^^ File \"hola.py\", line 27, in mundo fila = random.randint(tam) TypeError: Random.randint() missing 1 required positional argument: 'b' Y este es mi codigo: import pygame import random def mundo(pantalla): cantidad = random.randint(0, 7) colocados = 0 intentos = 0 tam_pixel = 5 tam_matriz = 1920 // tam_pixel tam_x = 1920 tam_y = 1080 matriz = [] tam = len(matriz) for fila in range(tam_matriz): matriz.append([0] * tam_matriz) while colocados < cantidad and intentos < cantidad * 10: fila = random.randint(tam) #AQUI--- col = random.randint(tam) for fila in range(tam): for col in range(fila): if matriz[fila][col] != 0: continue else: if matriz[fila][col] == 0: matriz[fila][col] = 1 colocados += 1 return matriz intentos += 1 #DIBUJADO--- if matriz[fila][col] != 0: pygame.draw.rect( pantalla, (100, 100, 100), (tam_x, tam_y, tam_pixel , tam_pixel)) print(\"funciona\") Intente utilizar SystemRandom pero me da error en el dibujado, mas específicamente en if matriz[fila][col] != 0: . Agradecería mucho que alguien pueda ayudarme, ya que soy nuevo en programación, hace unos 6 meses que empeze a programar así que no se mucho.",
+    "developer": "Cobayotizi",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-6"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "136"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

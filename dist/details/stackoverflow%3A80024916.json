@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80024916",
+  "sourceItemId": "80024916",
+  "sourceUrl": "https://stackoverflow.com/questions/80024916/why-does-milvus-lite-raise-modulenotfounderror-for-pkg-resources-even-though-set",
+  "detail": {
+    "longDescription": "I am trying to use Milvus Lite with PyMilvus so that I can run a local vector database without setting up a separate Milvus server. My environment is: Python: 3.11 PyMilvus: 2.6.x setuptools: 82.0.1 I installed PyMilvus with the Milvus Lite dependency using pip. python -m pip install \"pymilvus[milvus_lite]\" The installation completes successfully. However, creating a MilvusClient instance with a local database file fails immediately. from pymilvus import MilvusClient client = MilvusClient(uri=\"test.db\") I get the following traceback: File \".../milvus_lite/__init__.py\", line 15, in <module> from pkg_resources import DistributionNotFound, get_distribution ModuleNotFoundError: No module named 'pkg_resources' I checked whether setuptools was installed in the current Python environment. python -m pip show setuptools The installed version is: Name: setuptools Version: 82.0.1 Looking at the traceback, the exception seems to originate from the initialization code inside the milvus_lite package. from pkg_resources import DistributionNotFound, get_distribution My application does not import pkg_resources directly. The error occurs before I create a collection or insert any vectors. I noticed that pkg_resources has been deprecated, but I am unsure how this affects compatibility between Milvus Lite and newer versions of setuptools . I would prefer to resolve this through dependency configuration so that the same setup can be reproduced in a fresh virtual environment without manually modifying files inside site-packages . Which versions of Milvus Lite and setuptools are compatible with Python 3.11, and how can I initialize a local Milvus database without encountering this import error?",
+    "developer": "Civic Fiction",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-1"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "108"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}
