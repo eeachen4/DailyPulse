@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117871129840606825",
+  "sourceItemId": "mastodon.social/117871129840606825",
+  "fetchedAt": "2026-12-30T03:48:12.728Z",
+  "sourceUrl": "https://infosec.exchange/@hasamba/117871129658342924",
+  "detail": {
+    "longDescription": "---------------- 🎯 AI: Claude Code workflows for larger tasks =================== Addy Osmani describes 12 practices for assigning larger coding tasks to Claude Code while keeping verification and review in the workflow. The examples focus on the desktop app and cloud sessions, with terminal alternatives where applicable. The reported results are examples from the article, not independently verified benchmarks. Verification Passing tests do not establish that an application starts. The article suggests giving Claude a session to learn the startup command, dependencies and a basic test, then recording the process as a skill. That may take several iterations when a project needs a database, token or nonstandard command. The generated skill should be reviewed before it is committed because future sessions, including cloud sessions, can use it. After startup is documented, /verify can check changes against the running application. On desktop, the Browser pane can also be used to inspect the app. The article places this alongside end-to-end tests, property tests and adversarial review, rather than treating a passing suite as complete evidence. Task design For larger assignments, the suggested prompt specifies the outcome, constraints and a measurable check rather than a fixed sequence of steps. In one reported example, a CSV export of 20,000 readings went from about 3.2 seconds to about 40 milliseconds while preserving the output for the comparison performed. The article later notes that this comparison used one data set, so it should not be read as comprehensive equivalence testing. Another example starts with 12 crash reports. Claude reportedly traced 11 to two root causes, reproduced and fixed both, and added tests. It could not interpret the remaining report and identified access it would need for recurring work. Review and automation A fresh subagent can challenge an initial analysis by running the code and attempting to disprove each finding. The article reserves this more expensive pattern for critical code. A Stop hook can run tests before a turn ends, but conflicting instructions can produce a loop. The author also notes an override after eight consecutive blocks, with the counter reset when Claude uses a tool. Repeated corrections can be captured in CLAUDE.md; longer procedures can become skills. For auto mode, the article distinguishes soft_deny from non-overridable hard_deny rules. It also says file-edit restrictions need a separate permissions deny rule because edits inside a project may be approved without consulting the soft rule. Operational limits Scheduled cloud tasks can produce draft pull requests, but run under the user's GitHub identity and include connectors by default. Scheduled tasks are described as a research preview. For local /ship usage, the article warns that uncommitted changes can be included and that secret checks cover file names, not contents. It also says /ship is not available in cloud sessions. Before review, the proposed prompt asks Claude to identify changes that are hard to undo, checks performed, omissions and decisions. That report remains the agent's own account; the article recommends repeating at least one check independently. 🔹 ClaudeCode # SoftwareTesting # GitHub # tool 🔗 Source: https:// x.com/addyosmani/status/213672 3307953262903?WB=kDRhtfRGFDjvYBaChEE&s=09",
+    "developer": "@hasamba@infosec.exchange",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      }
+    ]
+  }
+}

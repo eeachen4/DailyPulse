@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025232",
+  "sourceItemId": "80025232",
+  "sourceUrl": "https://stackoverflow.com/questions/80025232/running-raspberry-pi-24-7",
+  "detail": {
+    "longDescription": "Following the title above, I've created a python program which supposedly runs 24/7 on the Raspberry Pi. The watch dog is activated incase the Raspberry Pi become unresponsive. This is the Main Loop of the program # ----------------------------- # MAIN LOOP # ----------------------------- print(\"📡 Attendance System Ready\") last_uid = None last_email_check = 0 last_scan_time = 0 reconnect_delay = 2000 def check_nfc(): global last_uid, last_scan_time, last_email_check, ser, pn532 try: # ----------------------------- # CHECK SYSTEM MODE # ----------------------------- active = is_active_time() if active: print(\"⚡ ACTIVE MODE\") nfc_timeout = 0.1 email_interval = ACTIVE_EMAIL_INTERVAL else: print(\"💤 IDLE MODE\") nfc_timeout = 1.0 email_interval = IDLE_EMAIL_INTERVAL # ----------------------------- # NFC DETECTION # ----------------------------- uid = pn532.read_passive_target(timeout=nfc_timeout) if uid: uid_str = bytes(uid) if uid_str != last_uid: uid_text = \"-\".join( f\"{b:02X}\" for b in uid ) name = UID_TO_NAME.get(uid_text) if name: update_display(name, uid_text) print( f\"👤 Welcome {name}\" ) log_attendance(uid) root.after(3000, reset_display) else: update_display(\"Unknown\", uid_text) print( f\"❌ Unknown UID: {uid_text}\" ) time.sleep(3) reset_display() last_uid = uid_str # Prevent multiple immediate taps time.sleep(2) else: last_uid = None # ----------------------------- # EMAIL CHECK CONTROL # ----------------------------- current_time = time.time() if current_time - last_email_check >= email_interval: daily_email_check() last_email_check = current_time time.sleep(0.1) except Exception as e: print(f\"Error: {e}\") time.sleep(0.5) try: ser.close() except: pass time.sleep(2) try: ser = serial.Serial(\"/dev/serial0\", baudrate=115200, timeout=1) pn532 = PN532_UART(ser, debug=False) pn532.SAM_configuration() print(\"PN532 reconnected\") except Exception as e: print( f\"Reconnect failed: {e}\") finally: #Retry after a delay root.after(2000, check_nfc) This is the check mode section # ---------------------------------------------- # MANAGEMENT SYSTEM # ---------------------------------------------- ACTIVE_EMAIL_INTERVAL = 300 #5 minutes IDLE_EMAIL_INTERVAL = 3600 #1 hour After leaving the raspberry pi with the program activates for one whole day, the raspberry pi becomes unresponsive. Can't be connected even through SSH. Supposedly, the Raspberry Pi can run 24/7 with no problem. Can someone help me with this?",
+    "developer": "Wan Ammar",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "33"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

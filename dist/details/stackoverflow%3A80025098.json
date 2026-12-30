@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025098",
+  "sourceItemId": "80025098",
+  "sourceUrl": "https://stackoverflow.com/questions/80025098/python-debugging-with-pdb-into-imported-class",
+  "detail": {
+    "longDescription": "I have some minor experience on python but only on a single module (script). I would like to gain some more experience in splitting code into other files and importing them. But I am not able to debug the code in the imported file. My simple example: #!/usr/bin/python3 import pdb import sys import argparse import os import datetime as dt v_std_DIRNAME=os.path.dirname(__file__) v_std_BASENAME=os.path.basename(__file__) import av_logini v_obj_INI = av_logini.LOGini() v_fn_INIFILE=os.path.expanduser(v_std_DIRNAME + \"/av_logfile.ini\") av_return = v_obj_INI.iniread(v_fn_INIFILE) print(av_return) and #!/usr/bin/python3 # coding: utf-8 class LOGini: \"\"\" configuration file list of logfiles and other definitions \"\"\" instance_count = 0 # Class-level attribute def __init__(self): self.inifile = \"xxx\" LOGini.instance_count += 1 def iniread(self, inifile): import configparser global v_fn_REGEX, v_loc_tgram_CHATID v_obj_INI = configparser.ConfigParser() v_obj_INI.read_file(open(inifile)) print (vars(v_obj_INI)) return v_obj_INI if __name__ == \"__main__\": import sys import logging import os import stat import configparser Now I started the file with python3 -m pdb av_logfile.py By using pdb debugging commands I traced down to line 12 py_logfile/av_logfile.py(2)<module>() -> import pdb (Pdb) n > py_logfile/av_logfile.py(3)<module>() -> import sys (Pdb) > py_logfile/av_logfile.py(4)<module>() -> import argparse (Pdb) > py_logfile/av_logfile.py(6)<module>() -> import os (Pdb) > py_logfile/av_logfile.py(7)<module>() -> import datetime as dt (Pdb) > py_logfile/av_logfile.py(9)<module>() -> v_std_DIRNAME=os.path.dirname(__file__) (Pdb) > py_logfile/av_logfile.py(10)<module>() -> v_std_BASENAME=os.path.basename(__file__) (Pdb) > py_logfile/av_logfile.py(12)<module>() -> import av_logini (Pdb) > py_logfile/av_logfile.py(13)<module>() -> v_obj_INI = av_logini.LOGini() By this example I learned, I have to load the class first: how to make a breakpoint on class member function of python？ So after processing the line I tried to set a breakpoint but I get: (Pdb) b v_obj_INI.iniread End of file In addition, I tried to run in to the method by using the step command of pdb but did not see any statements from the method. How can I debug the defined method? Update: I have appended the file with the class for some more statements in the function (see above). But still I can not debug the single statements: python3 -m pdb ./av_logfile.py --verbose 5 > py_logfile/av_logfile.py(2)<module>() -> import pdb (Pdb) n > py_logfile/av_logfile.py(3)<module>() -> import sys (Pdb) > /py_logfile/av_logfile.py(4)<module>() -> import argparse (Pdb) > py_logfile/av_logfile.py(6)<module>() -> import os (Pdb) > py_logfile/av_logfile.py(7)<module>() -> import datetime as dt (Pdb) > py_logfile/av_logfile.py(11)<module>() -> v_std_DIRNAME=os.path.dirname(__file__) (Pdb) > py_logfile/av_logfile.py(12)<module>() -> v_std_BASENAME=os.path.basename(__file__) (Pdb) > py_logfile/av_logfile.py(14)<module>() -> import av_logini (Pdb) > /home/avadmin/scripts/py_logfile/av_logfile.py(15)<module>() -> v_obj = av_logini.LOGini() (Pdb) b av_logini.LOGini.iniread End of file (Pdb) But even if I step into the method I get: (Pdb) n > py_logfile/av_logfile.py(16)<module>() -> v_fn_INIFILE=os.path.expanduser(v_std_DIRNAME + \"/av_logfile.ini\") (Pdb) > py_logfile/av_logfile.py(17)<module>() -> av_obj_INI = v_obj.iniread(v_fn_INIFILE) (Pdb) s --Call-- > py_logfile/av_logini.py(14)iniread() (Pdb) > py_logfile/av_logini.py(15)iniread() (Pdb) So I can see line 14 and 15 of the method are processed, but the statement is not shown.",
+    "developer": "averlon",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "2"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "128"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

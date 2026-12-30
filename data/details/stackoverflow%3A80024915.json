@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80024915",
   "sourceItemId": "80024915",
+  "fetchedAt": "2026-12-30T03:48:12.728Z",
   "sourceUrl": "https://stackoverflow.com/questions/80024915/why-does-milvusclient-search-iterator-fail-with-vector-binary-when-using-a-bin",
   "detail": {
     "longDescription": "I am using Milvus 2.6.6 to store 2,048-dimensional binary vectors and perform similarity searches using the JACCARD metric. I want to retrieve search results in batches using MilvusClient.search_iterator() instead of requesting all the results in a single search. Creating the collection, building the index and inserting the binary vectors all succeed. However, when I try to iterate over the search results, Milvus raises an unsupported data type error. Here is a simplified example: import numpy as np from pymilvus import MilvusClient, DataType client = MilvusClient(uri=\"http://localhost:19530\") name = \"binary_search_test\" dim = 2048 schema = client.create_schema(auto_id=False) schema.add_field( field_name=\"id\", datatype=DataType.INT64, is_primary=True, ) schema.add_field( field_name=\"vector\", datatype=DataType.BINARY_VECTOR, dim=dim, ) indexes = client.prepare_index_params() indexes.add_index( field_name=\"vector\", index_type=\"BIN_IVF_FLAT\", metric_type=\"JACCARD\", ) client.create_collection( collection_name=name, schema=schema, index_params=indexes, ) I generate random binary vectors using NumPy and pack them into bytes before inserting them. def generate_vector(): bits = np.random.randint(0, 2, size=dim) return np.packbits(bits).tobytes() data = [ {\"id\": i, \"vector\": generate_vector()} for i in range(2000) ] client.insert( collection_name=name, data=data, ) client.flush(collection_name=name) I can also check the number of entities in the collection using a regular query. result = client.query( collection_name=name, filter=\"\", output_fields=[\"count(*)\"], consistency_level=\"Strong\", ) print(result) The problem occurs when I try to retrieve the nearest neighbors in batches of 10. iterator = client.search_iterator( collection_name=name, data=[generate_vector()], batch_size=10, anns_field=\"vector\", ) try: while True: results = iterator.next() if not results: break print(results) finally: iterator.close() I get the following error: Unsupported dataType for chunk brute force iterator:VECTOR_BINARY The part that confuses me is that the error mentions a brute-force iterator even though I explicitly created a BIN_IVF_FLAT index on the vector field. I expected the iterator to return batches of search results using the existing binary vector index. Does search_iterator() support binary vectors in Milvus 2.6.6? Is there a specific index configuration or search parameter required to retrieve binary vector search results in batches?",
@@ -18,7 +19,7 @@
       },
       {
         "label": "浏览",
-        "value": "107"
+        "value": "172"
       },
       {
         "label": "状态",

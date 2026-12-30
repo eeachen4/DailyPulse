@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025238",
+  "sourceItemId": "80025238",
+  "sourceUrl": "https://stackoverflow.com/questions/80025238/why-do-ffmpeg-wasm-progress-events-stop-updating-while-encoding-continues",
+  "detail": {
+    "longDescription": "[00:00] exec() started [00:12] progress event: 68% [00:40] FFmpeg log: output timestamp is still advancing [00:58] exec() resolved with exit code 0 [00:58] readFile(\"output.mp4\") started [01:28] readFile() is still pending How to interpret this trace \\> The progress callback stopped updating at 68%, but FFmpeg’s output timestamps kept advancing and exec() eventually completed. The delay I would investigate is the pending readFile() call. If exec() never resolves and the output timestamps also stop advancing, I would investigate the encoding stage first.",
+    "developer": "lan lan",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-1"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "30"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}
