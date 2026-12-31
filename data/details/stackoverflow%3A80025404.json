@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025404",
+  "sourceItemId": "80025404",
+  "sourceUrl": "https://stackoverflow.com/questions/80025404/how-to-handle-create-a-browser-and-nodejs-compatible-library-which-has-imported",
+  "detail": {
+    "longDescription": "i have a very specific question, and i cannot find any usefull info about this problem. I am currently developing a small Typescript library, and inside this library i have two functions, lets call them \"a\" and \"b\". Both functions provide the same API and do the same work, BUT!!! Function \"a\" uses nodejs utility \"import {} from \"node:\", while function \"b\" doesn't do that. In my vision function \"a\" should be used by nodejs apps, while function \"b\" should be used in the browser. How do i configure my project or do something to make that possible (Note: i will not remove function \"a\", it needs to stay). The most basic answer is: don't do anything. Consumers will import necesary functions and their bundlers will strip and tree-shake unused one (so browser targeting app will remove nodejs import). But that raises the question: what if consumers doesn't use bundlers, or want to drag my package from CDN? What can i do as the creator of the library to adress this problem?! P.S. if you want small example: import fs from \"node:fs\"; export function a() { fs.statSync() return \"done\" } export function b() { // same work, but without accessing fs module return \"done\" }",
+    "developer": "Тимур Бикмухаметов",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "1"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "65"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

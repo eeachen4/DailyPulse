@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025312",
+  "sourceItemId": "80025312",
+  "sourceUrl": "https://stackoverflow.com/questions/80025312/python-how-can-i-debug-a-module-containing-a-class",
+  "detail": {
+    "longDescription": "I have a (simple) module, trying to work with classes: #!/usr/bin/python3 # coding: utf-8 import pdb import sys import os import logging from av_helpers import getLogger # Gets the instance of the logger. logFile = getLogger(__name__) class LOGini: \"\"\" configuration file list of logfiles and other definitions \"\"\" instance_count = 0 # Class-level attribute def __init__(self): self.inifile = \"xxx\" LOGini.instance_count += 1 def iniread(self, inifile): import configparser v_li_LOGFILES = [] v_obj_INI = configparser.ConfigParser() v_obj_INI.read_file(open(inifile)) for key in v_obj_INI['LOGFILES']: v_li_LOGFILES.append(v_obj_INI['LOGFILES'][key]) logFile.debug(\"Logfiles gefunden: \" + str(v_li_LOGFILES)) return v_obj_INI, v_li_LOGFILES if __name__ == \"__main__\": import pdb import sys import logging import os import stat import configparser from av_helpers import getLogger myClass = LOGini() myClass.iniread(\"xxx\") I would like to test my module as a single file (first) and later in more complex setup. Now, when trying to debug the module I get this: python3 -m pdb av_logini.py > av_logini.py(25)<module>() (Pdb) n > av_logini.py(26)<module>() (Pdb) ... > av_logini.py(67)<module>() (Pdb) > av_logini.py(68)<module>() (Pdb) > av_logini.py(69)<module>() (Pdb) FileNotFoundError: [Errno 2] No such file or directory: 'xxx' > av_logini.py(69)<module>() (Pdb) --Return-- I see, there are lines processed, but I don't see the code processed. What do I need to do to see the code processed?",
+    "developer": "averlon",
+    "comments": 2,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "2"
+      },
+      {
+        "label": "浏览",
+        "value": "158"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117878767468919429",
+  "sourceItemId": "mastodon.social/117878767468919429",
+  "fetchedAt": "2026-12-31T03:55:42.338Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01mb51tj5tej3bkrmttfkvp01z",
+  "detail": {
+    "longDescription": "Computer, Please computerplease.dev · 41 points · 25 comments · HN thread TL;DR Computer, Please is a toy service where you sign in over SSH with your public key and get a persistent small Linux machine, running Alpine and Bash inside a Cloudflare Durable Object via WebAssembly. A built-in coding agent on Workers AI can edit files in that machine without exposing an API key to the VM. Running ssh ssh.computerplease.dev on port 22 creates an account; any username works and the key's fingerprint selects a private machine. Returning with the same key restores your files; a different key gets a separate disk, stored in SQLite. The machine runs Linux compiled to WebAssembly (unkernel) with kwemu emulating aarch64, offering Alpine, Bash and outbound internet. A coding agent runs in the Durable Object outside the VM, takes natural-language prompts and edits files in your directory, with no API key needed. Limits are 30 agent prompts per hour and 150 per day per machine; the site describes itself as a toy that might vanish. Discussion The thread is split between people who find the project a fun, whimsical toy and people who object to its security framing. The most-upvoted criticism is that stating 'share the private key and you share the machine' undermines the meaning of a private key, and that the setup instructions recommend ed25519 just as a NIST notice flagged it as deprecated. Several commenters defend the project as an experiment, and a few explain the model more charitably, while others joke about its use as a shell account or about its potential to be abused. Sharing the private key to share a machine is a serious security red flag (many): Commenters argue that the fine print defeats the purpose of a private key and that the design treats the key more like a shared password. Some also say the reliance on Cloudflare makes it fully centralized. Recommending ed25519 keygen is a bad idea given recent crypto news (some): Several commenters point to a NIST notice about ed25519 and say the setup instructions should not recommend it. One reply says the weakness is not the concern when using an empty passphrase. It's a fun toy and should be judged as one (many): Defenders say the page openly calls itself a toy, so it need not be secure to be enjoyable for a few minutes. They say the community lacks whimsy when it criticizes such projects. The key is just a login identity, so sharing means sharing access (some): A commenter explains that the public key selects the server and that sharing the private key only matters if you want a friend to access your machine. They note this is a loose but workable login model similar to a random username and password. Old-style shell accounts and what they could enable (a few): Some see it as a modern version of shell accounts, and one imagines S3-like storage where the secret key grants compute as well. First-hand experience: the agent can be misused (a few): One user reports asking the agent to do something wasteful, which burned tokens until the session was closed; another installed a web server on their machine via a tunnel. Links from the comments A commenter's lighttpd server running on their machine via a pinggy tunnel. # ssh # linuxSandbox # webassembly # cloudflareWorkers # aiAgents",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

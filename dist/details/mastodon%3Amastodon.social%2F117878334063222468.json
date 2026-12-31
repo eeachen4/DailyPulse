@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117878334063222468",
+  "sourceItemId": "mastodon.social/117878334063222468",
+  "fetchedAt": "2026-12-31T03:55:42.338Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best10/posts/pt_01mb4vgq26eg4regwydxb132v4",
+  "detail": {
+    "longDescription": "How LLMs work, an intuitive and visual guide jonathanlhuang.com · 727 points · 162 comments · HN thread TL;DR A long, illustrated explainer by Jonathan Huang walks through how LLMs predict the next token, starting from a bigram lookup table and building up to transformer layers (embeddings, attention with RoPE and causal masking, MLPs, unembedding). It ends with notes on compression, hallucination, strawberry letter-counting, prompt repetition, and mixture-of-experts. The thread is mostly about whether 'next-token predictor' is a useful or misleading description of modern reasoning models, and about the page's scroll-driven text dimming. Starts with a bigram table: the next word is sampled from a row of probabilities given the current token, which cannot distinguish 'is' after France from 'is' after Germany. Transformer LLMs compute a new probability table for each input by passing token embeddings through stacked attention and MLP layers with residual connections. Attention uses learned query, key and value matrices, RoPE for word order, a causal mask so tokens only see earlier tokens, and softmax to get weights. The final hidden state is projected by an unembedding matrix into logits over the vocabulary, and softmax turns these into next-token probabilities. The article cites GPT-3 (embedding dimension 12,288, 96 layers) and a Mixture-of-Experts model with 256 experts per layer and eight chosen per token. It explains hallucination as sampling from non-zero probabilities of wrong sequences, and the strawberry letter-counting problem as a consequence of tokenization. Discussion The thread is long and split between praise for the visual explainer and sharp criticism of its framing. Many commenters said the article is clear but skips why training works and how models reason, pointing to 3Blue1Brown, Karpathy, Wolfram and other resources. A large subthread argues over whether calling LLMs 'just next-token predictors' still makes sense once reasoning traces, tool use and RL post-training are involved. Practical complaints about the page are also common: the scroll-driven gray dimming, overlapping diagrams on mobile, and broken reader mode. The mood is curious and somewhat argumentative, with a few people calling the article AI-generated and generic. Helpful and clear visual explanation of transformers (many): Several commenters found the illustrations and step-by-step walkthrough clarifying, and one called it a model for how math textbooks could be written. Others said the transformer section lost them but the overall structure worked. 'Next-token predictor' framing is misleading for modern models (many): Commenters argue that RL post-training, reasoning traces and tool calls make the models optimize whole trajectories and outcomes. They say the phrase is reductive and that the article's mental model is outdated for current systems. Article misses why and how the weights are learned (some): Some note the piece explains the forward pass but not training, backpropagation or why the architecture works. They suggest starting from neurons and explaining the added complexity afterward. Reasoning happens via chain-of-thought and looped computation (some): Commenters describe reasoning models writing intermediate facts as tokens so later steps can depend on earlier ones, arguing that this is essential for multi-hop questions. One points to looped transformers as a newer approach for doing arithmetic. Scroll-driven text dimming and mobile layout are unusable (many): A large group complained that the lightgray fade of non-current paragraphs hijacks scrolling and misreads where they are reading. Others reported tables overlapping text on phones and asked for a way to disable the effect. Article seems AI-generated and generic (a few): A few commenters said the prose has no personal voice, that the examples are overused, and that the closing bullet points read like unedited generated text. Prompt engineering tricks are superstition now (a few): Some argued that tricks like repeating instructions are pointless with reasoning models, while others said careful phrasing still measurably changes outputs and that collaborative tone matters. Links from the comments 3Blue1Brown's brief visual LLM explainer, recommended as a better alternative. Sebastian Raschka's overview of reasoning LLMs, suggested for learning about chain-of-thought. A commenter's write-up on how chat templates, reasoning traces and RL shape the next-token process. Stephen Wolfram's 2023 essay on what ChatGPT does and why it works. Ishan Anand's walkthrough of LLM mechanics implemented in a spreadsheet. # llm # transformers # machineLearning # explainer # attention # reasoningModels",
+    "developer": "@hndigest_best10@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

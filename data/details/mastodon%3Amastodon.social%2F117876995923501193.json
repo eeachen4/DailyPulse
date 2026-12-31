@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117876995923501193",
+  "sourceItemId": "mastodon.social/117876995923501193",
+  "fetchedAt": "2026-12-31T03:55:42.338Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best30/posts/pt_01mb481kg0e2hrb8f8wyepzw9b",
+  "detail": {
+    "longDescription": "How LLMs work, an intuitive and visual guide jonathanlhuang.com · 344 points · 56 comments · HN thread TL;DR An interactive, visual guide by Jonathan L. Huang explaining how LLMs predict the next token, starting from a bigram lookup table and building up to transformer layers: embeddings, attention with queries, keys and values, RoPE, causal masking, the MLP and the unembedding step. It ends with notes on hallucination, compression, and open interpretability research. A bigram model predicts the next token from a lookup table of counts, which fails on longer context and unseen sequences. Transformers build a new table for each input: tokens become embeddings, then pass through layers that add attention and MLP outputs to a residual stream. Attention uses query-key dot products scaled by the square root of head dimension, with causal masking and softmax to produce weights over earlier tokens. RoPE injects word order by rotating query and key vectors, so 'The dog chased the cat' and 'The cat chased the dog' get different representations. The final hidden state is projected to vocabulary logits by an unembedding matrix; softmax then gives next-token probabilities. The article notes GPT-3 has 96 layers and embedding dimension 12,288, and describes a Mixture of Experts variant that routes each token to eight of 256 experts. Discussion The thread is mostly appreciative of the presentation, with a substantial side debate about the scrolling-driven dimming and broken layouts on mobile. Commenters also discuss whether prompt-engineering tricks such as repeating instructions still matter with reasoning models, and wander into the Chinese Room and whether human brains share computational principles with LLMs. Mood is positive about the explainer, with frustration about usability. Excellent visual explainer that made the mechanics click (many): Several readers praised the interactive format and said it clarified transformers in a way textbooks do not. Some wished more educational material were presented this way. Scroll hijacking and light gray text hurt readability (many): Many commenters found the fading non-focused paragraphs distracting, and mobile users reported overlapping text and broken scrolling. Some suggested a way to turn the dimming off or to undim nearby text. Repeating prompts is outdated since reasoning models (some): One commenter argued the article's claim about repeating instructions no longer holds because reasoning tokens act as a global sink. Others said prompt tricks still affect accuracy in long contexts. Article skips how LLMs respond to real prompts (a few): A commenter noted that 'The capital of France is' is a completion fragment rather than a typical chat prompt, so the article does not explain instruction-following or chat behavior. Interest in how human brains compare with LLMs (a few): One commenter wanted discussion of shared computational principles rather than debates about understanding, while another argued that 'computational principle' is as vague as the terms they wanted to avoid. Chinese Room argument is confusing or beside the point (a few): Several commenters said the thought experiment never made sense to them, while others suggested scaling and better training are the practical answer to whether understanding emerges. Links from the comments Ishan Anand's spreadsheet-based explanation of LLM internals Argues that a prompt trick for o3 GeoGuessr did not work, supporting the skeptical view of prompt engineering Channel recommended for neuroscience and how brains compare with neural networks # LLM # transformers # machineLearning # explainer # attention",
+    "developer": "@hndigest_best30@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "2"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

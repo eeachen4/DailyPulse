@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025420",
+  "sourceItemId": "80025420",
+  "sourceUrl": "https://stackoverflow.com/questions/80025420/app-cannot-be-accessed-when-ufw-docker-allow-dokploy-traefik-is-used",
+  "detail": {
+    "longDescription": "I have installed Dokploy and Tailscale on my VPS with the following setup: I access the VPS via SSH over Tailscale using port 22. I access the Dokploy dashboard over Tailscale using port 3000. UFW is enabled with default deny incoming and default allow outgoing . No ports are explicitly opened. ufw-docker is installed. I have deployed a web application using Let's Encrypt for HTTPS. However, I encountered the following issue. Configuration 1: Using ufw-docker ufw-docker allow dokploy-traefik 80/tcp ufw-docker allow dokploy-traefik 443/tcp ufw-docker allow dokploy-traefik 443/udp Result: The web application cannot be accessed from the internet. Configuration 2: Using UFW route rules directly ufw route allow in on eth0 out on docker_gwbridge to any port 80 proto tcp ufw route allow in on eth0 out on docker_gwbridge to any port 443 proto tcp ufw route allow in on eth0 out on docker_gwbridge to any port 443 proto udp Result: The web application becomes accessible from the internet. My question: Why does the first configuration using ufw-docker fail, while the second configuration using explicit UFW route rules works? I would appreciate a technical explanation of the differences between these two approaches, particularly regarding Docker's packet forwarding, iptables chains, and UFW integration.",
+    "developer": "D G",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "0"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "37"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}
