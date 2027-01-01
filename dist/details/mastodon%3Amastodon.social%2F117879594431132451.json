@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117879594431132451",
+  "sourceItemId": "mastodon.social/117879594431132451",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
+  "sourceUrl": "https://ioc.exchange/@attackscout/117879594477039963",
+  "detail": {
+    "longDescription": "We ran our own open-source scanner on one of our own products. Answer: AFFECTED. The product opens websites in a browser, from a container. The flaw is CVE-2026-136270 in glibc: someone who can already run code on the machine can become root. - Installed: libc6 2.35-0ubuntu3.15 (Ubuntu 22.04) - Fixed by Ubuntu on December 8: 2.35-0ubuntu3.19 - The day we looked: December 30, 22 days later We saw it on a test build of the image. The one in production started from the same base image. Why it was still there: that base image is pinned. Rebuilding on top of it brought back the same old package, and updating the host changes nothing inside a container. What we changed: 1. The build now installs Ubuntu's updates. 2. The build fails if libc6 is older than the fixed version: dpkg --compare-versions \"$(dpkg-query -W -f='${Version}' libc6)\" ge 2.35-0ubuntu3.19 Issue opened at 13:27, new version live at 00:57 (Paris time): about eleven and a half hours. The image now has 2.35-0ubuntu3.20. To look inside your own Debian or Ubuntu containers: docker exec CONTAINER dpkg-query -W libc6 The scanner is free and only reads: https:// github.com/AttackScout/attacks cout-agent?utm_source=mastodon&utm_content=ioc-own-image # Linux # Docker # infosec",
+    "developer": "@attackscout@ioc.exchange",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      }
+    ]
+  }
+}

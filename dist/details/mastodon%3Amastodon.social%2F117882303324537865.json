@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117882303324537865",
+  "sourceItemId": "mastodon.social/117882303324537865",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
+  "sourceUrl": "https://infosec.exchange/@thecybersecguru/117882303252136856",
+  "detail": {
+    "longDescription": "‼️ BREAKING: Hackers compromised official Milvus Docker images and planted credential-stealing malware directly inside the images distributed through Docker Hub. We've broken down the Milvus Docker supply-chain attack, malicious payload, affected images, cloud credential theft and emergency remediation steps ↓ https:// thecybersecguru.com/news/milvu s-docker-hack-latest-tag-cloud-keys/ The malicious images remained available for NINE DAYS. And they weren't just stealing application passwords. They were harvesting AWS, Google Cloud, Azure and Kubernetes credentials. 🚨 Here's what happened: → Attackers pushed malicious images to official `milvusdb` repositories → Compromised images were distributed under the `latest` tag → Malicious code executed automatically when containers started → Credentials were collected from environment variables and configuration files → Kubernetes service account tokens and accessible Secrets were targeted → Stolen information was transmitted to attacker-controlled infrastructure The affected images include: → milvusdb/milvus:latest → milvusdb/milvus-operator:latest → milvusdb/milvus-backup:latest → milvusdb/milvus-config-tool:latest Two additional images, milvusdb/etcd and milvusdb/milvus-dev, have also been reported as potentially affected. And here's the most dangerous part. The malware didn't stop at ordinary environment variables. It searched for: → AWS access keys and temporary credentials → Google Cloud service account credentials → Azure credentials → Kubernetes service account tokens → kubeconfig files → Database passwords and API keys → Kubernetes Secrets accessible to the compromised service account The malware reportedly repeated its credential collection and exfiltration every SIX HOURS. 🚨 THE TIMELINE: → December 22: First malicious image uploaded → December 23: Additional compromised images uploaded → December 31: Milvus detects the incident and restores the affected tags IMPORTANT: If you used only official version-pinned images, Milvus says no action is required based on its investigation. But if you ran an affected `latest` image, simply pulling the clean image again is NOT enough. You must: → Stop affected containers → Rotate every credential they could access → Audit Kubernetes Secrets and service account permissions → Investigate cloud access logs → Rebuild affected images and redeploy using verified version tags or digests # Docker # CyberSecurity # SupplyChainAttack # Kubernetes # CloudSecurity # AWS # GoogleCloud # Azure # Malware # DevSecOps # InfoSec # ContainerSecurity",
+    "developer": "@thecybersecguru@infosec.exchange",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "3"
+      }
+    ]
+  }
+}

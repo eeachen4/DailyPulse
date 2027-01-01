@@ -2,20 +2,21 @@
   "schemaVersion": 2,
   "id": "hackernews:51119028",
   "sourceItemId": "51119028",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
   "sourceUrl": "https://news.ycombinator.com/item?id=51119028",
   "detail": {
     "longDescription": "Hey there! For three and a half years I&#x27;ve wanted to know what really happens inside PyTorch when you add two tensors, and why it is so fast while supporting so much. After two projects of my own, I came to the conclusion that diving into its source was the only way to really understand the most important parts, and the best way I found to understand each piece was to rebuild it, from tensors and strides, TensorIterator, SIMD kernels, reductions and threads to autograd and CUDA. The result is Raxis, a distillation of the PyTorch source code that keeps the techniques that make PyTorch fast and little else, with no generated code and far fewer layers, so you can actually follow it, and it&#x27;s about as fast. It&#x27;s on PyPI (pip install raxis), tested against PyTorch, and it trains real models like CNNs, Vision Transformers and nanoGPT. It doesn&#x27;t try to replace PyTorch either. It has no distributed training, no torch.compile, no float16&#x2F;bfloat16 and only NVIDIA GPUs, and much of what makes PyTorch&#x27;s source hard to read exists because of exactly those features. I have also written a series of articles for anyone as curious as I was, explaining what I learned along the way, how PyTorch really works inside and what makes it so fast, with the PyTorch code and measurements side by side: https:&#x2F;&#x2F;blog.pgmesa.com&#x2F;series&#x2F;rebuilding-pytorch&#x2F; A quick note about the project. My goal was never to rewrite PyTorch line by line, but to understand it. I ported a lot of its functions, classes or even whole files almost as they were, and did the rest by hand, like the code that ties it all together, removing unnecessary parts and rewriting others, building and testing against PyTorch, debugging, and above all deciding how it should be structured. AI helped me along the way in different ways. The project took me about a year, and at first chatbots helped me to extract the pieces too tied to PyTorch&#x27;s machinery, or even to understand the reasons behind some of PyTorch&#x27;s decisions and algorithms. In the last months I used an AI agent on my computer to finish the remaining parts and make Raxis a complete library (CUDA, more kernels, tests and cross-platform wheels), always starting from my structure and plan. The last section of the series intro explains it in much more detail: https:&#x2F;&#x2F;blog.pgmesa.com&#x2F;posts&#x2F;why-rebuild-pytorch&#x2F;#a-note-on... Feedback is more than welcome, and I hope it helps you learn as much as it helped me!",
     "externalUrl": "https://github.com/pgmesa/raxis",
     "developer": "pgmesa",
-    "comments": 0,
+    "comments": 2,
     "stats": [
       {
         "label": "积分",
-        "value": "3"
+        "value": "49"
       },
       {
         "label": "评论",
-        "value": "0"
+        "value": "2"
       }
     ]
   }

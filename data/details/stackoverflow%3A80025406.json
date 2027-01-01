@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80025406",
   "sourceItemId": "80025406",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
   "sourceUrl": "https://stackoverflow.com/questions/80025406/displaying-a-temporal-duration-in-h-hours-m-minutes-s-sss-seconds-format",
   "detail": {
     "longDescription": "I'm trying to display a Temporal.Duration object in a \"1 hour, 2 minutes, 3.456 seconds\" format. Things I've tried: const duration = Temporal.Duration.from({ hours: 1, minutes: 2, seconds: 3, milliseconds: 456 }); duration.toLocaleString('en-us', { style: 'long' }); // \"1 hour, 2 minutes, 3 seconds, 456 milliseconds\" duration.toLocaleString('en-us', { style: 'long', seconds: 'numeric' }); // \"1 hour, 2 minutes, 3.456\" duration.toLocaleString('en-us', { style: 'long', fractionalDigits: 3 }); // \"1 hour, 2 minutes, 3 seconds, 456 milliseconds\" duration.toLocaleString('en-us', { style: 'long', seconds: 'digital' }); // RangeError: invalid value \"digital\" for option seconds function durationDisplay(d) { return d.milliseconds ? (d.toLocaleString('en-us', { style: 'long', seconds: 'numeric' }) + ' seconds') : d.toLocaleString('en-us', { style: 'long' }); } durationDisplay(Temporal.Duration.from({ hours: 1, minutes: 2, seconds: 3 })); // \"1 hour, 2 minutes, 3 seconds\" durationDisplay(duration); // \"1 hour, 2 minutes, 3.456 seconds\", but c'mon. I'm basically at the point where I'm about to give up and use { style:'digital' } ( \"1:02:03.456\" ) instead. Any suggestions?",
     "developer": "Dizzy the Void",
-    "comments": 0,
+    "comments": 1,
     "stats": [
       {
         "label": "分数",
@@ -14,11 +15,11 @@
       },
       {
         "label": "回答",
-        "value": "0"
+        "value": "1"
       },
       {
         "label": "浏览",
-        "value": "44"
+        "value": "148"
       },
       {
         "label": "状态",

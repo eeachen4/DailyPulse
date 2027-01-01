@@ -2,23 +2,24 @@
   "schemaVersion": 2,
   "id": "stackoverflow:80025408",
   "sourceItemId": "80025408",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
   "sourceUrl": "https://stackoverflow.com/questions/80025408/how-would-i-go-about-applying-localstorage-to-this-code-to-keep-the-theme-applie",
   "detail": {
     "longDescription": "What I've got works fine, the themes change, but I'm trying to add localStorage so the selected theme stays when the page is reloaded but I can't get it to work. I've tried a couple methods and they either result in no changes, or it only change which theme the page loads in with but with no correlation to the pages previous theme. function Dark() { var theme = document.body; theme.classList.add(\"dark-mode\"); theme.classList.remove(\"howlite-mode\", \"forest-mode\"); } function Howlite() { var theme = document.body; theme.classList.add(\"howlite-mode\"); theme.classList.remove(\"dark-mode\", \"forest-mode\"); } function Forest() { var theme = document.body; theme.classList.add(\"forest-mode\"); theme.classList.remove(\"dark-mode\", \"howlite-mode\"); } .navbox { width: 24vw; height: 27vw; border-color: #232323; border-style: solid; background-color: #FBF7DF; } .dark-mode .navbox { border-color: #f9f5ff; background-color: #230735; } .howlite-mode .navbox { border-color: #232323; background-color: #FBF7DF; } .forest-mode .navbox { border-color: #CAE09E; background-color: #334805; } .colourdot { height: 3vw; width: 3vw; border-style: solid; } <body> <button class=\"colourdot\" style=\"background: linear-gradient(to right, #230735 50%, #f9f5ff 50%);\" onclick=\"Dark()\"></button> <button class=\"colourdot\" style=\"background: linear-gradient(to right, #FBF7DF 50%, #232323 50%);\" onclick=\"Howlite()\"></button> <button class=\"colourdot\" style=\"background: linear-gradient(to right, #334805 50%, #CAE09E 50%);\" onclick=\"Forest()\"></button> <div class=\"navbox\"></div> </body> I tried something like this previously, but it had no effect on what came up, it would just go to the default theme. The issue, I think, is the use of true/false, but I'm not sure what I could use in place of it. Because there's multiple themes, I think it's just layering them all on top of each other when the page loads which results in the last one (forest) showing every time on reload no matter what was selected before. var theme = document.body; function Dark() { theme.classList.add(\"dark-mode\"); theme.classList.remove(\"howlite-mode\", \"forest-mode\"); localStorage.setItem('darkMode'); } if (localStorage.getItem('darkMode') === 'true') { theme.classList.add(\"dark-mode\"); theme.classList.remove(\"howlite-mode\", \"forest-mode\"); } One problem I've been running into when trying to figure this out are that either the explanation is intended for code that only uses dark and light mode so the explanation doesn't go over how to apply it when there's more than two themes. Another one is that many examples and explanations apply it to <html> or <body> as a whole, whereas I need to be able to apply the code only to individual sections. This was mainly only something I had to deal with when working on the CSS, but I found an example for JS and localStorage that required <html> to be used in JS. So in summary, I'm trying to figure out how I'd go about applying localStorage here for more than two themes and so that the theme can impact different parts of the body in different ways, instead of making a change to the body as a whole.",
     "developer": "vawood1601",
-    "comments": 1,
+    "comments": 2,
     "stats": [
       {
         "label": "分数",
-        "value": "3"
+        "value": "2"
       },
       {
         "label": "回答",
-        "value": "1"
+        "value": "2"
       },
       {
         "label": "浏览",
-        "value": "65"
+        "value": "178"
       },
       {
         "label": "状态",

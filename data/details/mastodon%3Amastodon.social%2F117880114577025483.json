@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117880114577025483",
+  "sourceItemId": "mastodon.social/117880114577025483",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
+  "sourceUrl": "https://ioc.exchange/@attackscout/117880114512343357",
+  "detail": {
+    "longDescription": "7 of the 50 most pulled Docker Official Images still contain the glibc flaw CVE-2026-136270, 23 days after Ubuntu published the fix. ubuntu, mongo, rabbitmq, mariadb, maven, eclipse-temurin, gradle (tag latest, linux/amd64, read today at 08:44 UTC). 32 have the fix, 10 do not use glibc, 1 could not be settled by the scanners. All seven start from the Ubuntu 26.04 image, which has not been rebuilt since the fix. The 22.04 and 24.04 images have it. What it does not mean: the flaw is local. It gives nobody access from the network, and it brings nothing more in a container that already runs as root. Look first where several users, or code you do not trust, share a container. Check yours: docker run --rm --pull always --entrypoint dpkg-query ubuntu:latest -W libc6 Ubuntu 26.04 needs 2.43-2ubuntu2.8 or later. Until the base image is rebuilt, in your Dockerfile: RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* Data, method and limits (our own survey, one of the two scanners is ours): https:// github.com/AttackScout/docker- images-cve-status # Docker # Linux # infosec",
+    "developer": "@attackscout@ioc.exchange",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      }
+    ]
+  }
+}

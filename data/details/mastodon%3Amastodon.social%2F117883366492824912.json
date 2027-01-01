@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117883366492824912",
+  "sourceItemId": "mastodon.social/117883366492824912",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best30/posts/pt_01mb74r5psegk86z77f52zyf6c",
+  "detail": {
+    "longDescription": "Performance Prompts brendangregg.com · 286 points · 50 comments · HN thread TL;DR Brendan Gregg, a performance engineer who recently joined an AI frontier lab, describes a third era of performance engineering built on AI prompts, skills and agents, following performance math (1960s-2000s) and performance tools (2000s-2020s). He shares his production optimization prompt, which asks an agent to profile a service from a continuous profiler and produce a ranked table of 10 optimizations with expected speedups and trade-offs, and links two talks and a post on an automated regression-fixing system. The core prompt asks for a one-hour CPU profile from a continuous profiler, 10 optimization areas in a table sorted by expected speedup, and a trade-offs column, with no code written yet. An \"if someone else is working on it\" clause was added so the agent stops proposing fixes colleagues already pushed but that are not yet deployed. Once optimizations are chosen from the list, an agent can run canary, staging and statistical tests and open PRs, so a staff engineer can fix dozens of regressions a week. Colleagues built Performance Factory, a 24x7 automated system that finds regressions and proposes fixes, with a human still approving changes. Gregg argues AI analyzers need grading: he has tested them on hundreds of performance labs, which has proven much harder than expected. Gregg's talks were given at USENIX SREcon EU 2026 (46 min) and Linux Plumbers 2026 (23 min). Discussion The thread mostly debates how to prompt agents for performance work. Several commenters say that short, open requests like \"just profile and suggest optimizations\" work well with current models, and that the prompt's specificity is becoming unnecessary. Others push back that a fixed count of 10 items invites padded, weak suggestions, and that good results depend on a skilled human directing the agent. The tone is curious and mostly constructive, with some skepticism about hype and about whether engineers are losing skill, plus a few shallow dismissals. Specific techniques such as hardware counters and disassembly help a lot (some): Commenters recommend asking for IPC, cache-miss and branch-misprediction analysis, and auditing codegen with decompilers like Ghidra. They report better feedback on what limits the program than from profiles alone. Simple vague prompts now work as well as elaborate ones (many): Several users say current models can be told to profile and optimize with little detail, and that long prompts are increasingly unnecessary as models improve, a version of the \"bitter lesson\". Asking for exactly 10 items causes padding with weak suggestions (some): One commenter argues that when fewer than ten real opportunities exist, the agent invents credible-sounding filler. Others reply that a human reviewer should decide which items are worth pursuing. Targeted human knowledge beats broad autonomous profiling (some): A few commenters say that pointing the agent at known problem areas, such as needless allocations or caching issues, saves tokens and turns, while broad runs focus on low-yield code. Agents can outperform humans on routine optimization work (some): Commenters report large gains from agents, including a SIMD sorting algorithm that cut runtimes from seconds to milliseconds, and say performance work is well suited to AI because it is measurable and iterative. Concern about complexity and loss of engineering judgment (a few): Some worry that speedups added without regard to complexity make code hard to maintain, and that people are increasingly outsourcing their thinking to AI. Others reply that agents can be asked to weigh complexity. Gregg's post is a rat race, not collaboration (a few): One commenter finds the \"I'm working harder than ever\" framing troubling, suggesting that faster shipping of code that then needs performance fixes is not healthy software development. Links from the comments Microscope, a rebooted general-purpose observability and sampling profiler that its author says works well when agents are given high-quality data. Gregg's 2016 post on DTrace for Linux, cited by a commenter who noted the talk focuses on BPF and does not mention DTrace. # performance # profiling # aiAgents # llm # ebpf",
+    "developer": "@hndigest_best30@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}

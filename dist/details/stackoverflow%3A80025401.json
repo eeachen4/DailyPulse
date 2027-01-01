@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025401",
+  "sourceItemId": "80025401",
+  "sourceUrl": "https://stackoverflow.com/questions/80025401/wasm-modules-running-out-of-memory",
+  "detail": {
+    "longDescription": "I am using Biowasm / Aioli in the browser to align FASTA sequences with MAFFT (tbfast, dvtditr) and build a tree with fasttree. Every time my buildTree() function runs, a new UUID blob Web Worker appears in the Chrome DevTools Sources sidebar. These workers never disappear after execution finishes, and after repeated runs the page crashes with a WebAssembly out-of-memory error: seqtool_wasm.php:649 Uncaught (in promise) RuntimeError: abort(RangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance). Build with -s ASSERTIONS=1 for more info. function getToolsCall() { const toolCall = new Aioli( [ { tool: \"coreutils\", version: \"8.32\", program: \"cat\", urlPrefix: toolDir, reinit: true }, { tool: \"mafft\", version: mafftVersion, program: \"tbfast\", urlPrefix: toolDir, reinit: true }, { tool: \"mafft\", version: mafftVersion, program: \"dvtditr\", urlPrefix: toolDir }, { tool: \"fasttree\", version: fasttreeVersion, urlPrefix: toolDir, reinit: true }, ], { debug: false } ); return toolCall; } async function buildTree(sequences) { const toolCall = await getToolsCall(); // Align sequences using MAFFT await toolCall.mount({ name: \"input.fa\", data: sequences }); await toolCall.exec( \"tbfast _ -u 0.0 -l 2.7 -C 0 -b 62 -g 0.0 -f -2.00 -Q 100.0 -h 0.0 -O -6.00 -E -0.000 -N -Z _ -+ 16 -W 0.00001 -V -1.53 -s 0.0 -O -C 0 -b 62 -f -1.53 -Q 100.0 -h 0.000 -l 2.7 -X 0.1 -i input.fa\" ); await toolCall.exec( \"dvtditr -W 0.00001 -E 0.0 -s 0.0 -C 0 -t 0 -F -l 2.7 -z 50 -b 62 -f -1.53 -Q 100.0 -h 0.000 -I 16 -X 0.1 -p BAATARI2 -K 0 -i /shared/data/pre\" ); const sequencesAln = await toolCall.exec(\"cat /shared/data/pre\"); // Build tree using FastTree await toolCall.mount({ name: \"aligned.fa\", data: sequencesAln }); const output = await toolCall.exec(\"fasttree -nt aligned.fa\"); const output2 = output.split(\"\\n\"); const host = document.getElementById(\"results\"); makePeartree(output2, host); } What is the correct way in Aioli to cleanly terminate a worker (either mid-run or after completion) so its WebAssembly memory is actually freed?",
+    "developer": "Ren",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "4"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "126"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

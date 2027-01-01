@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117884271765062406",
+  "sourceItemId": "mastodon.social/117884271765062406",
+  "fetchedAt": "2027-01-01T04:04:08.605Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best/posts/pt_01mb7hxp1ee7ss2bw0txzngc1c",
+  "detail": {
+    "longDescription": "Unkernel simonwillison.net · 22 points · 4 comments · HN thread TL;DR Simon Willison's link-blog post introduces unkernel, a project by Pooya Parsa that compiles a real Linux 7.x kernel to WebAssembly and runs unmodified aarch64 user binaries on it, with a real MMU and native-like syscall costs. It also covers unkernel-rs, a Rust/Python package that runs the kernel in micro-VMs via Wasmtime. The Hacker News thread is small and mostly points to earlier discussions of the same project. unkernel is a real Linux 7.x kernel built as a single wasm module; user programs run under kwemu, an emulated aarch64 CPU, while the kernel code itself is native wasm rather than emulated. Reported numbers: kernel boots to /init in about 70 ms, Alpine prompt about 0.3 s after Node starts, getppid about 170 ns, fork+exit+wait about 60 µs (measured 2026-11-14). CPU-heavy work is still well behind native; apk add python3 takes about 3.4 s and a JIT gives 1.6 to 2.3 times the interpreter speed. Runs in the browser (Chrome, Edge, Firefox, Safari 27+) with a persistent disk, networking through a Wisp proxy, and Alpine or Debian images, plus a JavaScript SDK and a CLI usable via npx. unkernel-rs offers a Rust and Python package to run Linux 7.x micro-VMs using Wasmtime; Willison ran a one-liner that printed a Linux aarch64 uname. Willison sees potential as a server-side sandbox; Steve Faulkner's computerplease uses it to run cheap Linux machines inside Cloudflare Durable Objects. Links in the post pithings/unkernel (GitHub) : Project repository and full documentation: design, benchmarks, SDK, CLI, browser page, known limits and licensing (GPL-2.0 kernel, MIT SDK). Discussion The thread is short and mostly housekeeping. The top comment from dang asks for related discussions, and rvz flags the submission as a duplicate of earlier November threads. The author of computerplease, southpolesteve, says his project built on unkernel briefly reached the front page and asks a question about wake-up times after Durable Object eviction. The mood is positive and admiring toward the project and its author. Project is impressive and worth attention (some): Commenters praise the engineering and Pooya Parsa's work, and a builder reports a project based on unkernel reached the front page. Submission is a duplicate of earlier threads (some): Several earlier Hacker News discussions of unkernel exist from November and December 2026, so this link is seen as repeating known material. Interest in performance on serverless platforms (a few): One commenter asks how quickly an idle Alpine guest resumes from SQLite storage after a Durable Object eviction, pointing to practical use cases. Links from the comments computerplease, the Cloudflare Durable Objects project built on unkernel, mentioned by southpolesteve. Earlier HN thread 'Unkernel: Real Linux kernel, compiled to WebAssembly' (172 comments), cited by dang. Earlier HN thread 'A real Linux kernel, compiled to WebAssembly' (85 comments), cited as related. Later HN thread about Android 17 running in a browser tab on unkernel (74 comments). # WebAssembly # Linux # kernel # sandboxing # emulation # opensource",
+    "developer": "@hndigest_best@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "0"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}
