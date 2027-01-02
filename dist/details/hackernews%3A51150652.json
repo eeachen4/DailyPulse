@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51150652",
+  "sourceItemId": "51150652",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51150652",
+  "detail": {
+    "longDescription": "Hi HN. I made Local Link, a CLI for running AI agents on your computer or in the cloud. Available under MIT and Apache. Here&#x27;s the story: I wanted to run my own intelligence, not rent it. I tried several open source harnesses but I encountered a few problems: 1) Agents can be a challenge to rebuild if you want to temporarily try another harness. 2) Agents cannot always be trusted to run locally without a separate user, VM, or sandbox. 3) Agents can be &quot;always-on&quot; but that&#x27;s only true if they can move to the cloud. 4) Agents can be slow and carry extremely large installations. 5) Agents often have opaque state, hidden in SQL or other locations. I put each harness in a sandbox and they surprised me. OpenClaw couldn&#x27;t connect to OpenAI without `ps`. DeepSeek sent telemetry by default. I decided to solve every problem: 1) Switch your harness. `lnk agent harness set hermes` works in any direction between Hermes, OpenClaw, DeepSeek, and Link Harness. The agent keeps its model, files, connections and conversations after a switch. 2) Secure sandbox. Built on the OS: Landlock, seccomp, and namespaces on Linux, Seatbelt and the keychain on macOS. Secrets are added to the request in the network proxy, so neither the agent nor model can read them. `lnk sandbox` can run any program, not just agents. 3) Move to the cloud. `lnk agent move gcp` or `lnk agent move aws` puts your agent on a compute instance in the cloud, and `lnk agent move here` brings it back home. 4) Fast first-party harness. Along the way I built Link Harness, which I never planned to do. Link Harness reaches a first answer 12x faster than Hermes and 26x faster than OpenClaw. It uses 79% less idle memory than Hermes and 91% less than OpenClaw. Method and hardware: https:&#x2F;&#x2F;docs.local.link&#x2F;agents&#x2F;harnesses&#x2F;link&#x2F;benchmarks 5) Share it. An agent is plain files, so `lnk archive export` packs it into one file and `lnk archive import` unpacks it. This works for individual agents as well as teams. Shareable agents are what I am most excited for in 2027. What I chose not to build: a GUI. Use an existing tool like T3 Code, Paseo, or Telegram. - Install: `curl -fsSL https:&#x2F;&#x2F;local.link&#x2F;install.sh | sh` - Docs: https:&#x2F;&#x2F;docs.local.link - Agents: https:&#x2F;&#x2F;local.link&#x2F;agents - Repository: https:&#x2F;&#x2F;github.com&#x2F;so-local&#x2F;link There&#x27;s a paid hosted option, Link Cloud, in presale, for people who&#x27;d rather not have a cloud or model account. Everything above works without it as a hard rule. I think big open source projects like this do best when there is a small company behind them. I&#x27;d love feedback and to see the shareable open source agents you build. Thank you and Happy New Year",
+    "externalUrl": "https://www.local.link",
+    "developer": "so-local",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "3"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

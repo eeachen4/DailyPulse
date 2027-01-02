@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025596",
+  "sourceItemId": "80025596",
+  "sourceUrl": "https://stackoverflow.com/questions/80025596/value-combinations-of-generators-inside-generator",
+  "detail": {
+    "longDescription": "I'm trying to parse a list of IP CIDR block as proxy and combine them with a list of hostname . I think using nested for loop for iteration is ugly, so i made function generator for each purposes: from netaddr import IPNetwork from itertools import chain, product variable = ['173.245.48.0/20', '103.21.244.0/22'] variable2 = ['ava.game.naver.com', 'investor.facebook.com'] false_flag = True def generators(datas): for _ in datas: return ip_generators(_) def ip_generators(datas): for data in IPNetwork(datas): yield data def dummy_generators(datas): if false_flag: return generators(datas) for _ in product(dummy_generators(variable), variable2): print(_) this code output only shows 173.245.48.0/20 cidr block without getting reached 103.21.244.0/22 . The return statement holding me back to iterate the next cidr block. I'm thinking to use next() but it's only iterating one at a time. So i decide to use list comprehension even though I wanted to avoid it because it stores a large data in memory: from netaddr import IPNetwork from itertools import chain, product variable = ['173.245.48.0/20', '103.21.244.0/22'] variable2 = ['ava.game.naver.com', 'investor.facebook.com'] false_flag = True def generators(datas): for _ in datas: yield [i for i in ip_generators(_)] def ip_generators(datas): for data in IPNetwork(datas): yield data def dummy_generators(datas): if false_flag: return [_ for _ in generators(datas)] for _ in product(dummy_generators(variable), variable2): print(_) But the result is a list of IP from the CIDR block, not individual IP with individual hostname . ([...IPAddress('103.21.247.254'), IPAddress('103.21.247.255')], 'investor.facebook.com') I want the result to be: ('103.21.247.255', 'investor.facebook.com') The dummy_generators() function is needed because I'm passing a flags / condition / different task purposes before iterating and is the same code structure i use. I want to know a better solution to this problem in general or using itertools or other packages.",
+    "developer": "MC874",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-4"
+      },
+      {
+        "label": "回答",
+        "value": "1"
+      },
+      {
+        "label": "浏览",
+        "value": "164"
+      },
+      {
+        "label": "状态",
+        "value": "已回答"
+      }
+    ]
+  }
+}

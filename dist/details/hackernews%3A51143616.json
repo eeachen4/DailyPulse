@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51143616",
+  "sourceItemId": "51143616",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51143616",
+  "detail": {
+    "longDescription": "$ cd &#x2F;Users&#x2F;me&#x2F;code&#x2F;pinetime&#x2F;wasp-os D=$(mktemp -d &#x2F;tmp&#x2F;steps-review.XXXXXX); echo $D &gt; &#x2F;tmp&#x2F;steps-review-path git worktree add -q --detach $D&#x2F;src origin&#x2F;main cat &gt; $D&#x2F;prompt.txt &lt;&lt;&#x27;EOF&#x27; Independent code review, read only: change nothing, run no device commands. Review commit fc49938 (git show fc49938) in this wasp-os checkout (PineTime smartwatch, MicroPython on nRF52832). It was pushed without review. Background: after firmware updates the Steps app and StepLogger were missing at boot; cause not proven. The commit retries the accelerometer set-up up to three times and keeps swallowed app load errors in Manager.failures. Check: correctness on MicroPython (not only CPython); whether a retry really re-initialises the sensor (wasp&#x2F;drivers&#x2F;bma421.py; the C driver and Bosch code are under &#x2F;Users&#x2F;jon&#x2F;code&#x2F;pinetime&#x2F;wasp-os&#x2F;wasp&#x2F;modules&#x2F;bma42x-upy); step count kept in PNVRAM across failed attempts; boot delay and watchdog&#x2F;long-press recovery (wasp&#x2F;modules&#x2F;waspnrf&#x2F;modwaspnrf.c); heap cost and behaviour under MemoryError; what happens if StepLogger(self) in register() fails just after a recovered sensor; whether tests would catch a wrong result; whether the docs changes are true. Report only real findings, most serious first, each with file:line, the concrete failure scenario and the smallest fix. Separate defects in this commit from defects that existed before. End with a verdict: OK, or NEEDS FIX. EOF cd $D&#x2F;src &amp;&amp; timeout 560 pi -p --no-session --tools read,bash,grep,find --model openai-codex&#x2F;gpt-6.3-astra:high &quot;$(cat $D&#x2F;prompt.txt)&quot; &gt; $D&#x2F;review.txt 2&gt;$D&#x2F;err.txt &lt; &#x2F;dev&#x2F;null; echo &quot;exit=$?&quot;; cat $D&#x2F;review.txt | head -150; tail -5 $D&#x2F;err.txt (timeout 600s) exit=1 Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https:&#x2F;&#x2F;platform.openai.com&#x2F;settings&#x2F;organization&#x2F;status-and-access before retrying.",
+    "developer": "jonaustin",
+    "comments": 1,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "8"
+      },
+      {
+        "label": "评论",
+        "value": "1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51152026",
+  "sourceItemId": "51152026",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51152026",
+  "detail": {
+    "longDescription": "Hi HN, I&#x27;m Nico. Margin is a personal assistant you write to on Telegram, the way you would write to a person. I have used it every day since early November, and ~10 friends and family use it too. You send it text, voice notes, photos, files or links. It keeps notes about you, sets reminders, and watches for things you name (&quot;tell me when Sarah replies&quot;). It looks up routes, flight fares and hotel prices, and whatever you need, once or periodically, and uses websites in a real browser with logins you (can) save. If you connect iCloud or Google, it reads your calendar and mail and drafts replies. It cannot send a mail unless you press Send on that exact draft, one of my big fears! I built it because I was enjoying instinct.com but it started to get more and more pushy and intrusive, it didn&#x27;t have iCloud connectors, and it messed up its context and forgot recent messages. I have built a topics layer that allows it to remember almost anything as far back as it needs to, with (so far) very very few mistakes. I also like that accessing the settings is seamless through the app. Last week, I was going to pick up my sister at the airport for Christmas. Just before I left the house, it told me (unprompted) that her flight was landing 40&#x27; late, and so I&#x27;d better catch a later train; which one, when it arrives, and which terminal exit to go to. And if that wasn&#x27;t enough, the exit &#x2F; welcome area changed, and I reached the right place, at the right time. How it is built: each person gets their own Claude Code process in their own Docker container, with their own files and their own network. Containers cannot reach each other or the host. Inside the container the assistant runs as one Unix user, and its data (the message log, reminders, your mail and calendar passwords) belongs to another. A web page or an email that talks the model into something (aka prompt injection) still cannot make it read a password, reveal other user&#x27;s info, ... because the system operates through short list of commands. A small model reads each message first and decides whether it needs a reply, so sometimes you get a thumbs-up and no words. The longer write-up is at https:&#x2F;&#x2F;hellomargin.app&#x2F;how A disclaimer: Telegram bot chats are not end-to-end encrypted. It also makes mistakes. I am looking for about 50 people to use it for real and tell me what is broken or missing, or how to improve it. It is free for two weeks, and I pay for Claude in that time. After that it runs on your own Anthropic API or OpenAI key or subscription (and I&#x27;m happy to keep paying for servers). To join, write to @Margin_Pal_bot on Telegram or at hellomargin.app&#x2F;. If you don&#x27;t like Telegram, you can still sign up and use its webhook endpoint with Slack or Whatsapp or whatever messaging app you like. For feedback: Tell the assistant what you think of it (i.e. provide feedback directly via chat), or write to hello@hellomargin.app. Also ideas or contributions welcome! Thank you HN!",
+    "externalUrl": "https://hellomargin.app",
+    "developer": "nicokupfer",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "1"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

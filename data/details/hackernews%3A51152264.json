@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51152264",
+  "sourceItemId": "51152264",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51152264",
+  "detail": {
+    "longDescription": "Hi HN, first post here. I&#x27;ve been in the RE game for a while (came up through sneaker botting), and I am now incredibly grateful to have my paycheque depend on taking apart bot detection on a day to day basis. This has also led me to become a staunch skeptic of it. I don&#x27;t want to be a doomer, but with AI and a little domain knowledge, a scalable bypass for many of these systems is now a day or two of work, and I don&#x27;t think the defensive side of the industry has caught up with that. This is concerning as a lot of these systems are used to protect critical infrastructure like credit card processors, logins, government websites etc, and the people who build them are clearly not as motivated or well suited to make them secure. It&#x27;s probably one thing for me to constantly moan the industry is complacent and another to show it, so I plan to open-source some of what I&#x27;ve built over the next while. I will be leaving out the systems that guard more critical things, such as Shape, PerimeterX and Akamai, as I really don&#x27;t want to hand anyone an attack. I&#x27;m starting with bet365&#x27;s proprietary solution, which adds an encrypted header, X-Net-Sync-Term, to its requests. It&#x27;s a good example of how these systems work and how they fingerprint. The site doesn&#x27;t ship the header algo as JS. It ships an interpreter and base64&#x27;d bytecode. It&#x27;s a simple machine: it has up to 256 registers, no operand stack and 39 opcodes. The instruction pointer is a register as well, so the dispatch loop is just one line: while (registers[IP] &lt; bytecode.length) handlers[bytecode[registers[IP]++]](); The sportsbook, the members area and the casino each use the same 39 operations under their own numbering. So xor, for example, ends up being 0x50, 0x85 or 0x34. So we have an extractor identify each handler by what its code does to the registers, and never by its opcode alone. There is a quirk I found: bet365 got bit by their own VM. Because of how a call copies registers back to the caller, x = f(x) can silently do nothing. The sportsbook tries to cut long lists of WS push topics to 1,023 characters, but sends them whole. So my version has to reproduce the bug to match. Their payload encryption functionally hides nothing. The payload uses AES-128-CTR, the key is the same for every visitor and the counter is sent along unencrypted, so anyone who finds the key in the script can decrypt a header. Within the header, it&#x27;s fairly standard if you&#x27;re familiar with web fingerprinting (a canvas hash, screen width, core count) and there are also a few things that are not as standard: - The script hooks querySelector and its relatives, and sets a flag when a selector mentions words such as odds, stake or login. - It records the milliseconds from picking a bet to placing it. - On the sportsbook script the browser queries a STUN server. The address in the answer holds the current time, and the script sends it back in the payload. - The site refuses the time zones UTC, Etc&#x2F;Unknown and Europe&#x2F;Moscow. Anyways, the repo is a Rust solving library, plus a CLI that disassembles the bytecode, decompiles it to readable JavaScript, or can emit JS that can run in place of the original script. Happy to answer questions about the VM, the header, or the state of bot detection :)",
+    "externalUrl": "https://github.com/0xARYA/bet365-solver",
+    "developer": "0xARYA",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "2"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

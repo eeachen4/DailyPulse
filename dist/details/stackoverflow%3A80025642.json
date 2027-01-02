@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "stackoverflow:80025642",
+  "sourceItemId": "80025642",
+  "sourceUrl": "https://stackoverflow.com/questions/80025642/comparing-two-solutions-of-group-anagrams-problem",
+  "detail": {
+    "longDescription": "I am working on the Group Anagrams leetcode question . I'm surprised that one of my solutions performs worse than the other, when the theoretical complexity analysis suggests otherwise. The question is: Given a list of strings such as [ \"bat\", \"meat\", \"team\", \"tab\",...], determine which strings are permutations of each other, like \"bat\" and \"tab,\" or \"meat\" and \"team\", group them into corresponding lists, and then output the list of lists you get, as in [ [ \"bat\", \"tab\", ... ], [ \"meat\", \"team\", ...], ... ]. Leetcode tests the solution using input data consisting of at most 10^4 strings, each of which is length at most 100 alphanumeric characters. There are two solutions I have tried out. First implementation: sort the strings into alphabetical order, then use that \"code\" to generate a hashtable (\"code\" is key, value is list of strings with that code). class Solution: def groupAnagrams(self, strs: list[str]) -> list[list[str]]: table = {} # hashtable for storing sorted versions for s in strs: sorted_s = ''.join(sorted(s)) if sorted_s not in table: table[ sorted_s ] = [] table[ sorted_s ].append(s) return list(table.values()) Second implementation: \"binning\" --- for each string, generate a 26-tuple, where entry j is the number of times alphabet character j appears in the string. Repeat the first implementation, but now use the 26-tuples as codes. class Solution: def groupAnagrams(self, strs: list[str]) -> list[list[str]]: table = {} # hashtable for taking codes to strings code_list = [0]*26 # container list for making codes for s in strs: code_s = self.code_string(s,code_list) if code_s not in table: table[ code_s ] = [] table[ code_s ].append(s) return list(table.values()) def code_string(self, s: str, code_list: list[int]) -> tuple[int]: for k in range(0,26): code_list[k] = 0 # clear all entries (set to zero) for j in range(0,len(s)): code_list[ ord(s[j]) - 97 ] = code_list[ ord(s[j]) - 97 ] + 1 return tuple(code_list) Theoretically, the first implementation is O ( N K log K ) in time (logarithm because of sorting) and O ( N K ) in space if N is the number of input strings and K is the maximum length of the input strings. The second implementation is O ( N K ) and O ( N K ), respectively. In practice, the second implementation is faster than only 10.84% of other leetcode submissions (25 ms) and uses less memory than 5.09% (24.31 MB). The first implementation is faster than 96.93% (10 ms) and uses less memory than 66.14% (21.94 MB). What am I doing wrong? I am hoping to get a better sense why the second implementation performs worse.",
+    "developer": "anon_postdoc",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "分数",
+        "value": "-2"
+      },
+      {
+        "label": "回答",
+        "value": "0"
+      },
+      {
+        "label": "浏览",
+        "value": "28"
+      },
+      {
+        "label": "状态",
+        "value": "未回答"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "hackernews:51151486",
+  "sourceItemId": "51151486",
+  "sourceUrl": "https://news.ycombinator.com/item?id=51151486",
+  "detail": {
+    "longDescription": "Hi HN, I&#x27;m Greg. Dynamotd is a Go program that replaces&#x2F;adds the message you see when you log in to a server over SSH (MOTD). It is open source (MIT); I am sharing it because I hope it will be useful to more people. I started it in 2020 because I was fed up with always running the same commands after I SSHed into a server that was misbehaving: - df -h - free -g - etc., etc. I tried using other dynamic MOTDs, but they were usually focused on desktops - showing eye candy and local weather... So mine shows the basic info and resource usage + uses semantic colors (yellow - warning, red - problem) + shows some info only when there is something to show. Examples: - pending security updates, - a required reboot, - failed systemd units, - OOM kills, - which processes are hogging the CPU, RAM or disk. Example, part of its output: CPU usage : 5% busy (4% user, 1% kernel), 80% waiting for disk Top I&#x2F;O : rsync (30121) 184 MiB&#x2F;s, postgres (1890) 13 MiB&#x2F;s If you&#x27;re interested, please follow the link and see screenshots with colors; it shows the app much better! Things you may want to know first: - By default, it makes two requests: to icanhazip.com for the external IP, and to endoflife.date (at most daily) for your distro&#x27;s end of support. Both can be turned off. - It can&#x27;t block your login: each row has a 1-second timeout. - The quick install is curl | sudo sh. There are also .deb and .rpm packages and plain binaries, with build attestations you can verify. - It runs on Linux and macOS, but some rows are Linux only. - I haven&#x27;t tested the installer with SELinux in enforcing mode yet. - The original version was hand-crafted, but I used Claude Code for the newer releases. What do you check first when you log in to a misbehaving server? I&#x27;d like to know what&#x27;s missing.",
+    "externalUrl": "https://github.com/gdubicki/dynamotd",
+    "developer": "gdubicki",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "积分",
+        "value": "3"
+      },
+      {
+        "label": "评论",
+        "value": "0"
+      }
+    ]
+  }
+}

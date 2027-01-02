@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "mastodon:mastodon.social/117888362959862180",
+  "sourceItemId": "mastodon.social/117888362959862180",
+  "fetchedAt": "2027-01-02T03:44:03.271Z",
+  "sourceUrl": "https://welley.social/g/hndigest/@best10/posts/pt_01mb9des72e8rtqckhe4y7b2an",
+  "detail": {
+    "longDescription": "localhost has automatic subdomains charemza.name · 705 points · 149 comments · HN thread TL;DR A blog post by charemza.name points out that localhost automatically resolves any subdomain (e.g. anything.localhost, many.nested.localhost) to 127.0.0.1, which lets local multi-domain web development skip /etc/hosts edits and get secure-context treatment in browsers without HTTPS. The thread, with 149 comments, mostly treats it as a useful trick while debating cookie sharing across ports, platform support gaps, and DNS-leak risks. Any subdomain of localhost (anything.localhost, many.nested.subdomains.localhost) resolves to 127.0.0.1 without editing /etc/hosts. Browsers treat these localhost subdomains as secure contexts even over plain HTTP, so APIs that need secure origins work during development. The author says the feature suits web apps that span several domains, since the setup matches how the app behaves under HTTPS. The post is short and is mainly a tip shared at the start of the new year. Discussion The thread is a mix of enthusiasm and technical correction. Many commenters say they had not known about localhost subdomains and share workarounds: reverse proxies such as Caddy or nginx mapping hostnames to ports, loopback aliases in 127.0.0.0/8, Unix sockets, and tools like portless. A long side discussion covers the IPv6 loopback being a single address versus IPv4's 127/8, and how some DNS resolvers, libc implementations and macOS's host command behave differently. Several commenters report that the feature is missing on older macOS, some Linux C libraries, the JVM resolver, and in some public DNS resolvers, while others say it works fine. The mood is mostly pleased and curious, with some pushback on security and cookie behaviour. Useful trick that simplifies local multi-service development (many): Commenters say it removes hosts-file clutter and makes multi-app local setups, agent worktrees and secure-context testing much easier. Several already use it daily. Cookies shared across localhost ports is a real flaw (some): One commenter describes a Zyxel switch breaking because cookies from other localhost ports interfered. Others answer that cookies are scoped by domain and path, not port, so this is expected behaviour, though confusing. Support is inconsistent across OS, browser and tools (many): Reports differ: works in Chrome, Firefox, curl and recent macOS, but not on older macOS, Safari, Windows, some libc setups, Lynx, wget or the JVM without extra resolver setup. Leaking local hostnames to DNS is a privacy risk (a few): One commenter warns that non-browser tools may send lookups to remote DNS servers, so the feature should be avoided. Another agrees it is a good point that deserves caution. Loopback addressing alternatives like 127.x.x.x or Unix sockets (some): Many suggest using extra loopback IPs, /etc/hosts entries, network namespaces, or Unix sockets to avoid port juggling. Commenters also note that IPv6 reserves only one loopback address. Links from the comments RFC 6761 section 6.3 on special treatment of localhost names. Tool that turns http://localhost:3000 into a named https localhost URL with one command. Tool for generating locally trusted certificates, suggested for HTTPS on localhost names. WebKit bug thread showing foo.bar.localhost support arriving in macOS Tahoe. Draft proposal to assign a /48 block for IPv6 loopback addresses. # localhost # webdev # DNS # networking # cookies",
+    "developer": "@hndigest_best10@welley.social",
+    "comments": 0,
+    "stats": [
+      {
+        "label": "收藏",
+        "value": "1"
+      },
+      {
+        "label": "转发",
+        "value": "1"
+      },
+      {
+        "label": "网站",
+        "value": "welley.social"
+      }
+    ]
+  }
+}
